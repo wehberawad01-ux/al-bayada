@@ -3,215 +3,284 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Al-Bayada · Log in</title>
+<title>Al-Bayada · Player Login</title>
 <meta name="description" content="Log in or create your Al-Bayada account to order streaming, AI, music, games and recharge services faster.">
 <meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Same Al-Bayada system as the other pages: dark screen, logo header, Impact display type, green accent.
-   Layout: a "why have an account" panel on the left, the login / sign-up card on the right. */
+/* Neon arcade login: synthwave grid floor, CRT scanlines, glowing "PLAYER LOGIN" cabinet card,
+   "achievements" panel on the side. Pixel font only for short labels; body text stays readable. */
 :root{
-  --bg:#0b0b10; --panel:#14141d; --panel2:#1b1b27; --line:#23232f; --fg:#fff; --muted:#b9b9c6;
-  --accent:#25d3a0; --accent-ink:#04261c; --err:#ff6b6b; --warn:#ffcc4d;
-  --display:Impact,'Arial Black','Haettenschweiler',sans-serif;
-  --body:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;
+  --bg:#07050f; --panel:rgba(14,10,30,.78); --line:#2a2350; --fg:#f4f1ff; --muted:#a9a3c9;
+  --cyan:#22f0ff; --pink:#ff2bd6; --lime:#3dff7a; --yellow:#ffe14d; --err:#ff4d6d;
+  --pixel:'Press Start 2P','Courier New',monospace;
+  --body:'Rajdhani','Segoe UI',system-ui,sans-serif;
   color-scheme:dark;box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 }
 *{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:var(--fg);font-family:var(--body);min-height:100vh;
+html,body{min-height:100%}
+body{background:var(--bg);color:var(--fg);font:500 1.05rem/1.45 var(--body);min-height:100vh;overflow-x:hidden;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1240px;margin:0 auto}
-header{display:flex;justify-content:space-between;align-items:center;padding-block:16px;gap:16px}
-.logo{font-weight:800;font-size:1.3rem;letter-spacing:.5px;color:var(--fg);text-decoration:none}
-.logo span{color:var(--accent)}
-.back{color:var(--muted);text-decoration:none;font-size:.9rem}
-.back:hover{color:var(--fg)}
-a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
-.stage{display:grid;grid-template-columns:1.05fr 1fr;gap:22px;margin-block:8px 60px;align-items:stretch}
+/* ---------- background: sky glow, sun, moving grid, scanlines ---------- */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;
+  background:radial-gradient(ellipse 80% 55% at 50% 38%,#3a0d5c 0,#170a33 45%,var(--bg) 75%)}
+.stars{position:absolute;inset:0 0 45% 0;background-image:
+  radial-gradient(1px 1px at 12% 20%,#fff9 50%,transparent 51%),radial-gradient(1px 1px at 33% 8%,#fff7 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 58% 26%,#fffa 50%,transparent 51%),radial-gradient(1px 1px at 77% 12%,#fff8 50%,transparent 51%),
+  radial-gradient(1px 1px at 90% 30%,#fff6 50%,transparent 51%),radial-gradient(1.5px 1.5px at 22% 38%,#fff6 50%,transparent 51%),
+  radial-gradient(1px 1px at 46% 44%,#fff5 50%,transparent 51%),radial-gradient(1px 1px at 68% 40%,#fff7 50%,transparent 51%);
+  animation:twinkle 4s ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:.45}}
+.sun{position:absolute;left:50%;top:58%;width:min(46vw,440px);aspect-ratio:1;transform:translate(-50%,-100%);border-radius:50%;
+  background:linear-gradient(#ffe14d 0,#ff8a3d 40%,#ff2bd6 85%);filter:drop-shadow(0 0 60px #ff2bd699);
+  -webkit-mask:repeating-linear-gradient(#000 0 14px,transparent 14px 20px) bottom/100% 55% no-repeat,linear-gradient(#000,#000) top/100% 45% no-repeat;
+          mask:repeating-linear-gradient(#000 0 14px,transparent 14px 20px) bottom/100% 55% no-repeat,linear-gradient(#000,#000) top/100% 45% no-repeat;
+  opacity:.55}
+.floor{position:absolute;left:-50%;width:200%;top:58%;height:70%;transform:perspective(220px) rotateX(64deg);transform-origin:top center;
+  background:linear-gradient(transparent 0 calc(100% - 2px),#ff2bd6cc 0) 0 0/100% 44px,
+             linear-gradient(90deg,transparent 0 calc(100% - 2px),#ff2bd6cc 0) 50% 0/64px 100%;
+  -webkit-mask:linear-gradient(transparent,#000 25%);mask:linear-gradient(transparent,#000 25%);
+  animation:grid 1.2s linear infinite}
+@keyframes grid{to{background-position:0 44px,50% 0}}
+.scan{position:fixed;inset:0;pointer-events:none;z-index:50;
+  background:repeating-linear-gradient(transparent 0 2px,rgba(0,0,0,.22) 2px 3px);mix-blend-mode:multiply}
+
+/* ---------- header ---------- */
+.wrap{max-width:1180px;margin:0 auto;position:relative}
+header{display:flex;justify-content:space-between;align-items:center;padding-block:18px;gap:16px}
+.logo{font:800 1.45rem var(--body);letter-spacing:.5px;color:var(--fg);text-decoration:none}
+.logo span{color:var(--lime);text-shadow:0 0 12px #3dff7a99}
+.back{font:.55rem var(--pixel);color:var(--muted);text-decoration:none;letter-spacing:1px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#0008}
+.back:hover{color:var(--cyan);border-color:var(--cyan);box-shadow:0 0 12px #22f0ff55}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+
+/* ---------- layout ---------- */
+.stage{display:grid;grid-template-columns:.9fr 1.1fr;gap:26px;align-items:center;margin-block:10px 70px}
 .stage>*{min-width:0}
 
-/* left: pitch panel */
-.pitch{position:relative;overflow:hidden;border-radius:26px;border:1px solid var(--line);
-  padding:clamp(26px,5vw,56px);
-  background:radial-gradient(circle at 80% 15%,#0f5a44 0,#0a2a20 42%,#0b0b10 100%);
-  display:flex;flex-direction:column;justify-content:center}
-.tag{display:inline-block;align-self:flex-start;font-size:.75rem;letter-spacing:2px;text-transform:uppercase;padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.12);margin-bottom:16px}
-.pitch h1{font-family:var(--display);font-weight:400;font-size:clamp(2.8rem,8vw,5.4rem);line-height:.92;letter-spacing:3px;text-wrap:balance}
-.pitch h1 em{font-style:normal;color:var(--accent);text-shadow:0 0 30px #25d3a066}
-.quote{font-size:clamp(1.05rem,2.2vw,1.35rem);font-style:italic;line-height:1.4;margin-top:16px;max-width:32ch;min-height:2.8em;transition:opacity .4s}
-.perks{list-style:none;padding:0;margin-top:26px;display:grid;gap:12px;max-width:44ch}
-.perks li{display:flex;gap:12px;align-items:flex-start;color:var(--muted);line-height:1.45}
-.perks b{color:var(--fg)}
-.perks .ic{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.08);font-size:1.05rem}
-.key{position:absolute;right:-2%;bottom:-6%;font-size:clamp(8rem,22vw,15rem);opacity:.13;transform:rotate(-18deg);animation:float 7s ease-in-out infinite;pointer-events:none}
-@keyframes float{50%{transform:rotate(-10deg) translateY(-12px)}}
+/* left: title + achievements */
+.intro{padding-block:10px}
+.coin{display:inline-flex;align-items:center;gap:10px;font:.6rem var(--pixel);color:var(--yellow);letter-spacing:1px;
+  padding:9px 12px;border:1px solid #ffe14d66;border-radius:8px;background:#ffe14d12;animation:blink 1.2s steps(2) infinite}
+@keyframes blink{50%{opacity:.35}}
+.title{font:clamp(1.7rem,4.6vw,3.4rem)/1.25 var(--pixel);margin-top:22px;letter-spacing:2px;color:#fff;
+  text-shadow:0 0 6px #fff,0 0 18px var(--cyan),0 0 42px var(--cyan),4px 4px 0 var(--pink)}
+.title em{font-style:normal;display:block;color:var(--pink);
+  text-shadow:0 0 6px #fff,0 0 18px var(--pink),0 0 42px var(--pink),4px 4px 0 #3b0a5c;animation:flicker 5s infinite}
+@keyframes flicker{0%,18%,22%,62%,64%,100%{opacity:1}20%,63%{opacity:.35}}
+.quote{font-size:clamp(1.1rem,2vw,1.35rem);font-weight:600;color:var(--cyan);margin-top:20px;min-height:2.9em;max-width:34ch;transition:opacity .4s}
+.ach{margin-top:22px;display:grid;gap:10px;max-width:440px}
+.ach h3{font:.6rem var(--pixel);color:var(--muted);letter-spacing:2px;margin-bottom:4px}
+.badge{display:flex;gap:14px;align-items:center;padding:12px 14px;border-radius:12px;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(6px);
+  transition:transform .2s,border-color .2s,box-shadow .2s}
+.badge:hover{transform:translateX(6px);border-color:var(--lime);box-shadow:0 0 18px #3dff7a33}
+.badge .ic{flex:none;width:42px;height:42px;display:grid;place-items:center;font-size:1.3rem;border-radius:10px;
+  background:linear-gradient(135deg,#3dff7a33,#22f0ff22);border:1px solid #3dff7a55}
+.badge b{display:block;font:.58rem/1.6 var(--pixel);color:var(--lime);letter-spacing:.5px}
+.badge span{color:var(--muted);font-size:.98rem;line-height:1.3}
 
-/* right: auth card */
-.card{border-radius:26px;background:var(--panel);border:1px solid var(--line);padding:clamp(22px,4vw,40px);display:flex;flex-direction:column}
-.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:4px;margin-bottom:24px}
-.tabs button{border:0;background:transparent;color:var(--muted);font:700 .95rem var(--body);padding:11px;border-radius:99px;cursor:pointer;transition:background .2s,color .2s}
-.tabs button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
-.card h2{font-size:clamp(1.4rem,3vw,1.8rem);font-weight:800}
-.card .lead{color:var(--muted);margin:6px 0 20px;line-height:1.45}
+/* right: arcade cabinet card */
+.cab{position:relative;border-radius:22px;padding:3px;
+  background:conic-gradient(from var(--a,0deg),var(--cyan),var(--pink),var(--yellow),var(--lime),var(--cyan));
+  animation:spinb 6s linear infinite;box-shadow:0 0 40px #ff2bd644,0 0 80px #22f0ff22}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes spinb{to{--a:360deg}}
+.card{border-radius:19px;background:linear-gradient(#0d0920f2,#08061af2);padding:clamp(22px,4vw,38px);position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 0,#22f0ff14,transparent 60%)}
+.hud{display:flex;justify-content:space-between;font:.55rem var(--pixel);color:var(--muted);letter-spacing:1px;margin-bottom:18px}
+.hud .hp{color:var(--lime)}
+.hud .hp i{display:inline-block;width:8px;height:8px;background:var(--lime);margin-left:3px;box-shadow:0 0 6px var(--lime)}
+
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
+.tabs button{font:.62rem/1.4 var(--pixel);letter-spacing:1px;padding:14px 8px;border-radius:10px;cursor:pointer;
+  color:var(--muted);background:#ffffff08;border:2px solid var(--line);transition:all .2s}
+.tabs button:hover{color:#fff;border-color:#5a4c99}
+.tabs button[aria-selected="true"]{color:#06131a;background:var(--cyan);border-color:var(--cyan);box-shadow:0 0 18px #22f0ff88,inset 0 -4px 0 #0a8a96}
+.tabs button#tab-signup[aria-selected="true"]{background:var(--pink);border-color:var(--pink);color:#1a0216;box-shadow:0 0 18px #ff2bd688,inset 0 -4px 0 #9a0f80}
+
+.card h2{font:clamp(.85rem,2vw,1.05rem)/1.5 var(--pixel);letter-spacing:1px;color:#fff}
+.card .lead{color:var(--muted);margin:8px 0 20px;font-size:1.05rem}
 
 form{display:flex;flex-direction:column;gap:14px}
-.field label{display:block;font-size:.82rem;font-weight:700;letter-spacing:.3px;margin-bottom:6px}
-.field .opt{color:var(--muted);font-weight:400}
-.inp{display:flex;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:14px;transition:border-color .2s,box-shadow .2s}
-.inp:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px #25d3a022}
-.inp .pre{padding-left:14px;color:var(--muted);font-size:.95rem;white-space:nowrap}
-.inp input{flex:1;min-width:0;background:transparent;border:0;color:var(--fg);font:1rem var(--body);padding:13px 14px;outline:none}
-.inp input::placeholder{color:#6d6d7d}
-.field.bad .inp{border-color:var(--err)}
-.hint{font-size:.8rem;color:var(--err);margin-top:5px;min-height:0}
-.eye{background:none;border:0;color:var(--muted);cursor:pointer;padding:0 14px;font-size:.82rem;font-weight:700}
-.eye:hover{color:var(--fg)}
+.field label{display:block;font:.55rem var(--pixel);letter-spacing:1px;color:var(--cyan);margin-bottom:8px}
+.field .opt{color:var(--muted)}
+.inp{display:flex;align-items:center;background:#05040c;border:2px solid var(--line);border-radius:10px;transition:border-color .2s,box-shadow .2s}
+.inp:focus-within{border-color:var(--cyan);box-shadow:0 0 0 3px #22f0ff22,0 0 18px #22f0ff44}
+.inp .pre{padding-left:14px;color:var(--yellow);font-weight:700;white-space:nowrap}
+.inp input{flex:1;min-width:0;background:transparent;border:0;color:#fff;font:600 1.1rem var(--body);padding:12px 14px;outline:none;caret-color:var(--lime)}
+.inp input::placeholder{color:#5d5780}
+.field.bad .inp{border-color:var(--err);box-shadow:0 0 14px #ff4d6d44;animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.hint{font-size:.92rem;font-weight:600;color:var(--err);margin-top:5px}
+.hint:empty{display:none}
+.eye{background:none;border:0;color:var(--muted);cursor:pointer;padding:0 14px;font:.5rem var(--pixel)}
+.eye:hover{color:var(--yellow)}
 .meter{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:8px}
-.meter i{height:4px;border-radius:2px;background:var(--line);transition:background .3s}
-.meter-txt{font-size:.78rem;color:var(--muted);margin-top:5px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:.88rem}
-.row label{display:flex;gap:8px;align-items:center;color:var(--muted);cursor:pointer}
-.row input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px}
-.link{background:none;border:0;color:var(--accent);font:600 .88rem var(--body);cursor:pointer;padding:0;text-decoration:none}
-.link:hover{text-decoration:underline}
+.meter i{height:8px;background:#1b1636;border:1px solid #2a2350;transition:background .3s,box-shadow .3s}
+.meter-txt{font:.5rem/1.6 var(--pixel);color:var(--muted);margin-top:7px;letter-spacing:.5px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:1rem}
+.row label{display:flex;gap:9px;align-items:center;color:var(--muted);cursor:pointer;font-weight:600}
+.row input[type=checkbox]{accent-color:var(--lime);width:17px;height:17px}
+.link{background:none;border:0;color:var(--yellow);font:700 1rem var(--body);cursor:pointer;padding:0}
+.link:hover{text-shadow:0 0 10px #ffe14d99;text-decoration:underline}
 
-.btn{border:0;border-radius:99px;padding:14px 22px;font:800 1rem var(--body);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:transform .15s,opacity .2s}
-.btn:active{transform:scale(.98)}
-.btn[disabled]{opacity:.55;cursor:not-allowed}
-.btn-main{background:var(--accent);color:var(--accent-ink);box-shadow:0 0 22px #25d3a044;margin-top:4px}
-.btn-google{background:#fff;color:#1f1f1f}
-.or{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:.8rem;letter-spacing:1px;text-transform:uppercase;margin:4px 0}
-.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
-.spin{width:18px;height:18px;border-radius:50%;border:2.5px solid currentColor;border-right-color:transparent;animation:sp .7s linear infinite}
+.btn{border:0;border-radius:10px;padding:16px 22px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px;transition:transform .1s,filter .2s}
+.btn[disabled]{opacity:.6;cursor:wait}
+.btn-main{font:.85rem var(--pixel);letter-spacing:2px;color:#041a0b;background:var(--lime);margin-top:6px;
+  box-shadow:0 0 24px #3dff7a77,inset 0 -6px 0 #19a347;animation:pulse 1.8s ease-in-out infinite}
+#signupForm .btn-main{background:var(--pink);color:#1a0216;box-shadow:0 0 24px #ff2bd677,inset 0 -6px 0 #9a0f80}
+.btn-main:hover{filter:brightness(1.12)}
+.btn-main:active{transform:translateY(3px);box-shadow:0 0 14px #3dff7a77,inset 0 -2px 0 #19a347}
+@keyframes pulse{50%{box-shadow:0 0 40px #3dff7aaa,inset 0 -6px 0 #19a347}}
+#signupForm .btn-main{animation:none}
+.btn-google{background:#fff;color:#1f1f1f;font:700 1.05rem var(--body);border:2px solid #fff}
+.btn-google:hover{box-shadow:0 0 18px #ffffff55}
+.or{display:flex;align-items:center;gap:12px;color:var(--muted);font:.5rem var(--pixel);letter-spacing:2px;margin:2px 0}
+.or::before,.or::after{content:"";flex:1;height:2px;background:repeating-linear-gradient(90deg,var(--line) 0 6px,transparent 6px 10px)}
+.spin{width:14px;height:14px;background:currentColor;animation:sp .6s steps(4) infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 
-.msg{border-radius:14px;padding:12px 14px;font-size:.9rem;line-height:1.45;margin-bottom:16px;border:1px solid}
-.msg.ok{background:#25d3a014;border-color:#25d3a055;color:#9ff0d6}
-.msg.err{background:#ff6b6b14;border-color:#ff6b6b55;color:#ffb3b3}
-.msg.warn{background:#ffcc4d12;border-color:#ffcc4d55;color:#ffe199}
-.fine{color:var(--muted);font-size:.8rem;text-align:center;margin-top:18px;line-height:1.5}
-.fine a{color:var(--accent)}
+.msg{border-radius:10px;padding:12px 14px;font-weight:600;margin-bottom:16px;border:2px solid}
+.msg.ok{background:#3dff7a12;border-color:#3dff7a88;color:#b6ffcc;box-shadow:0 0 14px #3dff7a33}
+.msg.err{background:#ff4d6d12;border-color:#ff4d6d88;color:#ffc2cc;box-shadow:0 0 14px #ff4d6d33}
+.msg.warn{background:#ffe14d10;border-color:#ffe14d88;color:#fff0a8}
+.fine{color:var(--muted);font-size:.98rem;text-align:center;margin-top:20px}
+.fine a{color:var(--lime);font-weight:700}
 
-/* logged-in view */
-.me{text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;padding-block:20px}
-.avatar{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font:400 2.4rem var(--display);background:var(--accent);color:var(--accent-ink)}
-.me .btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:8px}
-.btn-ghost{background:var(--panel2);color:var(--fg);border:1px solid var(--line)}
+/* logged in: player ready */
+.me{text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;padding-block:24px}
+.avatar{width:96px;height:96px;display:grid;place-items:center;font:2rem var(--pixel);color:#06131a;background:var(--cyan);
+  border-radius:16px;box-shadow:0 0 30px #22f0ff99,inset 0 -6px 0 #0a8a96;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.ready{font:.7rem var(--pixel);color:var(--lime);letter-spacing:2px;text-shadow:0 0 10px var(--lime);animation:blink 1s steps(2) infinite}
+.me .btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:6px}
+.me .btns .btn{font:.6rem var(--pixel);letter-spacing:1px;text-decoration:none}
+.btn-ghost{background:#ffffff0d;color:#fff;border:2px solid var(--line)}
+.btn-ghost:hover{border-color:var(--err);color:var(--err)}
 
 [hidden]{display:none!important}
-@media (max-width:900px){.stage{grid-template-columns:1fr}.pitch{order:2}.perks{max-width:none}}
-@media (prefers-reduced-motion:reduce){.key{animation:none}.spin{animation-duration:2s}}
+@media (max-width:920px){
+  .stage{grid-template-columns:1fr}
+  .intro{text-align:center}.intro .ach{margin-inline:auto;text-align:left}.quote{margin-inline:auto}
+  .ach{display:none}
+}
+@media (max-width:420px){.tabs button{font-size:.52rem}.btn-main{font-size:.72rem}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
 </style>
 </head>
 <body>
+<div class="bg" aria-hidden="true"><div class="stars"></div><div class="sun"></div><div class="floor"></div></div>
+<div class="scan" aria-hidden="true"></div>
+
 <div class="wrap">
 <header>
   <a class="logo" href="index.html">Al-<span>Bayada</span></a>
-  <a class="back" href="index.html">← Back to services</a>
+  <a class="back" href="index.html">◀ EXIT</a>
 </header>
 
 <main class="stage">
-  <!-- LEFT: why log in -->
-  <section class="pitch" aria-label="Why create an account">
-    <span class="key" aria-hidden="true">🔑</span>
-    <span class="tag">Your account</span>
-    <h1>WELCOME <em>BACK</em></h1>
+  <section class="intro" aria-label="Why create an account">
+    <span class="coin">● INSERT COIN</span>
+    <h1 class="title">PLAYER<em>LOGIN</em></h1>
     <p class="quote" id="quote">“Your subscriptions missed you. Netflix especially.”</p>
-    <ul class="perks">
-      <li><span class="ic" aria-hidden="true">⚡</span><span><b>Order faster.</b> Your name and WhatsApp number are filled in for you.</span></li>
-      <li><span class="ic" aria-hidden="true">📦</span><span><b>Track your orders.</b> See what's active and when it renews.</span></li>
-      <li><span class="ic" aria-hidden="true">🏆</span><span><b>Join the weekly challenge.</b> Winners get a big discount or a free service.</span></li>
-      <li><span class="ic" aria-hidden="true">🎁</span><span><b>Members-only deals.</b> First to hear about offers.</span></li>
-    </ul>
+    <div class="ach">
+      <h3>ACHIEVEMENTS TO UNLOCK</h3>
+      <div class="badge"><span class="ic" aria-hidden="true">⚡</span><div><b>SPEED RUN</b><span>Order faster, your details are saved.</span></div></div>
+      <div class="badge"><span class="ic" aria-hidden="true">📦</span><div><b>INVENTORY</b><span>Track your orders and renewals.</span></div></div>
+      <div class="badge"><span class="ic" aria-hidden="true">🏆</span><div><b>WEEKLY BOSS</b><span>Win the challenge, get a big discount or a free service.</span></div></div>
+      <div class="badge"><span class="ic" aria-hidden="true">🎁</span><div><b>SECRET LOOT</b><span>Members-only deals first.</span></div></div>
+    </div>
   </section>
 
-  <!-- RIGHT: auth card -->
+  <div class="cab">
   <section class="card" aria-label="Log in or sign up">
+    <div class="hud" aria-hidden="true"><span>AL-BAYADA ARCADE</span><span class="hp">HP<i></i><i></i><i></i></span></div>
     <div id="notice"></div>
 
-    <!-- signed-out view -->
     <div id="authView">
       <div class="tabs" role="tablist">
-        <button type="button" role="tab" id="tab-login" aria-selected="true" aria-controls="loginForm">Log in</button>
-        <button type="button" role="tab" id="tab-signup" aria-selected="false" aria-controls="signupForm">Sign up</button>
+        <button type="button" role="tab" id="tab-login" aria-selected="true" aria-controls="loginForm">▶ CONTINUE</button>
+        <button type="button" role="tab" id="tab-signup" aria-selected="false" aria-controls="signupForm">★ NEW PLAYER</button>
       </div>
 
-      <!-- LOG IN -->
       <div id="loginPane">
-        <h2>Log in</h2>
-        <p class="lead">Good to see you again.</p>
+        <h2>WELCOME BACK, PLAYER</h2>
+        <p class="lead">Load your save file and pick up where you left off.</p>
         <form id="loginForm" novalidate>
           <div class="field">
-            <label for="li-email">Email</label>
+            <label for="li-email">EMAIL</label>
             <div class="inp"><input id="li-email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
             <div class="hint"></div>
           </div>
           <div class="field">
-            <label for="li-pass">Password</label>
-            <div class="inp"><input id="li-pass" type="password" autocomplete="current-password" placeholder="Your password" required><button type="button" class="eye" data-for="li-pass">Show</button></div>
+            <label for="li-pass">PASSWORD</label>
+            <div class="inp"><input id="li-pass" type="password" autocomplete="current-password" placeholder="Your secret code" required><button type="button" class="eye" data-for="li-pass">SHOW</button></div>
             <div class="hint"></div>
           </div>
           <div class="row">
             <label><input type="checkbox" id="li-remember" checked> Keep me logged in</label>
             <button type="button" class="link" id="forgot">Forgot password?</button>
           </div>
-          <button class="btn btn-main" type="submit">Log in</button>
-          <div class="or">or</div>
-          <button class="btn btn-google" type="button" data-google><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continue with Google</button>
+          <button class="btn btn-main" type="submit">PRESS START</button>
+          <div class="or">OR</div>
+          <button class="btn btn-google" type="button" data-google><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continue with Google</button>
         </form>
       </div>
 
-      <!-- SIGN UP -->
       <div id="signupPane" hidden>
-        <h2>Create your account</h2>
-        <p class="lead">Takes 30 seconds. Less time than choosing what to watch.</p>
+        <h2>CREATE YOUR PLAYER</h2>
+        <p class="lead">30 seconds. Faster than a loading screen.</p>
         <form id="signupForm" novalidate>
           <div class="field">
-            <label for="su-name">Full name</label>
-            <div class="inp"><input id="su-name" type="text" autocomplete="name" placeholder="e.g. Rami Haddad" required></div>
+            <label for="su-name">PLAYER NAME</label>
+            <div class="inp"><input id="su-name" type="text" autocomplete="name" placeholder="Your full name" required></div>
             <div class="hint"></div>
           </div>
           <div class="field">
-            <label for="su-phone">WhatsApp number</label>
+            <label for="su-phone">WHATSAPP NUMBER</label>
             <div class="inp"><span class="pre">🇱🇧 +961</span><input id="su-phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="71 123 456" required></div>
             <div class="hint"></div>
           </div>
           <div class="field">
-            <label for="su-email">Email</label>
+            <label for="su-email">EMAIL</label>
             <div class="inp"><input id="su-email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
             <div class="hint"></div>
           </div>
           <div class="field">
-            <label for="su-pass">Password</label>
-            <div class="inp"><input id="su-pass" type="password" autocomplete="new-password" placeholder="At least 8 characters" required><button type="button" class="eye" data-for="su-pass">Show</button></div>
+            <label for="su-pass">PASSWORD</label>
+            <div class="inp"><input id="su-pass" type="password" autocomplete="new-password" placeholder="8+ characters with a number" required><button type="button" class="eye" data-for="su-pass">SHOW</button></div>
             <div class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-            <div class="meter-txt" id="meterTxt">Use 8+ characters with a number.</div>
+            <div class="meter-txt" id="meterTxt">POWER LEVEL: ---</div>
             <div class="hint"></div>
           </div>
           <div class="row">
-            <label><input type="checkbox" id="su-terms"> I agree to receive order updates on WhatsApp</label>
+            <label><input type="checkbox" id="su-terms"> Send me order updates on WhatsApp</label>
           </div>
-          <button class="btn btn-main" type="submit">Create account</button>
-          <div class="or">or</div>
-          <button class="btn btn-google" type="button" data-google><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Sign up with Google</button>
+          <button class="btn btn-main" type="submit">CREATE PLAYER</button>
+          <div class="or">OR</div>
+          <button class="btn btn-google" type="button" data-google><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Sign up with Google</button>
         </form>
       </div>
 
-      <p class="fine">Trouble logging in? Message us on <a href="https://wa.me/96171799990?text=Hi%20Al-Bayada,%20I%20need%20help%20with%20my%20account" target="_blank" rel="noopener">WhatsApp 71 799 990</a>.</p>
+      <p class="fine">Stuck on this level? Message us on <a href="https://wa.me/96171799990?text=Hi%20Al-Bayada,%20I%20need%20help%20with%20my%20account" target="_blank" rel="noopener">WhatsApp 71 799 990</a>.</p>
     </div>
 
-    <!-- signed-in view -->
     <div id="meView" class="me" hidden>
       <div class="avatar" id="avatar">A</div>
+      <p class="ready">PLAYER 1 READY</p>
       <h2 id="meName">Hi!</h2>
       <p class="lead" id="meEmail" style="margin:0"></p>
       <div class="btns">
-        <a class="btn btn-main" href="index.html" style="text-decoration:none">Browse services</a>
-        <button class="btn btn-ghost" type="button" id="logout">Log out</button>
+        <a class="btn btn-main" href="index.html">PLAY ▶</a>
+        <button class="btn btn-ghost" type="button" id="logout">QUIT</button>
       </div>
     </div>
   </section>
+  </div>
 </main>
 </div>
 
@@ -246,9 +315,10 @@ var SUPABASE_ANON_KEY = "sb_publishable_uWOJv4_lNj_grVI01JI3cA_axTTI90o";
   /* rotating funny quotes */
   var quotes = [
     "“Your subscriptions missed you. Netflix especially.”",
-    "“Logging in is the hardest workout you'll do today.”",
-    "“Password123? Bold. Very bold. Pick another.”",
-    "“One account. Zero ‘send me the price again’ messages.”"
+    "“Respawn here to continue your binge.”",
+    "“Password123? That's an easy boss. Pick another.”",
+    "“Achievement unlocked: no more ‘send me the price again’.”",
+    "“Low on UC? We've got the power-up.”"
   ];
   var qi = 0, qEl = $('quote');
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -288,9 +358,9 @@ var SUPABASE_ANON_KEY = "sb_publishable_uWOJv4_lNj_grVI01JI3cA_axTTI90o";
     if(/\d/.test(p)) s++;
     if(/[A-Z]/.test(p) && /[a-z]/.test(p)) s++;
     if(/[^A-Za-z0-9]/.test(p) || p.length>=12) s++;
-    var col = ['#ff6b6b','#ff9a3c','#ffcc4d','#25d3a0'][Math.max(s-1,0)];
-    bars.forEach(function(b,i){ b.style.background = i<s ? col : '' });
-    $('meterTxt').textContent = p ? ['Too weak','Weak','Okay','Good','Strong'][s] : 'Use 8+ characters with a number.';
+    var col = ['#ff4d6d','#ff8a3d','#ffe14d','#3dff7a'][Math.max(s-1,0)];
+    bars.forEach(function(b,i){ b.style.background = i<s ? col : ''; b.style.boxShadow = i<s ? '0 0 8px '+col : '' });
+    $('meterTxt').textContent = p ? 'POWER LEVEL: '+['---','WEAK','OK','STRONG','LEGENDARY'][s] : 'POWER LEVEL: ---';
   });
 
   /* phone: digits only, auto-space as 71 123 456 */
@@ -331,13 +401,13 @@ var SUPABASE_ANON_KEY = "sb_publishable_uWOJv4_lNj_grVI01JI3cA_axTTI90o";
     ok = setErr(pw, pw.value ? '' : 'Enter your password.') && ok;
     if(!ok) return;
     if(!configured) return needSetup();
-    var btn = this.querySelector('.btn-main'); busy(btn,true,'Logging in…');
+    var btn = this.querySelector('.btn-main'); busy(btn,true,'LOADING…');
     var r = await sb.auth.signInWithPassword({ email: em.value.trim(), password: pw.value });
     busy(btn,false);
     if(r.error) return say('err', friendly(r.error));
     if(!$('li-remember').checked){ sessionStorage.setItem('ab_session_only','1'); localStorage.setItem('ab_session_only','1'); }
     else { sessionStorage.removeItem('ab_session_only'); localStorage.removeItem('ab_session_only'); }
-    say('ok','Logged in! Taking you back…');
+    say('ok','Save file loaded! Respawning…');
     setTimeout(function(){ location.href = next }, 700);
   });
 
@@ -352,7 +422,7 @@ var SUPABASE_ANON_KEY = "sb_publishable_uWOJv4_lNj_grVI01JI3cA_axTTI90o";
     ok = setErr(pw, pw.value.length>=8 && /\d/.test(pw.value) ? '' : 'Use at least 8 characters, including a number.') && ok;
     if(!ok) return;
     if(!configured) return needSetup();
-    var btn = this.querySelector('.btn-main'); busy(btn,true,'Creating account…');
+    var btn = this.querySelector('.btn-main'); busy(btn,true,'SPAWNING…');
     var r = await sb.auth.signUp({
       email: em.value.trim(), password: pw.value,
       options: {
@@ -362,7 +432,7 @@ var SUPABASE_ANON_KEY = "sb_publishable_uWOJv4_lNj_grVI01JI3cA_axTTI90o";
     });
     busy(btn,false);
     if(r.error) return say('err', friendly(r.error));
-    if(r.data && r.data.session){ say('ok','Account created! Welcome to Al-Bayada 🎉'); setTimeout(function(){ location.href = next }, 900); }
+    if(r.data && r.data.session){ say('ok','Player created! Welcome to Al-Bayada 🎉'); setTimeout(function(){ location.href = next }, 900); }
     else { say('ok','Almost done! We sent a confirmation link to <b>'+esc(em.value.trim())+'</b>. Open it to activate your account.'); this.reset(); bars.forEach(function(b){b.style.background=''}); }
   });
 
@@ -397,7 +467,7 @@ var SUPABASE_ANON_KEY = "sb_publishable_uWOJv4_lNj_grVI01JI3cA_axTTI90o";
     $('meEmail').textContent = 'Logged in as ' + user.email;
     $('avatar').textContent = (name[0]||'A').toUpperCase();
   }
-  $('logout').onclick = async function(){ if(sb) await sb.auth.signOut(); renderUser(null); say('ok','You\'re logged out. See you soon!'); };
+  $('logout').onclick = async function(){ if(sb) await sb.auth.signOut(); renderUser(null); say('ok','Game saved. See you next round!'); };
 
   if(configured){
     // "Keep me logged in" unticked: drop the session when the browser is closed and reopened
