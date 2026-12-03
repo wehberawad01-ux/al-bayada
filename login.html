@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Al-Bayada · Log in</title>
+<meta name="description" content="Log in or create your Al-Bayada account to order streaming, AI, music, games and recharge services faster.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Same Al-Bayada system as the other pages: dark screen, logo header, Impact display type, green accent.
+   Layout: a "why have an account" panel on the left, the login / sign-up card on the right. */
+:root{
+  --bg:#0b0b10; --panel:#14141d; --panel2:#1b1b27; --line:#23232f; --fg:#fff; --muted:#b9b9c6;
+  --accent:#25d3a0; --accent-ink:#04261c; --err:#ff6b6b; --warn:#ffcc4d;
+  --display:Impact,'Arial Black','Haettenschweiler',sans-serif;
+  --body:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;
+  color-scheme:dark;box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);min-height:100vh;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:center;padding-block:16px;gap:16px}
+.logo{font-weight:800;font-size:1.3rem;letter-spacing:.5px;color:var(--fg);text-decoration:none}
+.logo span{color:var(--accent)}
+.back{color:var(--muted);text-decoration:none;font-size:.9rem}
+.back:hover{color:var(--fg)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.stage{display:grid;grid-template-columns:1.05fr 1fr;gap:22px;margin-block:8px 60px;align-items:stretch}
+.stage>*{min-width:0}
+
+/* left: pitch panel */
+.pitch{position:relative;overflow:hidden;border-radius:26px;border:1px solid var(--line);
+  padding:clamp(26px,5vw,56px);
+  background:radial-gradient(circle at 80% 15%,#0f5a44 0,#0a2a20 42%,#0b0b10 100%);
+  display:flex;flex-direction:column;justify-content:center}
+.tag{display:inline-block;align-self:flex-start;font-size:.75rem;letter-spacing:2px;text-transform:uppercase;padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.12);margin-bottom:16px}
+.pitch h1{font-family:var(--display);font-weight:400;font-size:clamp(2.8rem,8vw,5.4rem);line-height:.92;letter-spacing:3px;text-wrap:balance}
+.pitch h1 em{font-style:normal;color:var(--accent);text-shadow:0 0 30px #25d3a066}
+.quote{font-size:clamp(1.05rem,2.2vw,1.35rem);font-style:italic;line-height:1.4;margin-top:16px;max-width:32ch;min-height:2.8em;transition:opacity .4s}
+.perks{list-style:none;padding:0;margin-top:26px;display:grid;gap:12px;max-width:44ch}
+.perks li{display:flex;gap:12px;align-items:flex-start;color:var(--muted);line-height:1.45}
+.perks b{color:var(--fg)}
+.perks .ic{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.08);font-size:1.05rem}
+.key{position:absolute;right:-2%;bottom:-6%;font-size:clamp(8rem,22vw,15rem);opacity:.13;transform:rotate(-18deg);animation:float 7s ease-in-out infinite;pointer-events:none}
+@keyframes float{50%{transform:rotate(-10deg) translateY(-12px)}}
+
+/* right: auth card */
+.card{border-radius:26px;background:var(--panel);border:1px solid var(--line);padding:clamp(22px,4vw,40px);display:flex;flex-direction:column}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:4px;margin-bottom:24px}
+.tabs button{border:0;background:transparent;color:var(--muted);font:700 .95rem var(--body);padding:11px;border-radius:99px;cursor:pointer;transition:background .2s,color .2s}
+.tabs button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+.card h2{font-size:clamp(1.4rem,3vw,1.8rem);font-weight:800}
+.card .lead{color:var(--muted);margin:6px 0 20px;line-height:1.45}
+
+form{display:flex;flex-direction:column;gap:14px}
+.field label{display:block;font-size:.82rem;font-weight:700;letter-spacing:.3px;margin-bottom:6px}
+.field .opt{color:var(--muted);font-weight:400}
+.inp{display:flex;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:14px;transition:border-color .2s,box-shadow .2s}
+.inp:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px #25d3a022}
+.inp .pre{padding-left:14px;color:var(--muted);font-size:.95rem;white-space:nowrap}
+.inp input{flex:1;min-width:0;background:transparent;border:0;color:var(--fg);font:1rem var(--body);padding:13px 14px;outline:none}
+.inp input::placeholder{color:#6d6d7d}
+.field.bad .inp{border-color:var(--err)}
+.hint{font-size:.8rem;color:var(--err);margin-top:5px;min-height:0}
+.eye{background:none;border:0;color:var(--muted);cursor:pointer;padding:0 14px;font-size:.82rem;font-weight:700}
+.eye:hover{color:var(--fg)}
+.meter{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:8px}
+.meter i{height:4px;border-radius:2px;background:var(--line);transition:background .3s}
+.meter-txt{font-size:.78rem;color:var(--muted);margin-top:5px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:.88rem}
+.row label{display:flex;gap:8px;align-items:center;color:var(--muted);cursor:pointer}
+.row input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px}
+.link{background:none;border:0;color:var(--accent);font:600 .88rem var(--body);cursor:pointer;padding:0;text-decoration:none}
+.link:hover{text-decoration:underline}
+
+.btn{border:0;border-radius:99px;padding:14px 22px;font:800 1rem var(--body);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:transform .15s,opacity .2s}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.btn-main{background:var(--accent);color:var(--accent-ink);box-shadow:0 0 22px #25d3a044;margin-top:4px}
+.btn-google{background:#fff;color:#1f1f1f}
+.or{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:.8rem;letter-spacing:1px;text-transform:uppercase;margin:4px 0}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.spin{width:18px;height:18px;border-radius:50%;border:2.5px solid currentColor;border-right-color:transparent;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+.msg{border-radius:14px;padding:12px 14px;font-size:.9rem;line-height:1.45;margin-bottom:16px;border:1px solid}
+.msg.ok{background:#25d3a014;border-color:#25d3a055;color:#9ff0d6}
+.msg.err{background:#ff6b6b14;border-color:#ff6b6b55;color:#ffb3b3}
+.msg.warn{background:#ffcc4d12;border-color:#ffcc4d55;color:#ffe199}
+.fine{color:var(--muted);font-size:.8rem;text-align:center;margin-top:18px;line-height:1.5}
+.fine a{color:var(--accent)}
+
+/* logged-in view */
+.me{text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;padding-block:20px}
+.avatar{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font:400 2.4rem var(--display);background:var(--accent);color:var(--accent-ink)}
+.me .btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:8px}
+.btn-ghost{background:var(--panel2);color:var(--fg);border:1px solid var(--line)}
+
+[hidden]{display:none!important}
+@media (max-width:900px){.stage{grid-template-columns:1fr}.pitch{order:2}.perks{max-width:none}}
+@media (prefers-reduced-motion:reduce){.key{animation:none}.spin{animation-duration:2s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="logo" href="index.html">Al-<span>Bayada</span></a>
+  <a class="back" href="index.html">← Back to services</a>
+</header>
+
+<main class="stage">
+  <!-- LEFT: why log in -->
+  <section class="pitch" aria-label="Why create an account">
+    <span class="key" aria-hidden="true">🔑</span>
+    <span class="tag">Your account</span>
+    <h1>WELCOME <em>BACK</em></h1>
+    <p class="quote" id="quote">“Your subscriptions missed you. Netflix especially.”</p>
+    <ul class="perks">
+      <li><span class="ic" aria-hidden="true">⚡</span><span><b>Order faster.</b> Your name and WhatsApp number are filled in for you.</span></li>
+      <li><span class="ic" aria-hidden="true">📦</span><span><b>Track your orders.</b> See what's active and when it renews.</span></li>
+      <li><span class="ic" aria-hidden="true">🏆</span><span><b>Join the weekly challenge.</b> Winners get a big discount or a free service.</span></li>
+      <li><span class="ic" aria-hidden="true">🎁</span><span><b>Members-only deals.</b> First to hear about offers.</span></li>
+    </ul>
+  </section>
+
+  <!-- RIGHT: auth card -->
+  <section class="card" aria-label="Log in or sign up">
+    <div id="notice"></div>
+
+    <!-- signed-out view -->
+    <div id="authView">
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" id="tab-login" aria-selected="true" aria-controls="loginForm">Log in</button>
+        <button type="button" role="tab" id="tab-signup" aria-selected="false" aria-controls="signupForm">Sign up</button>
+      </div>
+
+      <!-- LOG IN -->
+      <div id="loginPane">
+        <h2>Log in</h2>
+        <p class="lead">Good to see you again.</p>
+        <form id="loginForm" novalidate>
+          <div class="field">
+            <label for="li-email">Email</label>
+            <div class="inp"><input id="li-email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+            <div class="hint"></div>
+          </div>
+          <div class="field">
+            <label for="li-pass">Password</label>
+            <div class="inp"><input id="li-pass" type="password" autocomplete="current-password" placeholder="Your password" required><button type="button" class="eye" data-for="li-pass">Show</button></div>
+            <div class="hint"></div>
+          </div>
+          <div class="row">
+            <label><input type="checkbox" id="li-remember" checked> Keep me logged in</label>
+            <button type="button" class="link" id="forgot">Forgot password?</button>
+          </div>
+          <button class="btn btn-main" type="submit">Log in</button>
+          <div class="or">or</div>
+          <button class="btn btn-google" type="button" data-google><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continue with Google</button>
+        </form>
+      </div>
+
+      <!-- SIGN UP -->
+      <div id="signupPane" hidden>
+        <h2>Create your account</h2>
+        <p class="lead">Takes 30 seconds. Less time than choosing what to watch.</p>
+        <form id="signupForm" novalidate>
+          <div class="field">
+            <label for="su-name">Full name</label>
+            <div class="inp"><input id="su-name" type="text" autocomplete="name" placeholder="e.g. Rami Haddad" required></div>
+            <div class="hint"></div>
+          </div>
+          <div class="field">
+            <label for="su-phone">WhatsApp number</label>
+            <div class="inp"><span class="pre">🇱🇧 +961</span><input id="su-phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="71 123 456" required></div>
+            <div class="hint"></div>
+          </div>
+          <div class="field">
+            <label for="su-email">Email</label>
+            <div class="inp"><input id="su-email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+            <div class="hint"></div>
+          </div>
+          <div class="field">
+            <label for="su-pass">Password</label>
+            <div class="inp"><input id="su-pass" type="password" autocomplete="new-password" placeholder="At least 8 characters" required><button type="button" class="eye" data-for="su-pass">Show</button></div>
+            <div class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <div class="meter-txt" id="meterTxt">Use 8+ characters with a number.</div>
+            <div class="hint"></div>
+          </div>
+          <div class="row">
+            <label><input type="checkbox" id="su-terms"> I agree to receive order updates on WhatsApp</label>
+          </div>
+          <button class="btn btn-main" type="submit">Create account</button>
+          <div class="or">or</div>
+          <button class="btn btn-google" type="button" data-google><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Sign up with Google</button>
+        </form>
+      </div>
+
+      <p class="fine">Trouble logging in? Message us on <a href="https://wa.me/96171799990?text=Hi%20Al-Bayada,%20I%20need%20help%20with%20my%20account" target="_blank" rel="noopener">WhatsApp 71 799 990</a>.</p>
+    </div>
+
+    <!-- signed-in view -->
+    <div id="meView" class="me" hidden>
+      <div class="avatar" id="avatar">A</div>
+      <h2 id="meName">Hi!</h2>
+      <p class="lead" id="meEmail" style="margin:0"></p>
+      <div class="btns">
+        <a class="btn btn-main" href="index.html" style="text-decoration:none">Browse services</a>
+        <button class="btn btn-ghost" type="button" id="logout">Log out</button>
+      </div>
+    </div>
+  </section>
+</main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* ============================================================
+   SETUP — paste your Supabase project values here.
+   (Supabase dashboard → Project Settings → API.)
+   The "anon public" key is designed to be public, it is safe here.
+   Leave them empty and the page shows a "coming soon" notice.
+   ============================================================ */
+var SUPABASE_URL = "";
+var SUPABASE_ANON_KEY = "";
+/* ============================================================ */
+
+(function(){
+  var $ = function(id){return document.getElementById(id)};
+  var notice = $('notice');
+  var configured = !!(SUPABASE_URL && SUPABASE_ANON_KEY && window.supabase);
+  var sb = configured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+  var params = new URLSearchParams(location.search);
+  var next = params.get('next');
+  if(!next || /^(https?:)?\/\//i.test(next)) next = 'index.html'; // only same-site redirects
+
+  function say(type, html){ notice.innerHTML = html ? '<div class="msg '+type+'" role="status">'+html+'</div>' : ''; }
+  function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]}) }
+
+  if(!configured){
+    say('warn','<b>Accounts are opening soon.</b> For now, you can order any service directly on WhatsApp — no account needed.');
+  }
+
+  /* rotating funny quotes */
+  var quotes = [
+    "“Your subscriptions missed you. Netflix especially.”",
+    "“Logging in is the hardest workout you'll do today.”",
+    "“Password123? Bold. Very bold. Pick another.”",
+    "“One account. Zero ‘send me the price again’ messages.”"
+  ];
+  var qi = 0, qEl = $('quote');
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    setInterval(function(){
+      qEl.style.opacity = 0;
+      setTimeout(function(){ qi=(qi+1)%quotes.length; qEl.textContent=quotes[qi]; qEl.style.opacity=1; },400);
+    },5000);
+  }
+
+  /* tabs */
+  function show(which){
+    var login = which==='login';
+    $('tab-login').setAttribute('aria-selected', login);
+    $('tab-signup').setAttribute('aria-selected', !login);
+    $('loginPane').hidden = !login;
+    $('signupPane').hidden = login;
+    if(configured) say('', '');
+  }
+  $('tab-login').onclick = function(){show('login')};
+  $('tab-signup').onclick = function(){show('signup')};
+  if(params.get('mode')==='signup') show('signup');
+
+  /* show / hide password */
+  document.querySelectorAll('.eye').forEach(function(b){
+    b.onclick = function(){
+      var i = $(b.dataset.for), vis = i.type==='password';
+      i.type = vis ? 'text' : 'password';
+      b.textContent = vis ? 'Hide' : 'Show';
+    };
+  });
+
+  /* password strength */
+  var bars = document.querySelectorAll('.meter i');
+  $('su-pass').addEventListener('input', function(){
+    var p=this.value, s=0;
+    if(p.length>=8) s++;
+    if(/\d/.test(p)) s++;
+    if(/[A-Z]/.test(p) && /[a-z]/.test(p)) s++;
+    if(/[^A-Za-z0-9]/.test(p) || p.length>=12) s++;
+    var col = ['#ff6b6b','#ff9a3c','#ffcc4d','#25d3a0'][Math.max(s-1,0)];
+    bars.forEach(function(b,i){ b.style.background = i<s ? col : '' });
+    $('meterTxt').textContent = p ? ['Too weak','Weak','Okay','Good','Strong'][s] : 'Use 8+ characters with a number.';
+  });
+
+  /* phone: digits only, auto-space as 71 123 456 */
+  $('su-phone').addEventListener('input', function(){
+    var d = this.value.replace(/\D/g,'').replace(/^961/,'').slice(0,8);
+    this.value = d.replace(/^(\d{1,2})(\d{0,3})(\d{0,3}).*/, function(_,a,b,c){ return [a,b,c].filter(Boolean).join(' ') });
+  });
+
+  /* validation helpers */
+  function setErr(input, text){
+    var f = input.closest('.field');
+    f.classList.toggle('bad', !!text);
+    f.querySelector('.hint').textContent = text || '';
+    return !text;
+  }
+  function emailOk(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) }
+  function busy(btn, on, label){
+    btn.disabled = on;
+    if(on){ btn.dataset.label = btn.textContent; btn.innerHTML = '<span class="spin" aria-hidden="true"></span>'+(label||'Please wait…'); }
+    else btn.textContent = btn.dataset.label || btn.textContent;
+  }
+  function friendly(err){
+    var m = (err && err.message || '').toLowerCase();
+    if(m.indexOf('invalid login')>-1) return 'Wrong email or password. Try again, or reset your password.';
+    if(m.indexOf('email not confirmed')>-1) return 'Please confirm your email first — check your inbox (and spam).';
+    if(m.indexOf('already registered')>-1 || m.indexOf('already been registered')>-1) return 'This email already has an account. Try logging in instead.';
+    if(m.indexOf('rate limit')>-1) return 'Too many tries. Wait a minute and try again.';
+    if(m.indexOf('fetch')>-1 || m.indexOf('network')>-1) return 'Connection problem. Check your internet and try again.';
+    return esc(err && err.message || 'Something went wrong. Please try again.');
+  }
+  function needSetup(){ say('warn','<b>Accounts are opening soon.</b> Until then, order any service on <a href="https://wa.me/96171799990" target="_blank" rel="noopener" style="color:inherit">WhatsApp 71 799 990</a>.'); return true; }
+
+  /* LOG IN */
+  $('loginForm').addEventListener('submit', async function(e){
+    e.preventDefault();
+    var em=$('li-email'), pw=$('li-pass');
+    var ok = setErr(em, emailOk(em.value.trim()) ? '' : 'Enter a valid email.');
+    ok = setErr(pw, pw.value ? '' : 'Enter your password.') && ok;
+    if(!ok) return;
+    if(!configured) return needSetup();
+    var btn = this.querySelector('.btn-main'); busy(btn,true,'Logging in…');
+    var r = await sb.auth.signInWithPassword({ email: em.value.trim(), password: pw.value });
+    busy(btn,false);
+    if(r.error) return say('err', friendly(r.error));
+    if(!$('li-remember').checked){ sessionStorage.setItem('ab_session_only','1'); localStorage.setItem('ab_session_only','1'); }
+    else { sessionStorage.removeItem('ab_session_only'); localStorage.removeItem('ab_session_only'); }
+    say('ok','Logged in! Taking you back…');
+    setTimeout(function(){ location.href = next }, 700);
+  });
+
+  /* SIGN UP */
+  $('signupForm').addEventListener('submit', async function(e){
+    e.preventDefault();
+    var nm=$('su-name'), ph=$('su-phone'), em=$('su-email'), pw=$('su-pass');
+    var digits = ph.value.replace(/\D/g,'');
+    var ok = setErr(nm, nm.value.trim().length>=2 ? '' : 'Enter your name.');
+    ok = setErr(ph, /^(3\d{6}|(70|71|76|78|79|81|03)\d{6})$/.test(digits) ? '' : 'Enter a Lebanese mobile number, e.g. 71 123 456.') && ok;
+    ok = setErr(em, emailOk(em.value.trim()) ? '' : 'Enter a valid email.') && ok;
+    ok = setErr(pw, pw.value.length>=8 && /\d/.test(pw.value) ? '' : 'Use at least 8 characters, including a number.') && ok;
+    if(!ok) return;
+    if(!configured) return needSetup();
+    var btn = this.querySelector('.btn-main'); busy(btn,true,'Creating account…');
+    var r = await sb.auth.signUp({
+      email: em.value.trim(), password: pw.value,
+      options: {
+        data: { full_name: nm.value.trim(), phone: '+961'+digits, whatsapp_updates: $('su-terms').checked },
+        emailRedirectTo: location.origin + location.pathname
+      }
+    });
+    busy(btn,false);
+    if(r.error) return say('err', friendly(r.error));
+    if(r.data && r.data.session){ say('ok','Account created! Welcome to Al-Bayada 🎉'); setTimeout(function(){ location.href = next }, 900); }
+    else { say('ok','Almost done! We sent a confirmation link to <b>'+esc(em.value.trim())+'</b>. Open it to activate your account.'); this.reset(); bars.forEach(function(b){b.style.background=''}); }
+  });
+
+  /* FORGOT PASSWORD */
+  $('forgot').onclick = async function(){
+    var em=$('li-email'), v=em.value.trim();
+    if(!setErr(em, emailOk(v) ? '' : 'Type your email above first, then tap “Forgot password?”.')) { em.focus(); return; }
+    if(!configured) return needSetup();
+    var r = await sb.auth.resetPasswordForEmail(v, { redirectTo: location.origin + location.pathname + '?mode=reset' });
+    if(r.error) return say('err', friendly(r.error));
+    say('ok','If an account exists for <b>'+esc(v)+'</b>, a reset link is on its way.');
+  };
+
+  /* GOOGLE */
+  document.querySelectorAll('[data-google]').forEach(function(b){
+    b.onclick = async function(){
+      if(!configured) return needSetup();
+      var r = await sb.auth.signInWithOAuth({ provider:'google', options:{ redirectTo: location.origin + location.pathname.replace(/login\.html$/,'') + next } });
+      if(r.error) say('err', friendly(r.error));
+    };
+  });
+
+  /* SIGNED-IN STATE */
+  function renderUser(user){
+    var signedIn = !!user;
+    $('authView').hidden = signedIn;
+    $('meView').hidden = !signedIn;
+    if(!signedIn) return;
+    var md = user.user_metadata || {};
+    var name = md.full_name || md.name || (user.email||'').split('@')[0];
+    $('meName').textContent = 'Hi, ' + name.split(' ')[0] + '!';
+    $('meEmail').textContent = 'Logged in as ' + user.email;
+    $('avatar').textContent = (name[0]||'A').toUpperCase();
+  }
+  $('logout').onclick = async function(){ if(sb) await sb.auth.signOut(); renderUser(null); say('ok','You\'re logged out. See you soon!'); };
+
+  if(configured){
+    // "Keep me logged in" unticked: drop the session when the browser is closed and reopened
+    var expire = localStorage.getItem('ab_session_only') && !sessionStorage.getItem('ab_session_only');
+    if(expire) localStorage.removeItem('ab_session_only');
+
+    (expire ? sb.auth.signOut() : Promise.resolve()).then(function(){ return sb.auth.getSession() }).then(function(r){ renderUser(r.data.session && r.data.session.user) });
+    sb.auth.onAuthStateChange(async function(evt, session){
+      if(evt==='PASSWORD_RECOVERY'){
+        var np = prompt('Choose a new password (8+ characters, with a number):');
+        if(np && np.length>=8 && /\d/.test(np)){
+          var u = await sb.auth.updateUser({ password: np });
+          say(u.error?'err':'ok', u.error ? friendly(u.error) : 'Password updated. You\'re logged in.');
+        } else if(np!==null) say('err','That password is too short. Tap “Forgot password?” again to retry.');
+      }
+      renderUser(session && session.user);
+    });
+  }
+})();
+</script>
+</body>
+</html>
