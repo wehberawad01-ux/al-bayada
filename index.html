@@ -121,7 +121,12 @@ nav a{color:inherit;text-decoration:none}
 <body>
 <header>
   <a class="logo" href="index.html" style="color:inherit;text-decoration:none">Al-<span>Bayada</span></a>
+  <a id="acctBtn" href="login.html" style="display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:99px;background:#25d3a0;color:#04261c;font-weight:800;font-size:.9rem;text-decoration:none;box-shadow:0 0 18px #25d3a044">👤 <span id="acctTxt">Log in</span></a>
 </header>
+<script>
+/* show "Hi, name" on the home page when the visitor is logged in (reads Supabase's saved session, no extra library) */
+(function(){try{var t=JSON.parse(localStorage.getItem('sb-omurffwapvyetkecisgt-auth-token')||'null');var u=t&&(t.user||(t.currentSession&&t.currentSession.user));if(u&&t.expires_at*1000>Date.now()-864e5*7){var m=u.user_metadata||{};var n=(m.full_name||m.name||(u.email||'').split('@')[0]||'').split(' ')[0];if(n)document.getElementById('acctTxt').textContent='Hi, '+n;}}catch(e){}})();
+</script>
 
 <section class="hero" id="hero" aria-label="Featured services">
   <div class="slide s-netflix on"><div class="scene" role="img" aria-label="Friends watching a movie together on a big TV at home"></div>
