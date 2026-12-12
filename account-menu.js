@@ -56,12 +56,17 @@
 .abm-burger span{display:block;width:20px;height:2px;border-radius:2px;background:#fff;box-shadow:0 -6px 0 #fff,0 6px 0 #fff}\
 .abm-burger:focus-visible{outline:2px solid #38bdf8;outline-offset:2px}\
 body.abm-lock{overflow:hidden}\
+.abm-adm{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:999;display:flex;align-items:center;gap:8px; padding:11px 16px;border-radius:99px;background:linear-gradient(135deg,#ff8a3d,#ff2bd6);color:#fff;font:800 .92rem "Segoe UI",system-ui,Arial,sans-serif;text-decoration:none; box-shadow:0 8px 26px rgba(255,43,214,.4);border:2px solid rgba(255,255,255,.25);transition:transform .2s}\
+.abm-adm:hover{transform:translateY(-3px)}\
+.abm-adm:focus-visible{outline:2px solid #fff;outline-offset:3px}\
+.abm-nav a.adm{color:#ffb38a;border-color:#ff8a3d44;background:#ff8a3d12}\
 @media (prefers-reduced-motion:reduce){.abm,.abm>*,.abm-ov{transition:none}}';
 
   var ICON = {
     home:'<svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>',
     pay:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg>',
     ord:'<svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>',
+    admin:'<svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>',
     about:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>'
   };
 
@@ -81,7 +86,7 @@ body.abm-lock{overflow:hidden}\
       '<div class="abm-top"><h2><i aria-hidden="true">👤</i>Your account</h2><button type="button" class="abm-x" aria-label="Close menu">✕</button></div>'+
       '<section class="abm-card abm-me" id="abMe"></section>'+
       '<section class="abm-card abm-bal" id="abBal" hidden><div><small>Available balance</small><b id="abBalV">0.00</b><em>USD</em></div><a class="abm-b main" href="deposit.html">＋ Add credit</a></section>'+
-      '<nav class="abm-nav" aria-label="Account menu">'+link('index.html','home','Home')+link('my-payments.html','pay','My payments')+link('my-orders.html','ord','My orders')+link('about.html','about','About us')+'</nav>'+
+      '<nav class="abm-nav" aria-label="Account menu">'+link('index.html','home','Home')+link('my-payments.html','pay','My payments')+link('my-orders.html','ord','My orders')+link('about.html','about','About us')+'<a href="admin-deposits.html" class="adm" id="abAdmLink" hidden>'+ICON.admin+'Admin panel</a></nav>'+
       '<p class="abm-help">Need help? <a href="https://wa.me/'+WA+'" target="_blank" rel="noopener">WhatsApp 71 799 990</a></p>';
     document.body.appendChild(ov); document.body.appendChild(nav);
     guest();
@@ -176,11 +181,27 @@ body.abm-lock{overflow:hidden}\
     }catch(e){}
     return null;
   }
+  // admin-only button: the database decides who is admin (is_admin), the page only shows/hides the link
+  var ADM_KEY = 'ab_is_admin';
+  function setAdmin(on){
+    try{ on ? localStorage.setItem(ADM_KEY,'1') : localStorage.removeItem(ADM_KEY) }catch(e){}
+    var l = document.getElementById('abAdmLink'); if(l) l.hidden = !on;
+    var b = document.getElementById('abAdmBtn');
+    if(on && !b && page()!=='admin-deposits.html'){
+      b = document.createElement('a'); b.id = 'abAdmBtn'; b.className = 'abm-adm'; b.href = 'admin-deposits.html';
+      b.innerHTML = '🛠️ Admin panel'; document.body.appendChild(b);
+    } else if(!on && b) b.remove();
+  }
+  async function checkAdmin(c){
+    var r = await c.rpc('is_admin');
+    setAdmin(!r.error && r.data === true);
+  }
   async function refresh(){
     var c = await client(); if(!c) return;
     var s = await c.auth.getSession(); var u = s.data.session && s.data.session.user;
-    if(!u){ guest(); return; }
+    if(!u){ guest(); setAdmin(false); return; }
     showUser(u);
+    checkAdmin(c);
     var b = await c.rpc('my_balance');
     document.getElementById('abBalV').textContent = (b.error ? 0 : Number(b.data)||0).toFixed(2);
   }
@@ -188,6 +209,7 @@ body.abm-lock{overflow:hidden}\
   function init(){
     build();
     var u = cached(); if(u) showUser(u);
+    try{ if(u && localStorage.getItem(ADM_KEY)) setAdmin(true) }catch(e){}
     refresh();
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', init); else init();
