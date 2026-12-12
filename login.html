@@ -395,6 +395,10 @@ var SUPABASE_ANON_KEY = "sb_publishable_uWOJv4_lNj_grVI01JI3cA_axTTI90o";
     f.querySelector('.hint').textContent = text || '';
     return !text;
   }
+  /* clear a field's error as soon as the user edits it (also catches browser-suggested passwords) */
+  document.querySelectorAll('.field input').forEach(function(i){
+    ['input','change'].forEach(function(ev){ i.addEventListener(ev, function(){ var f=i.closest('.field'); if(f.classList.contains('bad')){ f.classList.remove('bad'); f.querySelector('.hint').textContent=''; } }) });
+  });
   function emailOk(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) }
   function busy(btn, on, label){
     btn.disabled = on;
