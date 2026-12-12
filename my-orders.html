@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>My orders · Al-Bayada</title>
+<meta name="description" content="Your Al-Bayada orders and their status.">
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#0b0d18;--card:#121729;--card2:#171d34;--line:#232a45;--fg:#eef1ff;--muted:#99a1c8;
+  --blue:#38bdf8;--violet:#8b5cf6;--green:#25d3a0;--yellow:#ffcf4d;--red:#ff5a6e;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(ellipse 70% 40% at 0 0,#1b2350 0,transparent 70%),radial-gradient(ellipse 60% 40% at 100% 100%,#2a1850 0,transparent 70%),var(--bg);
+  background-attachment:fixed;color:var(--fg);font:16px/1.5 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;min-height:100vh;
+  padding:env(safe-area-inset-top,0) max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:980px;margin:0 auto}
+header{display:flex;align-items:center;gap:12px;padding:18px 0}
+.logo{font-weight:800;font-size:1.3rem;color:inherit;text-decoration:none}.logo span{color:var(--green)}
+.abm-burger{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);cursor:pointer;padding:0}
+.abm-burger span{display:block;width:20px;height:2px;border-radius:2px;background:#fff;box-shadow:0 -6px 0 #fff,0 6px 0 #fff}
+h1{font-size:clamp(1.7rem,4.5vw,2.4rem);font-weight:800;letter-spacing:-.5px;margin-top:14px}
+.lead{color:var(--muted);margin-top:6px;font-size:1.05rem;max-width:60ch}
+.card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:20px;padding:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:12px;font-weight:700;font-size:.98rem;font-family:inherit;text-decoration:none;cursor:pointer;border:1px solid var(--line);background:#1a2038;color:var(--fg)}
+.btn:hover{border-color:#4b5585}
+.btn.main{background:linear-gradient(135deg,var(--blue),var(--violet));border:0;color:#fff;box-shadow:0 6px 20px rgba(99,102,241,.35)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0 14px}
+.stat{padding:16px}.stat b{display:block;font-size:1.6rem;font-weight:800;font-variant-numeric:tabular-nums}.stat span{color:var(--muted);font-size:.9rem}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 14px}
+.chips button{font-weight:600;font-size:.92rem;font-family:inherit;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:#141a30;color:var(--muted);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--fg);color:#0b0d18;border-color:var(--fg)}
+.list{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:14px 16px}
+.ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:1.3rem;background:#1b2240;border:1px solid var(--line)}
+.row .t{font-weight:700;font-size:1.08rem}
+.row .m{color:var(--muted);font-size:.9rem}
+.row .note{grid-column:2/-1;font-size:.9rem;color:#ffc0c8;margin-top:-6px}
+.amt{text-align:right;font-weight:800;font-size:1.1rem;font-variant-numeric:tabular-nums}
+.st{display:inline-block;margin-top:4px;font-size:.72rem;font-weight:800;letter-spacing:.6px;text-transform:uppercase;padding:3px 9px;border-radius:99px}
+.st.pending,.st.processing{background:#ffcf4d1f;color:var(--yellow)}.st.approved,.st.completed{background:#25d3a01f;color:var(--green)}
+.st.rejected,.st.cancelled{background:#ff5a6e1f;color:var(--red)}
+.link{background:none;border:0;padding:0;color:var(--blue);font-weight:600;font-size:.9rem;font-family:inherit;cursor:pointer;text-decoration:underline}
+.empty{text-align:center;padding:44px 20px}
+.empty .big{font-size:2.6rem}
+.empty h2{font-size:1.25rem;margin-top:8px}
+.empty p{color:var(--muted);margin:6px auto 18px;max-width:46ch}
+.empty .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+dialog{border:1px solid var(--line);border-radius:14px;background:#0e1222;padding:0;max-width:min(94vw,520px);color:var(--fg)}
+dialog::backdrop{background:#000c}
+dialog img{display:block;max-width:100%;max-height:80vh;margin:auto}
+dialog .bar{display:flex;justify-content:flex-end;padding:8px}
+[hidden]{display:none!important}
+@media (max-width:560px){.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:1/-1}.row{grid-template-columns:auto 1fr;}.row .amt{grid-column:2;text-align:left}.ic{width:40px;height:40px}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <button type="button" class="abm-burger" data-ab-menu aria-label="Open account menu"><span></span></button>
+  <a class="logo" href="index.html">Al-<span>Bayada</span></a>
+</header>
+<main>
+  <h1>My orders</h1>
+  <p class="lead">All the services you ordered from your account, and where each one stands.</p>
+  <div id="out"><div class="card empty"><p>Loading…</p></div></div>
+</main>
+</div>
+<script src="account-menu.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+var SUPABASE_URL = "https://omurffwapvyetkecisgt.supabase.co";
+var SUPABASE_ANON_KEY = "sb_publishable_uWOJv4_lNj_grVI01JI3cA_axTTI90o";
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]}) }
+function missing(e){ var m=((e&&e.message)||'')+' '+((e&&e.code)||''); m=m.toLowerCase(); return m.indexOf('42p01')>-1||m.indexOf('does not exist')>-1||m.indexOf('schema cache')>-1||m.indexOf('pgrst2')>-1 }
+function fmtDate(d){ return new Date(d).toLocaleString('en-GB',{timeZone:'Asia/Beirut',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}) }
+function emptyBox(icon, title, text, buttons){ return '<div class="card empty"><div class="big" aria-hidden="true">'+icon+'</div><h2>'+title+'</h2><p>'+text+'</p><div class="btns">'+buttons+'</div></div>' }
+var LOGIN_BOX = function(next, what){ return emptyBox('🔒','Log in to see your '+what, 'Your '+what+' are saved to your account.', '<a class="btn main" href="login.html?next='+next+'">Log in</a><a class="btn" href="login.html?mode=signup&next='+next+'">Create account</a>') };
+
+(function(){
+  var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY), rows = [], f = 'all';
+  var out = document.getElementById('out');
+  var LABEL = {pending:'Received', processing:'In progress', completed:'Delivered', cancelled:'Cancelled'};
+  var NONE = emptyBox('🛍️','No orders yet','When you order a service, it shows up here with its status: received, in progress, delivered.','<a class="btn main" href="index.html">Browse services</a><a class="btn" href="https://wa.me/96171799990" target="_blank" rel="noopener">Order on WhatsApp</a>');
+  function render(){
+    var done = rows.filter(function(r){ return r.status==='completed' }).length;
+    var open = rows.filter(function(r){ return r.status==='pending'||r.status==='processing' }).length;
+    var spent = rows.reduce(function(s,r){ return s + (r.status==='completed' ? Number(r.price_usd)||0 : 0) },0);
+    var list = rows.filter(function(r){ return f==='all' || (f==='open' ? (r.status==='pending'||r.status==='processing') : r.status===f) });
+    out.innerHTML =
+      '<div class="stats"><div class="card stat"><b>'+rows.length+'</b><span>Orders in total</span></div>'+
+      '<div class="card stat"><b style="color:var(--yellow)">'+open+'</b><span>In progress</span></div>'+
+      '<div class="card stat"><b style="color:var(--green)">'+done+'</b><span>Delivered ($'+spent.toFixed(2)+')</span></div></div>'+
+      '<div class="chips" role="group" aria-label="Filter">'+[['all','All'],['open','In progress'],['completed','Delivered'],['cancelled','Cancelled']].map(function(x){
+        return '<button type="button" data-f="'+x[0]+'" aria-pressed="'+(f===x[0])+'">'+x[1]+'</button>' }).join('')+'</div>'+
+      '<div class="list">'+(list.length ? list.map(function(r){
+        return '<div class="card row"><div class="ic" aria-hidden="true">🛍️</div>'+
+          '<div><div class="t">'+esc(r.service)+'</div><div class="m">Order #'+r.id+(r.details?' · '+esc(r.details):'')+' · '+esc(fmtDate(r.created_at))+'</div></div>'+
+          '<div class="amt">$'+(Number(r.price_usd)||0).toFixed(2)+'<br><span class="st '+r.status+'">'+(LABEL[r.status]||esc(r.status))+'</span></div>'+
+          (r.note ? '<div class="note" style="color:var(--muted)">'+esc(r.note)+'</div>' : '')+
+          '</div>' }).join('') : '<div class="card empty"><p>Nothing here.</p></div>')+'</div>';
+  }
+  out.addEventListener('click', function(e){ var c = e.target.closest('[data-f]'); if(c){ f = c.dataset.f; render(); } });
+  (async function(){
+    var s = await sb.auth.getSession(); var u = s.data.session && s.data.session.user;
+    if(!u){ out.innerHTML = LOGIN_BOX('my-orders.html','orders'); return; }
+    var r = await sb.from('orders').select('id,service,details,price_usd,status,note,created_at').order('created_at',{ascending:false}).limit(200);
+    if(r.error && !missing(r.error)){ out.innerHTML = emptyBox('⚠️','Could not load your orders','Check your internet and refresh the page.',''); return; }
+    rows = r.data || [];
+    if(!rows.length){ out.innerHTML = NONE; return; }
+    render();
+  })();
+})();
+</script>
+</body>
+</html>
