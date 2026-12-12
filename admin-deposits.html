@@ -4,148 +4,357 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>Deposits · Al-Bayada admin</title>
+<title>Al-Bayada HQ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0a0912;--card:#13111f;--card2:#191629;--line:#2a2645;--fg:#f2f0fa;--muted:#9a95b8;
-  --ok:#3dd68c;--bad:#ff5a6e;--warn:#ffcf4d;--acc:#22d3ee;--body:'Rajdhani','Segoe UI',system-ui,sans-serif;color-scheme:dark}
+:root{
+  --bg:#080a14;--side:#0c0f1e;--card:#11152a;--card2:#161b33;--line:#222947;--line2:#2f3860;
+  --fg:#eef1ff;--muted:#8f98c2;--dim:#5d6590;
+  --blue:#38bdf8;--violet:#8b5cf6;--green:#2ee59d;--amber:#ffc24b;--red:#ff5a6e;--pink:#ff4fd8;
+  --grad:linear-gradient(135deg,#38bdf8,#8b5cf6);
+  --font:'Plus Jakarta Sans','Segoe UI',system-ui,sans-serif;color-scheme:dark}
 *{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:var(--fg);font:500 1.02rem/1.4 var(--body);min-height:100vh;
-  padding:env(safe-area-inset-top,0) max(14px,env(safe-area-inset-right,0px)) 40px max(14px,env(safe-area-inset-left,0px))}
-.wrap{max-width:1180px;margin:0 auto}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0;flex-wrap:wrap}
-.logo{font:800 1.35rem var(--body);color:var(--fg);text-decoration:none}.logo span{color:var(--ok)}
-.logo small{font-size:.8rem;color:var(--muted);font-weight:600;margin-left:8px;padding:3px 8px;border:1px solid var(--line);border-radius:6px}
-.me{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:.95rem;flex-wrap:wrap}
-button,.btn{font:700 .98rem var(--body);border-radius:9px;border:1px solid var(--line);background:var(--card2);color:var(--fg);padding:9px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
-button:hover{border-color:#4a4475}
-button:disabled{opacity:.55;cursor:wait}
-button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.b-ok{background:var(--ok);color:#03220f;border-color:var(--ok)}
-.b-bad{background:transparent;color:var(--bad);border-color:#ff5a6e88}
-.b-bad:hover{background:#ff5a6e18;border-color:var(--bad)}
-.b-wa{background:#25d36622;color:#7cf0a6;border-color:#25d36666}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font:500 15px/1.5 var(--font)}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+[hidden]{display:none!important}
 
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:6px 0 16px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.stat b{display:block;font-size:1.7rem;line-height:1.1}
-.stat span{color:var(--muted);font-size:.92rem}
-.stat.p b{color:var(--warn)} .stat.t b,.stat.w b{color:var(--ok)}
+.shell{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
+aside.side{position:sticky;top:0;height:100vh;background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:20px 14px;gap:6px}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 18px;text-decoration:none}
+.brand i{width:38px;height:38px;border-radius:12px;background:var(--grad);display:grid;place-items:center;font-style:normal;font-weight:800;box-shadow:0 6px 20px #8b5cf655}
+.brand b{display:block;font-size:1.05rem;font-weight:800;letter-spacing:-.2px}
+.brand small{display:block;color:var(--muted);font-size:.75rem;font-weight:600;letter-spacing:1.5px}
+.nav{display:grid;gap:4px}
+.nav button{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border-radius:12px;border:1px solid transparent;background:none;color:var(--muted);font-weight:700;cursor:pointer;text-align:left;transition:background .2s,color .2s}
+.nav button:hover{background:#151a32;color:var(--fg)}
+.nav button[aria-current=page]{background:linear-gradient(135deg,#38bdf81f,#8b5cf62a);border-color:#3b4378;color:#fff}
+.nav svg{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.nav .badge{margin-left:auto;min-width:22px;padding:1px 7px;border-radius:99px;background:var(--amber);color:#2a1a00;font-size:.75rem;font-weight:800;text-align:center}
+.side .foot{margin-top:auto;display:grid;gap:8px}
+.me{display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.me .av{width:36px;height:36px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font-weight:800;flex:none;overflow:hidden}
+.me .av img{width:100%;height:100%;object-fit:cover}
+.me div{min-width:0}.me b{display:block;font-size:.9rem}.me span{display:block;color:var(--muted);font-size:.75rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sbtn{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--muted);font-weight:700;text-decoration:none;cursor:pointer;font-size:.88rem}
+.sbtn:hover{color:var(--fg);border-color:var(--line2)}
 
-.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
-.tabs{display:flex;gap:6px;flex-wrap:wrap}
-.tabs button[aria-pressed=true]{background:var(--fg);color:#0a0912;border-color:var(--fg)}
-.tabs .n{font-size:.82rem;opacity:.75}
-.search{flex:1;min-width:200px;background:var(--card);border:1px solid var(--line);border-radius:9px;color:var(--fg);font:600 1rem var(--body);padding:10px 12px}
+main{min-width:0;padding:26px clamp(16px,3vw,36px) 60px}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.top h1{font-size:clamp(1.5rem,3vw,2rem);font-weight:800;letter-spacing:-.5px}
+.top p{color:var(--muted);margin-top:2px}
+.live{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:.85rem;font-weight:600}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--green);animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 #2ee59d88}70%{box-shadow:0 0 0 8px #2ee59d00}100%{box-shadow:0 0 0 0 #2ee59d00}}
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 15px;border-radius:12px;border:1px solid var(--line2);background:var(--card2);color:var(--fg);font-weight:700;cursor:pointer;text-decoration:none;font-size:.92rem;white-space:nowrap}
+.btn:hover{border-color:#4a5590}
+.btn:disabled{opacity:.55;cursor:wait}
+.btn.pri{background:var(--grad);border:0;color:#fff;box-shadow:0 6px 18px #6366f155}
+.btn.ok{background:var(--green);border-color:var(--green);color:#03261a}
+.btn.no{background:transparent;color:var(--red);border-color:#ff5a6e66}
+.btn.no:hover{background:#ff5a6e14}
+.btn.wa{background:#25d36618;color:#7cf0a6;border-color:#25d36655}
+.btn.sm{padding:7px 11px;font-size:.84rem;border-radius:10px}
 
+.card{background:linear-gradient(165deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:20px;padding:20px}
+.card h2{font-size:1rem;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.card h2 button{font-size:.82rem;color:var(--blue);background:none;border:0;cursor:pointer;font-weight:700}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+.kpi{position:relative;overflow:hidden;padding:18px;text-align:left;color:inherit}
+button.kpi{cursor:pointer}
+button.kpi:hover{border-color:var(--line2)}
+.kpi .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:1.15rem;margin-bottom:12px;background:var(--c1)}
+.kpi b{display:block;font-size:1.75rem;font-weight:800;letter-spacing:-.5px;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--muted);font-size:.86rem;font-weight:600}
+.kpi em{position:absolute;top:18px;right:18px;font-style:normal;font-size:.75rem;font-weight:800;padding:3px 8px;border-radius:99px;background:#2ee59d1c;color:var(--green)}
+.kpi::after{content:"";position:absolute;right:-30px;bottom:-30px;width:110px;height:110px;border-radius:50%;background:radial-gradient(var(--c1),transparent 70%);pointer-events:none}
+.grid2{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;margin-bottom:16px}
+.grid2>*{min-width:0}
+
+.goal{display:flex;align-items:center;gap:20px}
+.ring{position:relative;width:128px;height:128px;flex:none}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring>div{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring b{font-size:1.5rem;font-weight:800;line-height:1}.ring small{display:block;color:var(--muted);font-size:.75rem;font-weight:700;margin-top:3px}
+.goal p{color:var(--muted)}
+.goal .big{font-size:1.15rem;color:var(--fg);font-weight:800;margin-bottom:4px}
+
+.chart{display:flex;align-items:flex-end;gap:6px;height:150px;padding-top:10px}
+.chart .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;height:100%;justify-content:flex-end}
+.chart .bar{width:100%;max-width:34px;border-radius:8px 8px 4px 4px;background:var(--grad);min-height:3px;position:relative;transition:height .6s cubic-bezier(.2,.9,.25,1)}
+.chart .bar.zero{background:#222947}
+.chart .bar:hover::after{content:attr(data-v);position:absolute;bottom:100%;left:50%;transform:translate(-50%,-6px);background:#fff;color:#0a0c16;font-size:.75rem;font-weight:800;padding:3px 7px;border-radius:6px;white-space:nowrap;z-index:2}
+.chart .col span{font-size:.68rem;color:var(--dim);font-weight:700}
+.chart .col.today span{color:var(--blue)}
+
+.feed{display:grid;gap:8px}
+.fi{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:#0d1124;border:1px solid var(--line);cursor:pointer;text-align:left;width:100%}
+.fi:hover{border-color:var(--line2)}
+.fi .dot{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;flex:none;font-size:1rem}
+.fi>div:not(.av){min-width:0;flex:1}
+.fi b{display:block;font-size:.92rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fi span{display:block;color:var(--muted);font-size:.8rem}
+.fi .amt{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--fg)}
+.empty{color:var(--muted);text-align:center;padding:26px 10px}
+.empty .e{font-size:2rem;display:block;margin-bottom:6px}
+
+.bar2{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{padding:8px 13px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--muted);font-weight:700;cursor:pointer;font-size:.86rem}
+.chips button[aria-pressed=true]{background:var(--fg);color:#0a0c16;border-color:var(--fg)}
+.chips .n{opacity:.7;margin-left:4px}
+.search{flex:1;min-width:200px;display:flex;align-items:center;gap:8px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+.search input{flex:1;min-width:0;background:none;border:0;outline:none;padding:10px 0}
+select.sel{padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:700}
+
+.warn{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:#ffc24b12;border:1px solid #ffc24b44;color:#ffe3a3;font-weight:600;margin-bottom:14px;font-size:.92rem}
 .list{display:grid;gap:12px}
-.dep{display:grid;grid-template-columns:120px 1fr 300px;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.dep{display:grid;grid-template-columns:110px 1fr 290px;gap:16px;padding:14px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
 .dep>*{min-width:0}
-.dep.pending{border-left:4px solid var(--warn)} .dep.approved{border-left:4px solid var(--ok)} .dep.rejected{border-left:4px solid var(--bad)}
-.shot{width:120px;height:170px;border-radius:10px;border:1px solid var(--line);background:#000 center/cover no-repeat;cursor:zoom-in;padding:0;display:block}
+.dep.pending{box-shadow:inset 4px 0 0 var(--amber)}.dep.approved{box-shadow:inset 4px 0 0 var(--green)}.dep.rejected{box-shadow:inset 4px 0 0 var(--red)}
+.shot{width:110px;height:160px;border-radius:12px;border:1px solid var(--line);background:#000 center/cover no-repeat;cursor:zoom-in;padding:0;display:block}
 .shot.load{background:var(--card2)}
-.top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.amt{font-size:1.6rem;font-weight:700}
-.id{color:var(--muted);font-size:.9rem}
-.st{font-size:.78rem;font-weight:700;letter-spacing:.5px;padding:3px 9px;border-radius:99px;text-transform:uppercase}
-.st.pending{background:#ffcf4d1c;color:var(--warn)} .st.approved{background:#3dd68c1c;color:var(--ok)} .st.rejected{background:#ff5a6e1c;color:var(--bad)}
-dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin-top:8px;font-size:.98rem}
-dt{color:var(--muted)} dd{overflow-wrap:anywhere}
-.flag{display:inline-block;margin:8px 6px 0 0;font-size:.86rem;font-weight:700;padding:3px 8px;border-radius:6px;background:#ffcf4d18;color:var(--warn);border:1px solid #ffcf4d55}
-.flag.red{background:#ff5a6e18;color:var(--bad);border-color:#ff5a6e55}
+.dtop{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.damt{font-size:1.5rem;font-weight:800;letter-spacing:-.3px}
+.st{font-size:.7rem;font-weight:800;letter-spacing:.6px;padding:3px 9px;border-radius:99px;text-transform:uppercase}
+.st.pending{background:#ffc24b1c;color:var(--amber)}.st.approved{background:#2ee59d1c;color:var(--green)}.st.rejected{background:#ff5a6e1c;color:var(--red)}
+.idt{color:var(--dim);font-size:.85rem;font-weight:700}
+dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin-top:8px;font-size:.9rem}
+dt{color:var(--muted)}dd{overflow-wrap:anywhere}
+.cust{background:none;border:0;padding:0;color:var(--blue);font-weight:700;cursor:pointer;text-align:left}
+.flag{display:inline-block;margin:8px 6px 0 0;font-size:.78rem;font-weight:700;padding:3px 8px;border-radius:7px;background:#ffc24b14;color:var(--amber);border:1px solid #ffc24b44}
+.flag.red{background:#ff5a6e14;color:var(--red);border-color:#ff5a6e55}
 .act{display:flex;flex-direction:column;gap:8px}
-.act label{font-size:.85rem;color:var(--muted);font-weight:700}
-.inrow{display:flex;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:9px}
-.inrow span{padding-left:10px;color:var(--warn);font-weight:700}
-.inrow input,.act select,.act textarea{flex:1;min-width:0;width:100%;background:var(--bg);border:0;color:var(--fg);font:600 1.05rem var(--body);padding:9px 10px;border-radius:9px}
-.act select,.act textarea{border:1px solid var(--line)}
-.act textarea{resize:vertical;min-height:40px;font-size:.98rem}
-.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.done{background:var(--card2);border-radius:10px;padding:10px 12px;font-size:.95rem;color:var(--muted)}
+.act label{font-size:.78rem;color:var(--muted);font-weight:700}
+.inrow{display:flex;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:10px}
+.inrow span{padding-left:10px;color:var(--amber);font-weight:800}
+.inrow input,.act select,.act textarea{flex:1;min-width:0;width:100%;background:var(--bg);border:0;padding:9px 10px;border-radius:10px;font-weight:700}
+.act select,.act textarea{border:1px solid var(--line);font-weight:600}
+.act textarea{resize:vertical;min-height:38px;font-size:.9rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.done{background:var(--bg);border-radius:12px;padding:10px 12px;font-size:.88rem;color:var(--muted)}
 .done b{color:var(--fg)}
-.small{display:flex;gap:8px;flex-wrap:wrap}
-.small button,.small a{font-size:.9rem;padding:7px 10px}
-.empty{text-align:center;color:var(--muted);padding:40px 10px;background:var(--card);border:1px dashed var(--line);border-radius:16px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
 
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;max-width:520px;margin:50px auto;text-align:center}
-.panel p{color:var(--muted);margin:8px 0 16px}
-.msg{padding:10px 14px;border-radius:10px;margin-bottom:12px;font-weight:600}
-.msg.ok{background:#3dd68c18;color:#a9f5cd;border:1px solid #3dd68c55}
-.msg.err{background:#ff5a6e18;color:#ffc0c8;border:1px solid #ff5a6e55}
-.msg.warn{background:#ffcf4d14;color:#ffe9a8;border:1px solid #ffcf4d55}
+.tbl{width:100%;border-collapse:separate;border-spacing:0 8px}
+.tbl th{text-align:left;font-size:.72rem;color:var(--dim);font-weight:800;letter-spacing:.8px;text-transform:uppercase;padding:0 12px}
+.tbl td{background:var(--card);padding:12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:.9rem;vertical-align:middle}
+.tbl td:first-child{border-left:1px solid var(--line);border-radius:14px 0 0 14px}
+.tbl td:last-child{border-right:1px solid var(--line);border-radius:0 14px 14px 0}
+.tbl tr.r{cursor:pointer}
+.tbl tr.r:hover td{background:var(--card2);border-color:var(--line2)}
+.who{display:flex;align-items:center;gap:11px;min-width:0}
+.av{width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;background:var(--hue,#38bdf8);color:#fff;overflow:hidden}
+.av img{width:100%;height:100%;object-fit:cover}
+.who>div{min-width:0}
+.who b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px}
+.who span{display:block;color:var(--muted);font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:.7rem;font-weight:800;padding:2px 8px;border-radius:99px;background:#ffffff0d;color:var(--muted);white-space:nowrap}
+.tag.g{background:#38bdf81a;color:#8fdcff}.tag.new{background:#ff4fd81a;color:#ff9be9}.tag.warn{background:#ffc24b1a;color:var(--amber)}
+.money{font-weight:800;font-variant-numeric:tabular-nums}
+.money.pos{color:var(--green)}
+.muted{color:var(--muted)}
+.clist{display:none;gap:10px}
+.cc{display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;background:var(--card);border:1px solid var(--line);width:100%;text-align:left;cursor:pointer}
+.cc .who{flex:1}
 
-details.settings{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:18px 0}
-details.settings summary{cursor:pointer;font-weight:700}
-.sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
-.sgrid label{font-size:.85rem;color:var(--muted);font-weight:700;display:flex;flex-direction:column;gap:4px}
-.sgrid input{background:var(--bg);border:1px solid var(--line);border-radius:9px;color:var(--fg);font:600 1rem var(--body);padding:9px 10px}
+.ov{position:fixed;inset:0;background:#03040acc;backdrop-filter:blur(3px);z-index:50;opacity:0;visibility:hidden;transition:.3s}
+.ov.on{opacity:1;visibility:visible}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,94vw);z-index:51;background:var(--side);border-left:1px solid var(--line);transform:translateX(105%);transition:transform .4s cubic-bezier(.2,.9,.25,1);overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:14px;visibility:hidden}
+.drawer.on{transform:none;visibility:visible}
+.dh{display:flex;justify-content:space-between;align-items:center}
+.dh h3{font-size:1rem;font-weight:800}
+#dBody{display:flex;flex-direction:column;gap:12px}
+.prof{text-align:center;padding:22px 18px}
+.prof .av{width:84px;height:84px;margin:0 auto 10px;font-size:2rem;box-shadow:0 0 0 4px var(--side),0 0 0 6px #3b4378}
+.prof h4{font-size:1.25rem;font-weight:800}
+.prof p{color:var(--muted);font-size:.88rem}
+.minis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.minis div{background:var(--bg);border-radius:12px;padding:10px 6px}
+.minis b{display:block;font-size:1.1rem;font-weight:800}.minis span{font-size:.72rem;color:var(--muted);font-weight:700}
+.info{display:grid;gap:6px}
+.info div{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;border-radius:10px;background:var(--card);font-size:.88rem}
+.info span{color:var(--muted)}.info b{text-align:right;overflow-wrap:anywhere}
+.mini-dep{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--card);font-size:.88rem}
 
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f{display:flex;flex-direction:column;gap:6px}
+.f label{font-size:.8rem;color:var(--muted);font-weight:700}
+.f input{padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-weight:700}
+.f small{color:var(--dim);font-size:.78rem}
+
+.gate{max-width:460px;margin:12vh auto;text-align:center;padding:30px}
+.gate .e{font-size:2.6rem}
+.gate h2{margin:8px 0 6px;font-size:1.3rem;justify-content:center}
+.gate p{color:var(--muted);margin-bottom:18px}
+.msg{padding:12px 14px;border-radius:12px;margin-bottom:14px;font-weight:600}
+.msg.err{background:#ff5a6e14;color:#ffc0c8;border:1px solid #ff5a6e55}
+.setup{border:1px dashed #ffc24b66;background:#ffc24b0d}
+.setup pre{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:.75rem;max-height:140px;overflow:auto;margin:10px 0;white-space:pre-wrap;color:var(--muted)}
 dialog{border:0;background:transparent;padding:0;max-width:100vw;max-height:100vh}
 dialog::backdrop{background:#000e}
-.lb{position:relative;max-width:96vw;max-height:94vh;overflow:auto;border-radius:10px}
-.lb img{display:block;max-width:96vw;max-height:90vh;cursor:zoom-in;margin:auto}
+.lb{max-width:96vw;max-height:90vh;overflow:auto;border-radius:12px}
+.lb img{display:block;max-width:96vw;max-height:88vh;cursor:zoom-in;margin:auto}
 .lb img.big{max-width:none;max-height:none;cursor:zoom-out}
 .lbbar{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px}
-#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--fg);color:#0a0912;font-weight:700;padding:10px 16px;border-radius:10px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
-#toast.on{opacity:1}
-[hidden]{display:none!important}
-@media (max-width:900px){.dep{grid-template-columns:100px 1fr}.act{grid-column:1/-1}.shot{width:100px;height:140px}.stats{grid-template-columns:repeat(2,1fr)}.sgrid{grid-template-columns:1fr 1fr}}
-@media (max-width:460px){.dep{grid-template-columns:1fr}.shot{width:100%;height:200px}}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#fff;color:#0a0c16;font-weight:800;padding:11px 18px;border-radius:12px;opacity:0;transition:.3s;pointer-events:none;z-index:60;box-shadow:0 10px 30px #0008}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.mtab{display:none}
+
+@media (max-width:1100px){.kpis{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}
+@media (max-width:900px){
+  .shell{grid-template-columns:1fr}
+  aside.side{position:fixed;inset:auto 0 0 0;height:auto;flex-direction:row;padding:8px max(8px,env(safe-area-inset-left,0px)) max(8px,env(safe-area-inset-bottom,0px));border-right:0;border-top:1px solid var(--line);z-index:40;gap:0}
+  .brand,.side .foot{display:none}
+  .nav{grid-template-columns:repeat(4,1fr);width:100%;gap:4px}
+  .nav button{flex-direction:column;gap:3px;padding:8px 4px;font-size:.72rem;justify-content:center;text-align:center;position:relative}
+  .nav .badge{position:absolute;top:2px;right:calc(50% - 24px);margin:0;font-size:.65rem;min-width:18px;padding:0 5px}
+  main{padding-bottom:110px}
+  .mtab{display:flex;gap:8px;margin-bottom:16px}
+  .tools{display:none}
+  .dep{grid-template-columns:96px 1fr}.act{grid-column:1/-1}.shot{width:96px;height:140px}
+  .tbl{display:none}.clist{display:grid}
+  .sgrid{grid-template-columns:1fr}
+}
+@media (max-width:480px){.kpis{gap:10px}.kpi{padding:14px}.kpi b{font-size:1.4rem}.kpi em{display:none}.goal{flex-direction:column;text-align:center}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-  <a class="logo" href="index.html">Al-<span>Bayada</span><small>ADMIN · DEPOSITS</small></a>
-  <div class="me" id="me" hidden><a class="btn" href="index.html">← Website</a><span id="meEmail"></span><button type="button" id="refresh">↻ Refresh</button><button type="button" id="logout">Log out</button></div>
-</header>
 
-<div id="notice"></div>
-
-<section class="panel" id="gate" hidden>
+<section class="card gate" id="gate" hidden>
+  <div class="e" id="gateE">🔐</div>
   <h2 id="gateT">Admin login</h2>
-  <p id="gateP">Log in with your admin account to review deposits.</p>
-  <a class="btn b-ok" href="login.html?next=admin-deposits.html">Log in</a>
+  <p id="gateP">Log in with your admin account to open the dashboard.</p>
+  <a class="btn pri" id="gateBtn" href="login.html?next=admin-deposits.html">Log in</a>
 </section>
 
-<div id="app" hidden>
-  <div class="stats">
-    <div class="stat p"><b id="sPending">0</b><span>Waiting for review</span></div>
-    <div class="stat t"><b id="sToday">$0</b><span>Approved today</span></div>
-    <div class="stat w"><b id="sWeek">$0</b><span>Approved last 7 days</span></div>
-    <div class="stat"><b id="sAll">$0</b><span>Customer balances (total approved)</span></div>
-  </div>
-
-  <div class="msg warn" style="margin-bottom:14px">Before you approve, open your <b>Whish app</b> and check the money actually arrived. Screenshots can be edited; your Whish history can't.</div>
-
-  <div class="bar">
-    <div class="tabs" id="tabs">
-      <button type="button" data-f="pending" aria-pressed="true">Pending <span class="n" id="nPending"></span></button>
-      <button type="button" data-f="approved" aria-pressed="false">Approved <span class="n" id="nApproved"></span></button>
-      <button type="button" data-f="rejected" aria-pressed="false">Rejected <span class="n" id="nRejected"></span></button>
-      <button type="button" data-f="all" aria-pressed="false">All</button>
+<div class="shell" id="app" hidden>
+  <aside class="side">
+    <a class="brand" href="#overview"><i>AB</i><span><b>Al-Bayada</b><small>HQ · ADMIN</small></span></a>
+    <nav class="nav" aria-label="Admin sections">
+      <button type="button" data-view="overview"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>Overview</button>
+      <button type="button" data-view="deposits"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg>Deposits<span class="badge" id="bPending" hidden></span></button>
+      <button type="button" data-view="customers"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.5c2.4.2 4 1.8 4.5 4.5"/></svg>Customers</button>
+      <button type="button" data-view="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>Settings</button>
+    </nav>
+    <div class="foot">
+      <div class="me"><div class="av" id="meAv">R</div><div><b id="meName">Admin</b><span id="meEmail"></span></div></div>
+      <a class="sbtn" href="index.html">← Back to website</a>
+      <button class="sbtn" type="button" id="logout">Log out</button>
     </div>
-    <input class="search" id="q" type="search" placeholder="Search name, phone, email, reference, #id">
-  </div>
+  </aside>
 
-  <div class="list" id="list"></div>
+  <main>
+    <div class="mtab"><a class="btn sm" href="index.html">← Website</a><button class="btn sm" type="button" id="refresh2">↻ Refresh</button></div>
+    <div class="top">
+      <div><h1 id="hello">Welcome back</h1><p id="sub"></p></div>
+      <div class="tools"><span class="live"><i></i>Live · updates every 30s</span><button class="btn" type="button" id="refresh">↻ Refresh</button></div>
+    </div>
+    <div id="notice"></div>
 
-  <details class="settings">
-    <summary>⚙ Deposit settings (shown to customers)</summary>
-    <form id="sform" class="sgrid">
-      <label>Whish number<input name="whish_number"></label>
-      <label>Name on the account<input name="whish_name"></label>
-      <label>Minimum deposit ($)<input name="min_deposit_usd" inputmode="decimal"></label>
-      <label>LBP per $1<input name="lbp_rate" inputmode="numeric"></label>
-      <div style="grid-column:1/-1"><button class="b-ok" type="submit">Save settings</button></div>
-    </form>
-  </details>
+    <section data-sec="overview">
+      <div class="kpis">
+        <button type="button" class="card kpi" data-go="deposits" style="--c1:#ffc24b26"><div class="ic">⏳</div><b id="kPending">0</b><span>Deposits waiting</span></button>
+        <div class="card kpi" style="--c1:#2ee59d26"><div class="ic">💵</div><b id="kToday">$0</b><span>Approved today</span><em id="kTodayN" hidden></em></div>
+        <button type="button" class="card kpi" data-go="customers" style="--c1:#38bdf826"><div class="ic">👥</div><b id="kCust">–</b><span>Customers</span><em id="kNew" hidden></em></button>
+        <div class="card kpi" style="--c1:#8b5cf62e"><div class="ic">🏦</div><b id="kBal">$0</b><span>Customer balances</span></div>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <h2>Deposits · last 14 days <span class="muted" style="font-size:.82rem;font-weight:700" id="k14"></span></h2>
+          <div class="chart" id="chart"></div>
+        </div>
+        <div class="card">
+          <h2>Today's goal <button type="button" data-go="settings">Change</button></h2>
+          <div class="goal">
+            <div class="ring"><svg viewBox="0 0 120 120"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><circle cx="60" cy="60" r="50" fill="none" stroke="#222947" stroke-width="12"/><circle id="ringArc" cx="60" cy="60" r="50" fill="none" stroke="url(#rg)" stroke-width="12" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" style="transition:stroke-dashoffset 1s cubic-bezier(.2,.9,.25,1)"/></svg><div><span><b id="ringPct">0%</b><small>of goal</small></span></div></div>
+            <div><p class="big" id="goalTxt">$0 of $50</p><p id="goalMsg">Let's get the first one in.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="card"><h2>Needs your attention <button type="button" data-go="deposits">See all</button></h2><div class="feed" id="todo"></div></div>
+        <div class="card"><h2>Newest customers <button type="button" data-go="customers">See all</button></h2><div class="feed" id="newest"></div></div>
+      </div>
+    </section>
+
+    <section data-sec="deposits" hidden>
+      <div class="warn">⚠️ <span>Before you approve, open your <b>Whish app</b> and check the money arrived. Screenshots can be edited; your Whish history can't.</span></div>
+      <div class="bar2">
+        <div class="chips" id="dTabs">
+          <button type="button" data-f="pending" aria-pressed="true">Pending<span class="n" id="nP"></span></button>
+          <button type="button" data-f="approved" aria-pressed="false">Approved<span class="n" id="nA"></span></button>
+          <button type="button" data-f="rejected" aria-pressed="false">Rejected<span class="n" id="nR"></span></button>
+          <button type="button" data-f="all" aria-pressed="false">All</button>
+        </div>
+        <label class="search">🔎<input id="dq" type="search" placeholder="Search name, phone, email, reference, #id"></label>
+      </div>
+      <div class="list" id="dList"></div>
+    </section>
+
+    <section data-sec="customers" hidden>
+      <div id="cSetup"></div>
+      <div id="cWrap">
+      <div class="bar2">
+        <div class="chips" id="cTabs">
+          <button type="button" data-f="all" aria-pressed="true">All<span class="n" id="cnAll"></span></button>
+          <button type="button" data-f="new" aria-pressed="false">New this week<span class="n" id="cnNew"></span></button>
+          <button type="button" data-f="bal" aria-pressed="false">Has balance<span class="n" id="cnBal"></span></button>
+          <button type="button" data-f="pend" aria-pressed="false">Waiting deposit<span class="n" id="cnPend"></span></button>
+          <button type="button" data-f="never" aria-pressed="false">Never deposited<span class="n" id="cnNever"></span></button>
+        </div>
+      </div>
+      <div class="bar2">
+        <label class="search">🔎<input id="cq" type="search" placeholder="Search name, email or phone"></label>
+        <select class="sel" id="cSort" aria-label="Sort customers">
+          <option value="new">Newest first</option><option value="active">Last active</option><option value="bal">Highest balance</option><option value="dep">Most deposits</option><option value="name">Name A–Z</option>
+        </select>
+        <button class="btn" type="button" id="csv">⬇ Export CSV</button>
+      </div>
+      <table class="tbl" aria-label="Customers">
+        <thead><tr><th>Customer</th><th>Phone</th><th>Joined</th><th>Last active</th><th>Deposits</th><th>Balance</th><th></th></tr></thead>
+        <tbody id="cBody"></tbody>
+      </table>
+      <div class="clist" id="cCards"></div>
+      </div>
+    </section>
+
+    <section data-sec="settings" hidden>
+      <div class="grid2">
+        <form class="card" id="sform">
+          <h2>Deposit settings <span class="muted" style="font-size:.8rem;font-weight:600">customers see these</span></h2>
+          <div class="sgrid">
+            <div class="f"><label for="s1">Whish number</label><input id="s1" name="whish_number"></div>
+            <div class="f"><label for="s2">Name on the account</label><input id="s2" name="whish_name"></div>
+            <div class="f"><label for="s3">Minimum deposit ($)</label><input id="s3" name="min_deposit_usd" inputmode="decimal"></div>
+            <div class="f"><label for="s4">LBP per $1</label><input id="s4" name="lbp_rate" inputmode="numeric"><small>Used to convert LBP deposits.</small></div>
+          </div>
+          <div style="margin-top:16px"><button class="btn pri" type="submit">Save settings</button></div>
+        </form>
+        <form class="card" id="gform">
+          <h2>Daily goal <span class="muted" style="font-size:.8rem;font-weight:600">just for you</span></h2>
+          <div class="f"><label for="g1">Approved deposits per day ($)</label><input id="g1" inputmode="decimal"><small>Shown as the ring on your Overview. Saved on this device.</small></div>
+          <div style="margin-top:16px"><button class="btn pri" type="submit">Save goal</button></div>
+        </form>
+      </div>
+    </section>
+  </main>
 </div>
-</div>
 
-<dialog id="lb"><div class="lbbar"><a class="btn" id="lbOpen" target="_blank" rel="noopener">Open full size ↗</a><button type="button" onclick="document.getElementById('lb').close()">Close ✕</button></div>
+<div class="ov" id="ov"></div>
+<aside class="drawer" id="drawer" aria-label="Customer details" aria-hidden="true">
+  <div class="dh"><h3>Customer</h3><button class="btn sm" type="button" id="dClose">✕ Close</button></div>
+  <div id="dBody"></div>
+</aside>
+
+<dialog id="lb"><div class="lbbar"><a class="btn" id="lbOpen" target="_blank" rel="noopener">Open full size ↗</a><button class="btn" type="button" onclick="document.getElementById('lb').close()">Close ✕</button></div>
   <div class="lb"><img id="lbImg" alt="Receipt screenshot"></div></dialog>
 <div id="toast" role="status"></div>
 
@@ -158,189 +367,362 @@ var BUCKET = "deposit-proofs";
 (function(){
   var $ = function(id){ return document.getElementById(id) };
   var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-  var all = [], urls = {}, filter = 'pending', settings = {};
+  var deps = [], users = null, usersErr = null, urls = {}, settings = {}, me = null;
+  var dFilter = 'pending', cFilter = 'all', view = 'overview';
   var REASONS = ['Money not received in Whish','Amount does not match the screenshot','Screenshot is not clear','Old or already-used transfer','Sent to the wrong number'];
+  var GOAL_KEY = 'ab_admin_goal';
 
   function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]}) }
   function say(type, html){ $('notice').innerHTML = html ? '<div class="msg '+type+'">'+html+'</div>' : '' }
-  function toast(t){ var e=$('toast'); e.textContent=t; e.classList.add('on'); clearTimeout(e._t); e._t=setTimeout(function(){ e.classList.remove('on') },2500) }
+  function toast(t){ var e=$('toast'); e.textContent=t; e.classList.add('on'); clearTimeout(e._t); e._t=setTimeout(function(){ e.classList.remove('on') },2600) }
   function money(n,c){ n=Number(n)||0; return c==='LBP' ? n.toLocaleString('en-US',{maximumFractionDigits:0})+' LBP' : '$'+n.toFixed(2) }
-  function usd(n){ return '$'+(Number(n)||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}) }
+  function usd(n){ n=Number(n)||0; return '$'+n.toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2}) }
   function bDay(d){ return new Date(d).toLocaleDateString('en-CA',{timeZone:'Asia/Beirut'}) }
   function dayDiff(a,b){ return Math.round((new Date(a+'T12:00:00Z')-new Date(b+'T12:00:00Z'))/864e5) }
   function waNum(p){ var d=String(p||'').replace(/\D/g,''); if(!d) return ''; if(d.indexOf('961')!==0) d='961'+d.replace(/^0/,''); return d }
+  function ago(t){
+    if(!t) return 'never';
+    var s=(Date.now()-new Date(t))/1000;
+    if(s<60) return 'just now'; if(s<3600) return Math.floor(s/60)+'m ago'; if(s<86400) return Math.floor(s/3600)+'h ago';
+    if(s<86400*30) return Math.floor(s/86400)+'d ago';
+    return new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+  }
+  function fdate(t){ return t ? new Date(t).toLocaleDateString('en-GB',{timeZone:'Asia/Beirut',day:'numeric',month:'short',year:'numeric'}) : '—' }
+  function fdt(t){ return t ? new Date(t).toLocaleString('en-GB',{timeZone:'Asia/Beirut',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}) : '—' }
+  var HUES = ['#38bdf8','#8b5cf6','#ff4fd8','#2ee59d','#ffc24b','#ff7a59','#22d3ee','#a3e635'];
+  function hue(s){ var h=0; s=String(s||''); for(var i=0;i<s.length;i++) h=(h*31+s.charCodeAt(i))|0; return HUES[Math.abs(h)%HUES.length] }
+  function nameOf(u){ return u.full_name || (u.email||'').split('@')[0] || 'Customer' }
+  function avatar(u){
+    var n = nameOf(u);
+    return '<div class="av" style="--hue:'+hue(u.email)+'">'+(u.avatar_url ? '<img src="'+esc(u.avatar_url)+'" alt="" referrerpolicy="no-referrer" loading="lazy">' : esc((n[0]||'?').toUpperCase()))+'</div>';
+  }
+  function accNo(id){ var n = parseInt(String(id).replace(/-/g,'').slice(0,8),16); return isNaN(n) ? '' : '#'+(n % 900000 + 100000) }
 
-  /* ---------- auth ---------- */
+  /* navigation */
+  function go(v){
+    if(['overview','deposits','customers','settings'].indexOf(v)<0) v='overview';
+    view = v;
+    document.querySelectorAll('[data-sec]').forEach(function(s){ s.hidden = s.dataset.sec!==v });
+    document.querySelectorAll('.nav button').forEach(function(b){ if(b.dataset.view===v) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current') });
+    if(location.hash.slice(1)!==v) history.replaceState(null,'','#'+v);
+    closeDrawer(); header(); window.scrollTo(0,0);
+  }
+  document.querySelectorAll('.nav button').forEach(function(b){ b.onclick=function(){ go(b.dataset.view) } });
+  window.addEventListener('hashchange', function(){ go(location.hash.slice(1)) });
+
+  function header(){
+    var h = Number(new Date().toLocaleString('en-US',{timeZone:'Asia/Beirut',hour:'numeric',hour12:false}));
+    var part = h<5||h>=22 ? 'Late night grind' : h<12 ? 'Good morning' : h<17 ? 'Good afternoon' : 'Good evening';
+    var first = me ? nameOf(me).split(' ')[0] : '';
+    var titles = {overview: part+(first?', '+first:'')+' 👋', deposits:'Deposits', customers:'Customers', settings:'Settings'};
+    $('hello').textContent = titles[view];
+    var today = new Date().toLocaleDateString('en-GB',{timeZone:'Asia/Beirut',weekday:'long',day:'numeric',month:'long'});
+    var pend = deps.filter(function(d){ return d.status==='pending' }).length;
+    var subs = {
+      overview: today + ' · ' + (pend ? pend+' deposit'+(pend>1?'s':'')+' waiting for you' : 'all caught up ✨'),
+      deposits: 'Check the money in Whish, then approve or reject.',
+      customers: users && !usersErr ? users.length+' accounts on Al-Bayada' : 'Everyone who made an account',
+      settings: 'What customers see on the deposit page, and your daily goal.'
+    };
+    $('sub').textContent = subs[view];
+  }
+
+  /* auth */
   async function start(){
     var s = await sb.auth.getSession(), u = s.data.session && s.data.session.user;
     if(!u){ $('gate').hidden=false; return; }
-    $('me').hidden=false; $('meEmail').textContent=u.email;
     var a = await sb.rpc('is_admin');
-    if(a.error){
-      $('gate').hidden=false; $('gateT').textContent='Setup needed';
-      $('gateP').textContent='The deposits database isn\'t set up yet. Run the setup script in Supabase → SQL Editor, then refresh.'; return;
-    }
-    if(!a.data){
-      $('gate').hidden=false; $('gateT').textContent='Not an admin account';
-      $('gateP').innerHTML='You\'re logged in as <b>'+esc(u.email)+'</b>, which isn\'t an admin. Log out and log in with your admin account.'; return;
-    }
-    $('app').hidden=false;
-    loadSettings(); load();
-    setInterval(function(){ if(!document.hidden) load(true) }, 30000);
+    if(a.error){ gate('🛠️','Setup needed','The database isn\'t set up yet. Run the setup script in Supabase, then refresh.'); return; }
+    if(!a.data){ gate('🚫','Not an admin account','You\'re logged in as <b>'+esc(u.email)+'</b>, which isn\'t an admin.'); return; }
+    var md = u.user_metadata||{};
+    me = { full_name: md.full_name||md.name, email: u.email, avatar_url: md.avatar_url||md.picture };
+    $('meName').textContent = nameOf(me); $('meEmail').textContent = u.email;
+    $('meAv').innerHTML = me.avatar_url ? '<img src="'+esc(me.avatar_url)+'" alt="" referrerpolicy="no-referrer">' : esc(nameOf(me)[0].toUpperCase());
+    $('app').hidden = false;
+    go(location.hash.slice(1) || 'overview');
+    loadSettings(); loadDeps(); loadUsers();
+    setInterval(function(){ if(!document.hidden){ loadDeps(true); loadUsers(true); } }, 30000);
   }
-  $('logout').onclick = async function(){ await sb.auth.signOut(); location.reload() };
-  $('refresh').onclick = function(){ load() };
+  function gate(e,t,p){ $('gate').hidden=false; $('gateE').textContent=e; $('gateT').textContent=t; $('gateP').innerHTML=p; $('gateBtn').textContent='← Back to website'; $('gateBtn').href='index.html' }
+  $('logout').onclick = async function(){ await sb.auth.signOut(); location.href='index.html' };
+  $('refresh').onclick = $('refresh2').onclick = async function(){ await Promise.all([loadDeps(), loadUsers()]); toast('↻ Up to date') };
 
-  /* ---------- data ---------- */
+  /* data */
   var lastPending = null;
-  async function load(quiet){
+  async function loadDeps(quiet){
     var r = await sb.from('deposits').select('*').order('created_at',{ascending:false}).limit(1000);
     if(r.error){ if(!quiet) say('err','Could not load deposits: '+esc(r.error.message)); return; }
-    all = r.data || [];
-    var need = all.filter(function(d){ return !urls[d.proof_path] }).map(function(d){ return d.proof_path }).slice(0,200);
+    deps = r.data || [];
+    var need = deps.filter(function(d){ return !urls[d.proof_path] }).map(function(d){ return d.proof_path }).slice(0,200);
     if(need.length){
       var su = await sb.storage.from(BUCKET).createSignedUrls(need, 3600);
       (su.data||[]).forEach(function(x){ if(x.signedUrl) urls[x.path] = x.signedUrl });
     }
-    var pend = all.filter(function(d){ return d.status==='pending' }).length;
-    document.title = (pend ? '('+pend+') ' : '') + 'Deposits · Al-Bayada admin';
-    if(quiet && lastPending!==null && pend>lastPending) toast('New deposit waiting for review');
+    var pend = deps.filter(function(d){ return d.status==='pending' }).length;
+    document.title = (pend ? '('+pend+') ' : '') + 'Al-Bayada HQ';
+    $('bPending').hidden = !pend; $('bPending').textContent = pend;
+    if(quiet && lastPending!==null && pend>lastPending) toast('💸 New deposit waiting for review');
     lastPending = pend;
-    stats(); render();
+    renderAll();
   }
+  var lastUsers = null;
+  async function loadUsers(quiet){
+    var r = await sb.rpc('admin_users');
+    if(r.error){ usersErr = r.error; users = users || []; renderAll(); return; }
+    usersErr = null; users = r.data || [];
+    if(quiet && lastUsers!==null && users.length>lastUsers) toast('🎉 New customer just signed up');
+    lastUsers = users.length;
+    renderAll();
+  }
+  function renderAll(){ header(); overview(); depList(); custList(); }
 
-  function stats(){
-    var today = bDay(Date.now()), t=0, w=0, tot=0, c={pending:0,approved:0,rejected:0};
-    all.forEach(function(d){
-      c[d.status]++;
+  /* overview */
+  function overview(){
+    var today = bDay(Date.now()), t=0, tn=0, tot=0;
+    var pend = deps.filter(function(d){ return d.status==='pending' });
+    deps.forEach(function(d){
       if(d.status!=='approved') return;
-      var v = Number(d.credited_usd)||0; tot+=v;
-      var rd = bDay(d.reviewed_at||d.created_at);
-      if(rd===today) t+=v;
-      if(dayDiff(today, rd) < 7) w+=v;
+      var v=Number(d.credited_usd)||0; tot+=v;
+      if(bDay(d.reviewed_at||d.created_at)===today){ t+=v; tn++; }
     });
-    $('sPending').textContent=c.pending; $('sToday').textContent=usd(t); $('sWeek').textContent=usd(w); $('sAll').textContent=usd(tot);
-    $('nPending').textContent=c.pending||''; $('nApproved').textContent=c.approved||''; $('nRejected').textContent=c.rejected||'';
+    $('kPending').textContent = pend.length;
+    $('kToday').textContent = usd(t);
+    $('kTodayN').hidden = !tn; $('kTodayN').textContent = tn+' approved';
+    $('kBal').textContent = usd(tot);
+    if(users && !usersErr){
+      $('kCust').textContent = users.length;
+      var nw = users.filter(function(u){ return dayDiff(today, bDay(u.created_at)) < 7 }).length;
+      $('kNew').hidden = !nw; $('kNew').textContent = '+'+nw+' this week';
+    } else { $('kCust').textContent = '–'; $('kNew').hidden = true; }
+
+    var days = [], sum14 = 0;
+    for(var i=13;i>=0;i--) days.push({ d:new Date(Date.now()-i*864e5).toLocaleDateString('en-CA',{timeZone:'Asia/Beirut'}), v:0 });
+    var idx = {}; days.forEach(function(x){ idx[x.d]=x });
+    deps.forEach(function(d){ if(d.status!=='approved') return; var x = idx[bDay(d.reviewed_at||d.created_at)]; if(x) x.v += Number(d.credited_usd)||0 });
+    var max = Math.max.apply(null, days.map(function(x){ return x.v })) || 1;
+    days.forEach(function(x){ sum14 += x.v });
+    $('k14').textContent = usd(sum14)+' total';
+    $('chart').innerHTML = days.map(function(x,i){
+      var h = x.v ? Math.max(6, x.v/max*100) : 3, dt = new Date(x.d+'T12:00:00Z');
+      return '<div class="col'+(i===13?' today':'')+'"><div class="bar'+(x.v?'':' zero')+'" style="height:'+h+'%" data-v="'+usd(x.v)+' · '+dt.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+'"></div><span>'+(i===13?'Today':dt.getUTCDate())+'</span></div>';
+    }).join('');
+
+    var goal = parseFloat(localStorage.getItem(GOAL_KEY)) || 50;
+    var pct = Math.min(1, t/goal);
+    $('ringArc').style.strokeDashoffset = (314.16*(1-pct)).toFixed(1);
+    $('ringPct').textContent = Math.round(t/goal*100)+'%';
+    $('goalTxt').textContent = usd(t)+' of '+usd(goal);
+    $('goalMsg').textContent = t>=goal ? '🏆 Goal smashed! Everything from here is bonus.'
+      : t>=goal*.5 ? '🔥 Over halfway. Keep it going.'
+      : t>0 ? '🚀 Good start. '+usd(goal-t)+' to go.'
+      : pend.length ? '⏳ '+pend.length+' waiting. Approve and watch this fill up.'
+      : '☕ Quiet so far. Share the site and bring in the first one.';
+
+    var oldest = pend.slice().reverse().slice(0,4);
+    $('todo').innerHTML = oldest.length ? oldest.map(function(d){
+      return '<button class="fi" type="button" data-go="deposits"><span class="dot" style="background:#ffc24b1f">⏳</span><div><b>'+esc(d.customer_name||'Customer')+'</b><span>Deposit #'+d.id+' · '+ago(d.created_at)+'</span></div><span class="amt">'+esc(money(d.amount,d.currency))+'</span></button>';
+    }).join('') : '<p class="empty"><span class="e">🎉</span>Nothing waiting. You\'re all caught up.</p>';
+
+    if(usersErr) $('newest').innerHTML = '<p class="empty"><span class="e">🧩</span>One quick setup step to see customers.<br><br><button class="btn sm" type="button" data-go="customers">Open Customers</button></p>';
+    else if(!users) $('newest').innerHTML = '<p class="empty">Loading…</p>';
+    else $('newest').innerHTML = users.length ? users.slice(0,5).map(function(u){
+      return '<button class="fi" type="button" data-uid="'+esc(u.id)+'">'+avatar(u)+'<div><b>'+esc(nameOf(u))+'</b><span>Joined '+ago(u.created_at)+' · '+(u.provider==='google'?'Google':'Email')+'</span></div>'+(Number(u.balance)>0?'<span class="amt" style="color:var(--green)">'+usd(u.balance)+'</span>':'')+'</button>';
+    }).join('') : '<p class="empty">No customers yet.</p>';
   }
 
-  function balanceOf(uid){ return all.reduce(function(s,d){ return s + (d.user_id===uid && d.status==='approved' ? Number(d.credited_usd)||0 : 0) },0) }
-
+  /* deposits */
+  function balanceOf(uid){ return deps.reduce(function(s,d){ return s + (d.user_id===uid && d.status==='approved' ? Number(d.credited_usd)||0 : 0) },0) }
   function flags(d){
-    var f = [], sub = bDay(d.created_at), age = dayDiff(sub, d.txn_date);
+    var f = [], age = dayDiff(bDay(d.created_at), d.txn_date);
     if(age>=2) f.push(['Transfer was '+age+' days before submitting', age>=7]);
-    var sameAmt = all.filter(function(x){ return x.id!==d.id && x.user_id===d.user_id && x.txn_date===d.txn_date && Number(x.amount)===Number(d.amount) && x.currency===d.currency });
-    if(sameAmt.length) f.push(['Same amount & date as #'+sameAmt.map(function(x){return x.id}).join(', #'), true]);
-    var rej = all.filter(function(x){ return x.user_id===d.user_id && x.status==='rejected' }).length;
-    if(rej) f.push([rej+' rejected deposit'+(rej>1?'s':'')+' before', rej>=2]);
+    var same = deps.filter(function(x){ return x.id!==d.id && x.user_id===d.user_id && x.txn_date===d.txn_date && Number(x.amount)===Number(d.amount) && x.currency===d.currency });
+    if(same.length) f.push(['Same amount & date as #'+same.map(function(x){return x.id}).join(', #'), true]);
+    var rej = deps.filter(function(x){ return x.user_id===d.user_id && x.status==='rejected' }).length;
+    if(rej) f.push([rej+' rejected before', rej>=2]);
     if(!d.txn_ref) f.push(['No reference given', false]);
     return f.map(function(x){ return '<span class="flag'+(x[1]?' red':'')+'">⚠ '+esc(x[0])+'</span>' }).join('');
   }
-
-  function suggestCredit(d){
-    if(d.currency==='USD') return Number(d.amount).toFixed(2);
-    var r = parseFloat(settings.lbp_rate); return r>0 ? (Number(d.amount)/r).toFixed(2) : '';
-  }
-
-  function render(){
-    var q = $('q').value.trim().toLowerCase();
-    var rows = all.filter(function(d){
-      if(filter!=='all' && d.status!==filter) return false;
-      if(!q) return true;
-      return [d.id,'#'+d.id,d.customer_name,d.customer_email,d.customer_phone,d.sender_whish,d.txn_ref].join(' ').toLowerCase().indexOf(q)>-1;
+  function suggest(d){ if(d.currency==='USD') return Number(d.amount).toFixed(2); var r=parseFloat(settings.lbp_rate); return r>0 ? (Number(d.amount)/r).toFixed(2) : '' }
+  function depList(force){
+    var c={pending:0,approved:0,rejected:0}; deps.forEach(function(d){ c[d.status]++ });
+    $('nP').textContent=c.pending||''; $('nA').textContent=c.approved||''; $('nR').textContent=c.rejected||'';
+    if(!force && document.activeElement && $('dList').contains(document.activeElement) && document.activeElement.matches('input,textarea,select')) return; // don't wipe what you're typing
+    var q = $('dq').value.trim().toLowerCase();
+    var rows = deps.filter(function(d){
+      if(dFilter!=='all' && d.status!==dFilter) return false;
+      return !q || [d.id,'#'+d.id,d.customer_name,d.customer_email,d.customer_phone,d.sender_whish,d.txn_ref].join(' ').toLowerCase().indexOf(q)>-1;
     });
-    if(filter==='pending') rows.reverse(); // oldest first, so nobody waits forever
-    if(!rows.length){ $('list').innerHTML='<div class="empty">'+(filter==='pending'?'🎉 No deposits waiting. You\'re all caught up.':'Nothing here.')+'</div>'; return; }
-    $('list').innerHTML = rows.map(card).join('');
+    if(dFilter==='pending') rows.reverse();
+    $('dList').innerHTML = rows.length ? rows.map(depCard).join('') : '<div class="card empty"><span class="e">'+(dFilter==='pending'?'🎉':'🗂️')+'</span>'+(dFilter==='pending'?'No deposits waiting. You\'re all caught up.':'Nothing here.')+'</div>';
   }
-
-  function card(d){
-    var url = urls[d.proof_path];
-    var sub = new Date(d.created_at).toLocaleString('en-GB',{timeZone:'Asia/Beirut',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
-    var phone = d.sender_whish || d.customer_phone;
-    var head = '<div class="top"><span class="amt">'+esc(money(d.amount,d.currency))+'</span><span class="st '+d.status+'">'+d.status+'</span><span class="id">#'+d.id+'</span></div>';
-    var info = '<dl>'+
-      '<dt>Customer</dt><dd><b>'+esc(d.customer_name||'—')+'</b> · '+esc(d.customer_email||'')+'</dd>'+
-      '<dt>Sent from</dt><dd>'+esc(d.sender_whish||'—')+(d.customer_phone && d.customer_phone!==d.sender_whish ? ' <span style="color:var(--muted)">(account: '+esc(d.customer_phone)+')</span>':'')+'</dd>'+
+  function depCard(d){
+    var url = urls[d.proof_path], wa = waNum(d.sender_whish || d.customer_phone);
+    var info = '<div class="dtop"><span class="damt">'+esc(money(d.amount,d.currency))+'</span><span class="st '+d.status+'">'+d.status+'</span><span class="idt">#'+d.id+'</span></div>'+
+      '<dl><dt>Customer</dt><dd><button class="cust" type="button" data-uid="'+esc(d.user_id)+'">'+esc(d.customer_name||'—')+'</button> <span class="muted">· '+esc(d.customer_email||'')+'</span></dd>'+
+      '<dt>Sent from</dt><dd>'+esc(d.sender_whish||'—')+'</dd>'+
       '<dt>Transfer date</dt><dd><b>'+esc(d.txn_date)+'</b></dd>'+
       '<dt>Reference</dt><dd>'+esc(d.txn_ref||'—')+'</dd>'+
-      '<dt>Submitted</dt><dd>'+esc(sub)+'</dd>'+
-      '<dt>Balance now</dt><dd>'+usd(balanceOf(d.user_id))+'</dd>'+
-      '</dl>'+(d.status==='pending' ? flags(d) : '');
-    var wa = waNum(phone);
+      '<dt>Submitted</dt><dd>'+esc(fdt(d.created_at))+' <span class="muted">('+ago(d.created_at)+')</span></dd>'+
+      '<dt>Balance now</dt><dd>'+usd(balanceOf(d.user_id))+'</dd></dl>'+(d.status==='pending'?flags(d):'');
     var act;
     if(d.status==='pending'){
-      act = '<div class="act">'+
-        '<label for="c'+d.id+'">Amount to add to balance</label>'+
-        '<div class="inrow"><span>$</span><input id="c'+d.id+'" inputmode="decimal" value="'+esc(suggestCredit(d))+'"></div>'+
-        (d.currency==='LBP' ? '<div style="font-size:.85rem;color:var(--muted)">Sent in LBP; converted at '+esc(settings.lbp_rate||'?')+' LBP/$. Change it if needed.</div>' : '')+
+      act = '<div class="act"><label for="c'+d.id+'">Amount to add to balance</label>'+
+        '<div class="inrow"><span>$</span><input id="c'+d.id+'" inputmode="decimal" value="'+esc(suggest(d))+'"></div>'+
+        (d.currency==='LBP'?'<small class="muted" style="font-size:.78rem">Sent in LBP; converted at '+esc(settings.lbp_rate||'?')+' LBP/$.</small>':'')+
         '<select id="r'+d.id+'" aria-label="Rejection reason"><option value="">Reason (for reject)…</option>'+REASONS.map(function(r){ return '<option>'+esc(r)+'</option>' }).join('')+'<option value="__other">Other…</option></select>'+
-        '<textarea id="n'+d.id+'" placeholder="Note to customer (optional)" rows="1"></textarea>'+
-        '<div class="btns"><button class="b-ok" type="button" data-act="approve" data-id="'+d.id+'">✓ Approve</button><button class="b-bad" type="button" data-act="reject" data-id="'+d.id+'">✕ Reject</button></div>'+
-        (wa ? '<div class="small"><a class="btn b-wa" target="_blank" rel="noopener" href="https://wa.me/'+wa+'">💬 WhatsApp customer</a></div>' : '')+
-        '</div>';
+        '<textarea id="n'+d.id+'" rows="1" placeholder="Note to customer (optional)"></textarea>'+
+        '<div class="two"><button class="btn ok" type="button" data-act="approve" data-id="'+d.id+'">✓ Approve</button><button class="btn no" type="button" data-act="reject" data-id="'+d.id+'">✕ Reject</button></div>'+
+        (wa?'<a class="btn wa sm" target="_blank" rel="noopener" href="https://wa.me/'+wa+'">💬 WhatsApp customer</a>':'')+'</div>';
     } else {
-      var rv = d.reviewed_at ? new Date(d.reviewed_at).toLocaleString('en-GB',{timeZone:'Asia/Beirut',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}) : '';
+      var first = (d.customer_name||'').split(' ')[0];
       var msg = d.status==='approved'
-        ? 'Hi '+(d.customer_name||'').split(' ')[0]+'! Your Whish deposit #'+d.id+' was confirmed: '+usd(d.credited_usd)+' was added to your Al-Bayada balance. 🎉'
-        : 'Hi '+(d.customer_name||'').split(' ')[0]+', we couldn\'t confirm your Whish deposit #'+d.id+'. Reason: '+(d.admin_note||'not received')+'. Reply here if you think this is a mistake.';
-      act = '<div class="act"><div class="done">'+(d.status==='approved' ? 'Added <b>'+usd(d.credited_usd)+'</b>' : 'Rejected')+
-        (d.admin_note ? '<br>Note: <b>'+esc(d.admin_note)+'</b>' : '')+'<br>'+esc(rv)+(d.reviewed_by?' · '+esc(d.reviewed_by):'')+'</div>'+
-        '<div class="small">'+(wa ? '<a class="btn b-wa" target="_blank" rel="noopener" href="https://wa.me/'+wa+'?text='+encodeURIComponent(msg)+'">💬 Tell customer</a>' : '')+
-        '<button type="button" data-act="reopen" data-id="'+d.id+'">↶ Undo</button></div></div>';
+        ? 'Hi '+first+'! Your Whish deposit #'+d.id+' was confirmed: '+usd(d.credited_usd)+' was added to your Al-Bayada balance. 🎉'
+        : 'Hi '+first+', we couldn\'t confirm your Whish deposit #'+d.id+'. Reason: '+(d.admin_note||'not received')+'. Reply here if you think this is a mistake.';
+      act = '<div class="act"><div class="done">'+(d.status==='approved'?'Added <b>'+usd(d.credited_usd)+'</b>':'Rejected')+(d.admin_note?'<br>Note: <b>'+esc(d.admin_note)+'</b>':'')+'<br>'+esc(fdt(d.reviewed_at))+'</div>'+
+        '<div class="row">'+(wa?'<a class="btn wa sm" target="_blank" rel="noopener" href="https://wa.me/'+wa+'?text='+encodeURIComponent(msg)+'">💬 Tell customer</a>':'')+'<button class="btn sm" type="button" data-act="reopen" data-id="'+d.id+'">↶ Undo</button></div></div>';
     }
-    return '<article class="dep '+d.status+'">'+
-      '<button class="shot'+(url?'':' load')+'" type="button" data-shot="'+esc(d.proof_path)+'" '+(url?'style="background-image:url(\''+esc(url)+'\')"':'')+' aria-label="Open screenshot for deposit #'+d.id+'"></button>'+
-      '<div>'+head+info+'</div>'+act+'</article>';
+    return '<article class="dep '+d.status+'"><button class="shot'+(url?'':' load')+'" type="button" data-shot="'+esc(d.proof_path)+'" '+(url?'style="background-image:url(\''+esc(url)+'\')"':'')+' aria-label="Open screenshot for deposit #'+d.id+'"></button><div>'+info+'</div>'+act+'</article>';
   }
+  $('dTabs').addEventListener('click', function(e){ var b=e.target.closest('button'); if(!b) return; dFilter=b.dataset.f; this.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', x===b) }); depList(true) });
+  $('dq').addEventListener('input', function(){ depList(true) });
 
-  /* ---------- actions ---------- */
-  $('tabs').addEventListener('click', function(e){
-    var b = e.target.closest('button'); if(!b) return;
-    filter = b.dataset.f;
-    this.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', x===b) });
-    render();
-  });
-  $('q').addEventListener('input', render);
-
-  $('list').addEventListener('click', async function(e){
+  document.addEventListener('click', async function(e){
+    var g = e.target.closest('[data-go]'); if(g){ e.preventDefault(); go(g.dataset.go); return; }
     var s = e.target.closest('[data-shot]');
-    if(s){ var u = urls[s.dataset.shot]; if(!u) return;
-      $('lbImg').src = u; $('lbImg').classList.remove('big'); $('lbOpen').href = u; $('lb').showModal(); return; }
+    if(s){ var u = urls[s.dataset.shot]; if(!u) return; $('lbImg').src=u; $('lbImg').classList.remove('big'); $('lbOpen').href=u; $('lb').showModal(); return; }
+    if(e.target.closest('a')) return;
+    var c = e.target.closest('[data-uid]'); if(c){ openCustomer(c.dataset.uid); return; }
     var b = e.target.closest('[data-act]'); if(!b) return;
-    var id = Number(b.dataset.id), d = all.find(function(x){ return x.id===id }); if(!d) return;
+    var id = Number(b.dataset.id), d = deps.find(function(x){ return x.id===id }); if(!d) return;
     var act = b.dataset.act, r;
-
     if(act==='approve'){
-      var c = parseFloat(($('c'+id).value||'').replace(/[, $]/g,''));
-      if(!(c>0)){ $('c'+id).focus(); return toast('Enter the amount to add'); }
-      if(d.currency==='USD' && Math.abs(c-Number(d.amount))>0.009 && !confirm('You\'re adding '+usd(c)+' but the customer said '+money(d.amount,d.currency)+'. Continue?')) return;
-      if(!confirm('Approve #'+id+' and add '+usd(c)+' to '+(d.customer_name||'this customer')+'\'s balance?\n\nDid you check the money arrived in your Whish app?')) return;
-      b.disabled = true;
-      r = await sb.rpc('review_deposit',{ p_id:id, p_approve:true, p_credit:c, p_note:$('n'+id).value });
+      var cr = parseFloat(($('c'+id).value||'').replace(/[, $]/g,''));
+      if(!(cr>0)){ $('c'+id).focus(); return toast('Enter the amount to add'); }
+      if(d.currency==='USD' && Math.abs(cr-Number(d.amount))>0.009 && !confirm('You\'re adding '+usd(cr)+' but the customer said '+money(d.amount,d.currency)+'. Continue?')) return;
+      if(!confirm('Approve #'+id+' and add '+usd(cr)+' to '+(d.customer_name||'this customer')+'\'s balance?\n\nDid you check the money arrived in your Whish app?')) return;
+      b.disabled = true; r = await sb.rpc('review_deposit',{ p_id:id, p_approve:true, p_credit:cr, p_note:$('n'+id).value });
     } else if(act==='reject'){
-      var reason = $('r'+id).value, note = $('n'+id).value.trim();
-      if(reason==='__other') reason = '';
-      var text = [reason, note].filter(Boolean).join('. ');
+      var reason = $('r'+id).value, note = $('n'+id).value.trim(); if(reason==='__other') reason='';
+      var text = [reason,note].filter(Boolean).join('. ');
       if(!text){ $('r'+id).focus(); return toast('Pick a reason or write a note'); }
       if(!confirm('Reject #'+id+'?\nReason shown to the customer: '+text)) return;
-      b.disabled = true;
-      r = await sb.rpc('review_deposit',{ p_id:id, p_approve:false, p_credit:null, p_note:text });
+      b.disabled = true; r = await sb.rpc('review_deposit',{ p_id:id, p_approve:false, p_credit:null, p_note:text });
     } else if(act==='reopen'){
       if(!confirm('Undo #'+id+' and put it back to pending?'+(d.status==='approved'?' This removes '+usd(d.credited_usd)+' from the customer\'s balance.':''))) return;
-      b.disabled = true;
-      r = await sb.rpc('reopen_deposit',{ p_id:id });
+      b.disabled = true; r = await sb.rpc('reopen_deposit',{ p_id:id });
     }
     if(r.error){ b.disabled=false; return say('err', esc(r.error.message)); }
-    say('',''); toast(act==='approve' ? '✓ Approved #'+id : act==='reject' ? 'Rejected #'+id : 'Back to pending');
-    load();
+    say('','');
+    if(document.activeElement) document.activeElement.blur();
+    toast(act==='approve' ? '✅ Approved #'+id+'. Nice one!' : act==='reject' ? 'Rejected #'+id : 'Back to pending');
+    await loadDeps(); loadUsers(true);
   });
-
   $('lbImg').onclick = function(){ this.classList.toggle('big') };
 
-  /* ---------- settings ---------- */
+  /* customers */
+  var SETUP_SQL = "create or replace function public.admin_users()\nreturns table (id uuid, email text, full_name text, phone text, provider text, avatar_url text, created_at timestamptz, last_sign_in_at timestamptz, email_confirmed boolean, balance numeric, deposits_count int, pending_count int, orders_count int)\nlanguage plpgsql stable security definer set search_path = public, auth as $$\n#variable_conflict use_column\nbegin\n  if not public.is_admin() then raise exception 'Not allowed.'; end if;\n  return query\n  select u.id, u.email::text,\n    coalesce(nullif(u.raw_user_meta_data->>'full_name',''), nullif(u.raw_user_meta_data->>'name','')),\n    nullif(u.raw_user_meta_data->>'phone',''),\n    coalesce(u.raw_app_meta_data->>'provider', 'email'),\n    coalesce(u.raw_user_meta_data->>'avatar_url', u.raw_user_meta_data->>'picture'),\n    u.created_at, u.last_sign_in_at, u.email_confirmed_at is not null,\n    coalesce((select sum(d.credited_usd) from public.deposits d where d.user_id = u.id and d.status = 'approved'), 0),\n    (select count(*)::int from public.deposits d where d.user_id = u.id),\n    (select count(*)::int from public.deposits d where d.user_id = u.id and d.status = 'pending'),\n    (select count(*)::int from public.orders o where o.user_id = u.id)\n  from auth.users u\n  order by u.created_at desc;\nend $$;\nrevoke execute on function public.admin_users() from public, anon;\ngrant execute on function public.admin_users() to authenticated;\n\nselect count(*) as customers_found from auth.users;";
+  function custRows(){
+    if(!users) return [];
+    var today = bDay(Date.now()), q = $('cq').value.trim().toLowerCase();
+    var rows = users.filter(function(u){
+      if(cFilter==='new' && dayDiff(today,bDay(u.created_at))>=7) return false;
+      if(cFilter==='bal' && !(Number(u.balance)>0)) return false;
+      if(cFilter==='pend' && !u.pending_count) return false;
+      if(cFilter==='never' && u.deposits_count) return false;
+      return !q || [u.full_name,u.email,u.phone].join(' ').toLowerCase().indexOf(q)>-1;
+    });
+    var s = $('cSort').value;
+    rows.sort(function(a,b){
+      if(s==='active') return new Date(b.last_sign_in_at||0)-new Date(a.last_sign_in_at||0);
+      if(s==='bal') return Number(b.balance)-Number(a.balance);
+      if(s==='dep') return b.deposits_count-a.deposits_count;
+      if(s==='name') return nameOf(a).localeCompare(nameOf(b));
+      return new Date(b.created_at)-new Date(a.created_at);
+    });
+    return rows;
+  }
+  function custList(){
+    if(usersErr){
+      var missing = /admin_users|does not exist|schema cache|PGRST2|42883/i.test((usersErr.message||'')+' '+(usersErr.code||''));
+      $('cSetup').innerHTML = '<div class="card setup" style="margin-bottom:14px"><h2>🧩 One quick setup step</h2>'+
+        (missing ? '<p class="muted">To list customer accounts, Supabase needs one admin-only function. Copy this, paste it in Supabase → SQL Editor, and click Run. Then refresh this page.</p><pre>'+esc(SETUP_SQL)+'</pre><button class="btn pri" type="button" id="copySql">📋 Copy setup SQL</button>' : '<p class="muted">'+esc(usersErr.message)+'</p>')+'</div>';
+      var cp = $('copySql'); if(cp) cp.onclick = function(){ navigator.clipboard.writeText(SETUP_SQL).then(function(){ toast('📋 Copied. Paste it in Supabase') }, function(){ toast('Select the text and copy it') }) };
+      $('cWrap').hidden = true; return;
+    }
+    $('cSetup').innerHTML = ''; $('cWrap').hidden = false;
+    if(!users){ $('cBody').innerHTML='<tr><td colspan="7" class="empty">Loading customers…</td></tr>'; return; }
+    var today = bDay(Date.now());
+    $('cnAll').textContent = users.length||'';
+    $('cnNew').textContent = users.filter(function(u){ return dayDiff(today,bDay(u.created_at))<7 }).length||'';
+    $('cnBal').textContent = users.filter(function(u){ return Number(u.balance)>0 }).length||'';
+    $('cnPend').textContent = users.filter(function(u){ return u.pending_count }).length||'';
+    $('cnNever').textContent = users.filter(function(u){ return !u.deposits_count }).length||'';
+    var rows = custRows();
+    if(!rows.length){ $('cBody').innerHTML='<tr><td colspan="7" class="empty">No customers match.</td></tr>'; $('cCards').innerHTML='<p class="card empty">No customers match.</p>'; return; }
+    function tags(u){
+      var t = '';
+      if(dayDiff(today,bDay(u.created_at))<7) t += '<span class="tag new">NEW</span> ';
+      if(u.provider==='google') t += '<span class="tag g">Google</span> ';
+      if(!u.email_confirmed) t += '<span class="tag warn">Unconfirmed</span> ';
+      if(u.pending_count) t += '<span class="tag warn">⏳ '+u.pending_count+' waiting</span>';
+      return t ? '<div style="margin-top:6px;display:flex;gap:4px;flex-wrap:wrap;align-items:center">'+t+'</div>' : '';
+    }
+    $('cBody').innerHTML = rows.map(function(u){
+      var wa = waNum(u.phone);
+      return '<tr class="r" data-uid="'+esc(u.id)+'" tabindex="0"><td><div class="who">'+avatar(u)+'<div><b>'+esc(nameOf(u))+'</b><span>'+esc(u.email)+'</span></div></div>'+tags(u)+'</td>'+
+        '<td>'+(u.phone ? esc(u.phone) : '<span class="muted">—</span>')+'</td>'+
+        '<td>'+fdate(u.created_at)+'</td><td>'+ago(u.last_sign_in_at)+'</td>'+
+        '<td>'+u.deposits_count+'</td><td class="money'+(Number(u.balance)>0?' pos':'')+'">'+usd(u.balance)+'</td>'+
+        '<td>'+(wa?'<a class="btn wa sm" href="https://wa.me/'+wa+'" target="_blank" rel="noopener" aria-label="WhatsApp '+esc(nameOf(u))+'">💬</a>':'')+'</td></tr>';
+    }).join('');
+    $('cCards').innerHTML = rows.map(function(u){
+      return '<button class="cc" type="button" data-uid="'+esc(u.id)+'"><div class="who">'+avatar(u)+'<div><b>'+esc(nameOf(u))+'</b><span>'+esc(u.email)+'</span><span>Joined '+ago(u.created_at)+'</span></div></div><span class="money'+(Number(u.balance)>0?' pos':'')+'">'+usd(u.balance)+'</span></button>';
+    }).join('');
+  }
+  $('cTabs').addEventListener('click', function(e){ var b=e.target.closest('button'); if(!b) return; cFilter=b.dataset.f; this.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', x===b) }); custList() });
+  $('cq').addEventListener('input', custList);
+  $('cSort').addEventListener('change', custList);
+  $('cBody').addEventListener('keydown', function(e){ if(e.key==='Enter'){ var r=e.target.closest('[data-uid]'); if(r) openCustomer(r.dataset.uid) } });
+
+  $('csv').onclick = function(){
+    var rows = custRows(); if(!rows.length) return toast('Nothing to export');
+    var head = ['Name','Email','Phone','Sign-in','Joined','Last active','Deposits','Balance USD'];
+    var lines = [head].concat(rows.map(function(u){ return [nameOf(u),u.email,u.phone||'',u.provider,fdate(u.created_at),u.last_sign_in_at?fdate(u.last_sign_in_at):'never',u.deposits_count,Number(u.balance).toFixed(2)] }));
+    var csv = lines.map(function(r){ return r.map(function(v){ v=String(v); if(/^[=+\-@]/.test(v)) v="'"+v; return /[",\n]/.test(v) ? '"'+v.replace(/"/g,'""')+'"' : v }).join(',') }).join('\n');
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'}));
+    a.download = 'al-bayada-customers-'+bDay(Date.now())+'.csv'; a.click(); toast('⬇ Exported '+rows.length+' customers');
+  };
+
+  function openCustomer(uid){
+    var u = (users||[]).find(function(x){ return x.id===uid });
+    var mine = deps.filter(function(d){ return d.user_id===uid });
+    if(!u){ var d0 = mine[0]; if(!d0) return; u = { id:uid, email:d0.customer_email, full_name:d0.customer_name, phone:d0.customer_phone, balance:balanceOf(uid), deposits_count:mine.length }; }
+    var wa = waNum(u.phone || (mine[0] && mine[0].sender_whish));
+    $('dBody').innerHTML =
+      '<div class="card prof">'+avatar(u)+'<h4>'+esc(nameOf(u))+'</h4><p>'+esc(u.email||'')+'</p>'+(accNo(uid)?'<p style="margin-top:2px">Account '+accNo(uid)+'</p>':'')+
+        '<div class="minis"><div><b style="color:var(--green)">'+usd(u.balance)+'</b><span>Balance</span></div><div><b>'+(u.deposits_count||0)+'</b><span>Deposits</span></div><div><b>'+(u.orders_count||0)+'</b><span>Orders</span></div></div></div>'+
+      '<div class="row">'+(wa?'<a class="btn wa" style="flex:1" target="_blank" rel="noopener" href="https://wa.me/'+wa+'">💬 WhatsApp</a>':'')+
+        '<a class="btn" style="flex:1" href="mailto:'+esc(u.email)+'">✉️ Email</a></div>'+
+      '<div class="info">'+
+        '<div><span>Phone</span><b>'+esc(u.phone||'—')+'</b></div>'+
+        '<div><span>Signs in with</span><b>'+(u.provider==='google'?'Google':u.provider?'Email & password':'—')+'</b></div>'+
+        '<div><span>Joined</span><b>'+fdt(u.created_at)+'</b></div>'+
+        '<div><span>Last active</span><b>'+ago(u.last_sign_in_at)+'</b></div>'+
+        '<div><span>Email confirmed</span><b>'+(u.email_confirmed===false?'No':'Yes')+'</b></div></div>'+
+      '<h3 style="font-size:.95rem;margin-top:4px">Deposits</h3>'+
+      (mine.length ? mine.map(function(d){ return '<div class="mini-dep"><span>#'+d.id+' · '+esc(d.txn_date)+'</span><span><b>'+esc(money(d.amount,d.currency))+'</b> <span class="st '+d.status+'">'+d.status+'</span></span></div>' }).join('') : '<p class="muted">No deposits yet.</p>');
+    $('ov').classList.add('on'); $('drawer').classList.add('on'); $('drawer').setAttribute('aria-hidden','false');
+    setTimeout(function(){ $('dClose').focus() },50);
+  }
+  function closeDrawer(){ $('ov').classList.remove('on'); $('drawer').classList.remove('on'); $('drawer').setAttribute('aria-hidden','true') }
+  $('ov').onclick = closeDrawer; $('dClose').onclick = closeDrawer;
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeDrawer() });
+
+  /* settings */
   async function loadSettings(){
     var r = await sb.from('app_settings').select('key,value');
     (r.data||[]).forEach(function(x){ settings[x.key]=x.value; var i=$('sform').elements[x.key]; if(i) i.value=x.value });
+    $('g1').value = localStorage.getItem(GOAL_KEY) || 50;
   }
   $('sform').addEventListener('submit', async function(e){
     e.preventDefault();
@@ -348,7 +730,12 @@ var BUCKET = "deposit-proofs";
     if(rows.some(function(x){ return !x.value })) return toast('Fill all settings');
     var r = await sb.from('app_settings').upsert(rows);
     if(r.error) return say('err','Could not save: '+esc(r.error.message));
-    rows.forEach(function(x){ settings[x.key]=x.value }); toast('Settings saved'); render();
+    rows.forEach(function(x){ settings[x.key]=x.value }); toast('✅ Settings saved'); depList(true);
+  });
+  $('gform').addEventListener('submit', function(e){
+    e.preventDefault(); var g = parseFloat($('g1').value);
+    if(!(g>0)) return toast('Enter a goal above 0');
+    localStorage.setItem(GOAL_KEY, g); toast('🎯 Goal set to '+usd(g)); overview();
   });
 
   start();
