@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Al-Bayada · Add balance with Whish</title>
+<meta name="description" content="Top up your Al-Bayada balance with Whish Money: send, upload the receipt screenshot, and we confirm it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07050f; --panel:rgba(14,10,30,.82); --line:#2a2350; --fg:#f4f1ff; --muted:#a9a3c9;
+  --cyan:#22f0ff; --pink:#ff2bd6; --lime:#3dff7a; --yellow:#ffe14d; --err:#ff4d6d; --whish:#e4002b;
+  --pixel:'Press Start 2P','Courier New',monospace;
+  --body:'Rajdhani','Segoe UI',system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--fg);font:500 1.05rem/1.45 var(--body);min-height:100vh;overflow-x:hidden;
+  padding:env(safe-area-inset-top,0) max(16px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0) max(16px,env(safe-area-inset-left,0px))}
+.bg{position:fixed;inset:0;z-index:-1;background:
+  radial-gradient(ellipse 70% 45% at 15% 0,#3a0d5c88,transparent 70%),
+  radial-gradient(ellipse 60% 40% at 100% 100%,#0d3a5c77,transparent 70%),var(--bg)}
+.bg::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(#ffffff06 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,#ffffff06 1px,transparent 1px) 0 0/40px 40px;
+  -webkit-mask:linear-gradient(#000,transparent 80%);mask:linear-gradient(#000,transparent 80%)}
+.wrap{max-width:1120px;margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:center;padding-block:18px;gap:16px}
+.logo{font:800 1.45rem var(--body);color:var(--fg);text-decoration:none}
+.logo span{color:var(--lime);text-shadow:0 0 12px #3dff7a99}
+.back{font:.55rem var(--pixel);color:var(--muted);text-decoration:none;letter-spacing:1px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#0008}
+.back:hover{color:var(--cyan);border-color:var(--cyan)}
+a:focus-visible,button:focus-visible,input:focus-visible,label:focus-within{outline:2px solid var(--yellow);outline-offset:3px}
+
+h1{font:clamp(1.3rem,3.6vw,2.3rem)/1.35 var(--pixel);letter-spacing:1px;margin:8px 0 6px;
+  text-shadow:0 0 8px #fff8,0 0 24px var(--cyan),3px 3px 0 var(--pink)}
+.sub{color:var(--muted);font-size:1.12rem;max-width:58ch}
+
+.grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:22px;margin:26px 0 22px;align-items:start}
+.grid>*{min-width:0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,28px);backdrop-filter:blur(6px)}
+.label{font:.55rem var(--pixel);letter-spacing:1.5px;color:var(--muted)}
+
+/* wallet */
+.wallet{position:relative;overflow:hidden;border-color:#3dff7a55;box-shadow:0 0 30px #3dff7a1a}
+.wallet::before{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(#3dff7a33,transparent 70%)}
+.bal{font:clamp(2rem,5vw,2.8rem) var(--pixel);color:var(--lime);text-shadow:0 0 16px #3dff7a88;margin:14px 0 6px;letter-spacing:1px}
+.bal-note{color:var(--muted);font-size:1rem}
+.pend{display:inline-block;margin-top:10px;padding:5px 10px;border-radius:99px;background:#ffe14d14;border:1px solid #ffe14d55;color:var(--yellow);font-weight:700;font-size:.95rem}
+
+/* whish box */
+.whish{margin-top:18px;border-color:#e4002b66;box-shadow:0 0 30px #e4002b1f}
+.whish .top{display:flex;align-items:center;gap:12px}
+.wlogo{flex:none;width:46px;height:46px;border-radius:12px;background:var(--whish);display:grid;place-items:center;font:800 1.5rem var(--body);color:#fff;box-shadow:0 0 18px #e4002b88}
+.num{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;padding:14px 16px;border-radius:12px;background:#05040c;border:2px dashed #e4002b88}
+.num b{font:clamp(1rem,3vw,1.25rem) var(--pixel);letter-spacing:2px;color:#fff;white-space:nowrap}
+.copy{flex:none;font:.5rem var(--pixel);letter-spacing:1px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:#ffffff0d;color:#fff;cursor:pointer}
+.copy:hover{border-color:var(--cyan);color:var(--cyan)}
+.to{color:var(--muted);margin-top:8px;font-size:1rem}
+.steps{list-style:none;padding:0;margin-top:18px;display:grid;gap:10px;counter-reset:s}
+.steps li{display:flex;gap:12px;align-items:flex-start;color:#ddd8f5}
+.steps li::before{counter-increment:s;content:counter(s);flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;
+  font:.6rem var(--pixel);background:#22f0ff1c;border:1px solid #22f0ff66;color:var(--cyan)}
+
+/* form */
+form{display:flex;flex-direction:column;gap:16px;margin-top:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.two>*{min-width:0}
+.field>label:not(.drop):not(.check),.field>.flabel{display:block;font:.52rem var(--pixel);letter-spacing:1px;color:var(--cyan);margin-bottom:8px}
+.opt{color:var(--muted)}
+.inp{display:flex;align-items:center;background:#05040c;border:2px solid var(--line);border-radius:10px;transition:border-color .2s,box-shadow .2s}
+.inp:focus-within{border-color:var(--cyan);box-shadow:0 0 0 3px #22f0ff22}
+.inp .pre{padding-left:14px;color:var(--yellow);font-weight:700;white-space:nowrap}
+.inp input{flex:1;min-width:0;width:100%;background:transparent;border:0;color:#fff;font:600 1.1rem var(--body);padding:12px 14px;outline:none}
+.inp input::placeholder{color:#5d5780}
+.inp input[type=date]{color-scheme:dark}
+.seg{display:flex;border:2px solid var(--line);border-radius:10px;overflow:hidden;flex:none;margin:4px}
+.seg button{border:0;background:transparent;color:var(--muted);font:700 .95rem var(--body);padding:7px 12px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--yellow);color:#1a1500}
+.help{color:var(--muted);font-size:.92rem;margin-top:6px}
+.field.bad .inp,.field.bad .drop{border-color:var(--err);box-shadow:0 0 14px #ff4d6d44}
+.hint{font-size:.92rem;font-weight:600;color:var(--err);margin-top:5px}
+.hint:empty{display:none}
+
+.drop{position:relative;display:flex;align-items:center;gap:16px;padding:16px;border:2px dashed #5a4c99;border-radius:14px;background:#05040c;cursor:pointer;transition:border-color .2s,background .2s;min-height:96px}
+.drop:hover,.drop.over{border-color:var(--cyan);background:#22f0ff0a}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.drop .ic{flex:none;width:56px;height:56px;border-radius:12px;display:grid;place-items:center;font-size:1.6rem;background:#ffffff0a;border:1px solid var(--line)}
+.drop img{flex:none;width:64px;height:96px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.drop strong{display:block;color:#fff}
+.drop span{color:var(--muted);font-size:.95rem}
+.check{display:flex;gap:10px;align-items:flex-start;color:#ddd8f5;font-weight:600;cursor:pointer}
+.check input{accent-color:var(--lime);width:18px;height:18px;margin-top:3px;flex:none}
+
+.btn{border:0;border-radius:10px;padding:16px 22px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:12px;text-decoration:none;transition:transform .1s,filter .2s}
+.btn[disabled]{opacity:.6;cursor:wait}
+.btn-main{font:.8rem var(--pixel);letter-spacing:2px;color:#041a0b;background:var(--lime);box-shadow:0 0 24px #3dff7a66,inset 0 -6px 0 #19a347}
+.btn-main:hover{filter:brightness(1.1)}
+.btn-main:active{transform:translateY(3px)}
+.btn-wa{font:700 1.05rem var(--body);background:#25d366;color:#06240f}
+.btn-ghost{font:.55rem var(--pixel);letter-spacing:1px;background:#ffffff0d;color:#fff;border:2px solid var(--line)}
+.spin{width:14px;height:14px;background:currentColor;animation:sp .6s steps(4) infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+.msg{border-radius:12px;padding:14px 16px;font-weight:600;border:2px solid;margin-bottom:14px}
+.msg.ok{background:#3dff7a12;border-color:#3dff7a88;color:#c9ffd9}
+.msg.err{background:#ff4d6d12;border-color:#ff4d6d88;color:#ffc2cc}
+.msg.warn{background:#ffe14d10;border-color:#ffe14d88;color:#fff0a8}
+.msg a{color:inherit}
+.msg .btn{margin-top:12px}
+
+/* history */
+.hist h2{font:.75rem var(--pixel);letter-spacing:1px;margin-bottom:14px}
+.list{display:grid;gap:10px}
+.item{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:12px 14px;border-radius:12px;background:#05040c;border:1px solid var(--line)}
+.item .amt{font:700 1.2rem var(--body);color:#fff}
+.item .meta{color:var(--muted);font-size:.95rem}
+.item .note{grid-column:1/-1;font-size:.95rem;color:#ffc2cc;margin-top:-4px}
+.st{font:.5rem var(--pixel);letter-spacing:1px;padding:7px 9px;border-radius:7px;white-space:nowrap}
+.st.pending{color:var(--yellow);background:#ffe14d14;border:1px solid #ffe14d66}
+.st.approved{color:var(--lime);background:#3dff7a14;border:1px solid #3dff7a66}
+.st.rejected{color:var(--err);background:#ff4d6d14;border:1px solid #ff4d6d66}
+.view{background:none;border:0;color:var(--cyan);font:700 .95rem var(--body);cursor:pointer;padding:0;text-decoration:underline}
+.empty{color:var(--muted);text-align:center;padding:18px}
+.gate{text-align:center;padding:40px 20px}
+.gate p{color:var(--muted);margin:10px auto 20px;max-width:44ch}
+.fine{color:var(--muted);font-size:.95rem;text-align:center;margin:26px 0 40px}
+.fine a{color:var(--lime);font-weight:700}
+
+dialog{border:1px solid var(--line);border-radius:14px;background:#0b0818;padding:0;max-width:min(92vw,520px);color:var(--fg)}
+dialog::backdrop{background:#000c}
+dialog img{display:block;max-width:100%;max-height:80vh;margin:auto}
+dialog .bar{display:flex;justify-content:flex-end;padding:8px}
+
+[hidden]{display:none!important}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+@media (max-width:520px){.two{grid-template-columns:1fr}.item{grid-template-columns:1fr auto}.item .when{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<div class="wrap">
+<header>
+  <a class="logo" href="index.html">Al-<span>Bayada</span></a>
+  <a class="back" href="index.html">◀ BACK</a>
+</header>
+
+<main>
+  <h1>ADD BALANCE</h1>
+  <p class="sub">Send money with Whish, upload the receipt screenshot, and we add it to your balance once we confirm it arrived.</p>
+
+  <div id="notice" style="margin-top:18px"></div>
+
+  <section id="gate" class="panel gate" hidden>
+    <div style="font-size:2.4rem" aria-hidden="true">🔒</div>
+    <h2 class="label" style="font-size:.7rem;color:#fff">LOG IN TO ADD BALANCE</h2>
+    <p>Your balance is saved to your account, so log in or create one first (it takes 30 seconds).</p>
+    <a class="btn btn-main" href="login.html?next=deposit.html">LOG IN ▶</a>
+  </section>
+
+  <div id="app" hidden>
+    <div class="grid">
+      <div>
+        <section class="panel wallet" aria-label="Your balance">
+          <span class="label">YOUR BALANCE</span>
+          <div class="bal" id="bal">$0.00</div>
+          <div class="bal-note" id="who"></div>
+          <span class="pend" id="pend" hidden></span>
+        </section>
+
+        <section class="panel whish" aria-label="Where to send">
+          <div class="top"><span class="wlogo" aria-hidden="true">W</span>
+            <div><span class="label">STEP 1 · SEND WITH WHISH</span><div style="font-weight:700;font-size:1.1rem">Send the money to this Whish account</div></div></div>
+          <div class="num"><b id="wNum">71 799 990</b><button type="button" class="copy" id="copyNum">COPY</button></div>
+          <p class="to">Name on the account: <b id="wName" style="color:#fff">Al-Bayada</b></p>
+          <ol class="steps">
+            <li>Open the Whish app and send any amount to the number above.</li>
+            <li>Take a screenshot of the receipt. The amount, the date and the reference must be visible.</li>
+            <li>Fill the form and upload the screenshot. We check it and add the balance.</li>
+          </ol>
+        </section>
+      </div>
+
+      <section class="panel" aria-label="Deposit form">
+        <span class="label">STEP 2 · TELL US WHAT YOU SENT</span>
+        <form id="form" novalidate>
+          <div class="field">
+            <label for="amount">AMOUNT YOU SENT</label>
+            <div class="inp">
+              <span class="pre" id="cur-sign">$</span>
+              <input id="amount" type="text" inputmode="decimal" autocomplete="off" placeholder="10">
+              <div class="seg" role="group" aria-label="Currency">
+                <button type="button" data-cur="USD" aria-pressed="true">USD</button>
+                <button type="button" data-cur="LBP" aria-pressed="false">LBP</button>
+              </div>
+            </div>
+            <div class="help" id="lbpHelp" hidden></div>
+            <div class="hint"></div>
+          </div>
+
+          <div class="two">
+            <div class="field">
+              <label for="date">DATE OF TRANSFER</label>
+              <div class="inp"><input id="date" type="date"></div>
+              <div class="hint"></div>
+            </div>
+            <div class="field">
+              <label for="sender">YOUR WHISH NUMBER</label>
+              <div class="inp"><span class="pre">+961</span><input id="sender" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="71 123 456"></div>
+              <div class="hint"></div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="ref">TRANSACTION REFERENCE <span class="opt">(OPTIONAL)</span></label>
+            <div class="inp"><input id="ref" type="text" autocomplete="off" placeholder="The reference number on the Whish receipt"></div>
+            <div class="help">Adding it helps us find your transfer faster.</div>
+            <div class="hint"></div>
+          </div>
+
+          <div class="field">
+            <span class="flabel">RECEIPT SCREENSHOT</span>
+            <label class="drop" id="drop">
+              <input id="file" type="file" accept="image/png,image/jpeg,image/webp" aria-label="Upload the receipt screenshot">
+              <span class="ic" id="dropIc" aria-hidden="true">📸</span>
+              <img id="thumb" alt="" hidden>
+              <span><strong id="dropT">Tap to upload the screenshot</strong><span id="dropS">PNG or JPG, up to 15 MB</span></span>
+            </label>
+            <div class="hint"></div>
+          </div>
+
+          <div class="field">
+            <label class="check"><input type="checkbox" id="confirm"> I sent this money to the Whish number above, and the screenshot is my own transfer.</label>
+            <div class="hint"></div>
+          </div>
+
+          <button class="btn btn-main" type="submit" id="submit">SUBMIT DEPOSIT ▶</button>
+        </form>
+      </section>
+    </div>
+
+    <section class="panel hist" aria-label="Your deposits">
+      <h2>YOUR DEPOSITS</h2>
+      <div class="list" id="list"><p class="empty">Loading…</p></div>
+    </section>
+  </div>
+
+  <p class="fine">Problem with a deposit? Message us on <a href="https://wa.me/96171799990?text=Hi%20Al-Bayada,%20I%20need%20help%20with%20a%20Whish%20deposit" target="_blank" rel="noopener">WhatsApp 71 799 990</a>.</p>
+</main>
+</div>
+
+<dialog id="viewer"><div class="bar"><button class="btn btn-ghost" type="button" onclick="this.closest('dialog').close()">CLOSE ✕</button></div><img id="viewImg" alt="Receipt screenshot"></dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+var SUPABASE_URL = "https://omurffwapvyetkecisgt.supabase.co";
+var SUPABASE_ANON_KEY = "sb_publishable_uWOJv4_lNj_grVI01JI3cA_axTTI90o";
+var BUCKET = "deposit-proofs";
+var WA = "96171799990";
+
+(function(){
+  var $ = function(id){ return document.getElementById(id) };
+  var sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+  var user = null, settings = { whish_number:'71 799 990', whish_name:'Al-Bayada', min_deposit_usd:'1', lbp_rate:'89500' };
+  var cur = 'USD', file = null;
+
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]}) }
+  function say(type, html){ $('notice').innerHTML = html ? '<div class="msg '+type+'" role="status">'+html+'</div>' : ''; }
+  function money(n, c){ n = Number(n)||0; return c==='LBP' ? n.toLocaleString('en-US',{maximumFractionDigits:0})+' LBP' : '$'+n.toFixed(2); }
+  function beirutToday(){ return new Date(Date.now()).toLocaleDateString('en-CA',{timeZone:'Asia/Beirut'}); }
+  function addDays(iso, d){ var t = new Date(iso+'T12:00:00Z'); t.setUTCDate(t.getUTCDate()+d); return t.toISOString().slice(0,10); }
+  function setupMissing(e){ var m=(e&&(e.message||'')+' '+(e.code||'')).toLowerCase(); return m.indexOf('42p01')>-1||m.indexOf('does not exist')>-1||m.indexOf('schema cache')>-1||m.indexOf('pgrst2')>-1; }
+
+  if(!sb){ say('err','Could not load. Check your internet and refresh the page.'); return; }
+
+  /* ---------- date limits ---------- */
+  var today = beirutToday();
+  $('date').value = today; $('date').max = today; $('date').min = addDays(today,-30);
+
+  /* ---------- currency toggle ---------- */
+  document.querySelectorAll('.seg button').forEach(function(b){
+    b.onclick = function(){
+      cur = b.dataset.cur;
+      document.querySelectorAll('.seg button').forEach(function(x){ x.setAttribute('aria-pressed', x===b) });
+      $('cur-sign').textContent = cur==='USD' ? '$' : 'LBP';
+      $('amount').placeholder = cur==='USD' ? '10' : '900,000';
+      lbpHelp();
+    };
+  });
+  function amountVal(){ return parseFloat($('amount').value.replace(/[, ]/g,'')) }
+  function lbpHelp(){
+    var h = $('lbpHelp'), r = parseFloat(settings.lbp_rate), a = amountVal();
+    if(cur!=='LBP'){ h.hidden = true; return; }
+    h.hidden = false;
+    h.textContent = 'Your balance is kept in dollars. ' + (r>0 && a>0 ? 'About $'+(a/r).toFixed(2)+' at '+r.toLocaleString('en-US')+' LBP/$. We confirm the exact amount.' : 'We convert at today\'s rate when we confirm.');
+  }
+  $('amount').addEventListener('input', function(){
+    var v = this.value.replace(/[^\d.,]/g,''); if(v!==this.value) this.value = v; lbpHelp();
+  });
+
+  /* ---------- phone format ---------- */
+  function fmtPhone(v){ var d = String(v||'').replace(/\D/g,'').replace(/^961/,'').slice(0,8);
+    return d.replace(/^(\d{1,2})(\d{0,3})(\d{0,3}).*/, function(_,a,b,c){ return [a,b,c].filter(Boolean).join(' ') }); }
+  $('sender').addEventListener('input', function(){ this.value = fmtPhone(this.value) });
+
+  /* ---------- copy number ---------- */
+  $('copyNum').onclick = function(){
+    var t = $('wNum').textContent.replace(/\s/g,''), b = this;
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function(){ b.textContent='COPIED ✓'; setTimeout(function(){ b.textContent='COPY' },1500) }, function(){ prompt('Copy this number:', t) });
+  };
+
+  /* ---------- screenshot pick ---------- */
+  function pick(f){
+    var field = $('drop').closest('.field');
+    field.classList.remove('bad'); field.querySelector('.hint').textContent='';
+    if(!f) return;
+    if(!/^image\/(png|jpe?g|webp)$/.test(f.type)){ setErr($('drop'),'Upload a PNG or JPG screenshot.'); return; }
+    if(f.size > 15*1024*1024){ setErr($('drop'),'That image is too big (max 15 MB).'); return; }
+    file = f;
+    var url = URL.createObjectURL(f);
+    $('thumb').src = url; $('thumb').hidden = false; $('dropIc').hidden = true;
+    $('dropT').textContent = 'Screenshot added ✓'; $('dropS').textContent = f.name + ' · tap to change';
+  }
+  $('file').addEventListener('change', function(){ pick(this.files[0]) });
+  ['dragenter','dragover'].forEach(function(e){ $('drop').addEventListener(e,function(ev){ ev.preventDefault(); this.classList.add('over') }) });
+  ['dragleave','drop'].forEach(function(e){ $('drop').addEventListener(e,function(ev){ ev.preventDefault(); this.classList.remove('over') }) });
+  $('drop').addEventListener('drop', function(ev){ var f = ev.dataTransfer.files[0]; if(f) pick(f); });
+
+  /* ---------- helpers ---------- */
+  function setErr(el, text){
+    var f = el.closest('.field'); f.classList.toggle('bad', !!text);
+    f.querySelector('.hint').textContent = text||''; return !text;
+  }
+  async function sha256(blob){
+    var buf = await blob.arrayBuffer(), h = await crypto.subtle.digest('SHA-256', buf);
+    return Array.from(new Uint8Array(h)).map(function(b){ return b.toString(16).padStart(2,'0') }).join('');
+  }
+  // shrink big phone screenshots (keeps text readable, saves storage)
+  function shrink(f){
+    return new Promise(function(res){
+      var img = new Image(), url = URL.createObjectURL(f);
+      img.onload = function(){
+        var max = 2200, w = img.naturalWidth, h = img.naturalHeight, k = Math.min(1, max/Math.max(w,h));
+        if(k===1 && f.size < 1.5*1024*1024){ URL.revokeObjectURL(url); return res({blob:f, ext:(f.type==='image/png'?'png':f.type==='image/webp'?'webp':'jpg'), type:f.type}); }
+        var c = document.createElement('canvas'); c.width = Math.round(w*k); c.height = Math.round(h*k);
+        var x = c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(img,0,0,c.width,c.height);
+        URL.revokeObjectURL(url);
+        c.toBlob(function(b){ res(b ? {blob:b, ext:'jpg', type:'image/jpeg'} : {blob:f, ext:'jpg', type:f.type}) }, 'image/jpeg', .9);
+      };
+      img.onerror = function(){ URL.revokeObjectURL(url); res({blob:f, ext:'jpg', type:f.type}) };
+      img.src = url;
+    });
+  }
+  function friendly(e){
+    var m = (e && e.message) || '';
+    if(/proof_hash/.test(m)) return 'This screenshot was already submitted.';
+    if(/txn_ref/.test(m)) return 'This transaction reference was already submitted.';
+    if(/fetch|network/i.test(m)) return 'Connection problem. Check your internet and try again.';
+    if(/jwt|not signed|log in/i.test(m)) return 'Your login expired. <a href="login.html?next=deposit.html">Log in again</a>.';
+    if(/mime|size|payload/i.test(m)) return 'The screenshot could not be uploaded. Try a smaller PNG or JPG.';
+    return esc(m || 'Something went wrong. Please try again.');
+  }
+  function busy(on){
+    var b = $('submit'); b.disabled = on;
+    b.innerHTML = on ? '<span class="spin" aria-hidden="true"></span>SENDING…' : 'SUBMIT DEPOSIT ▶';
+  }
+
+  /* ---------- submit ---------- */
+  $('form').addEventListener('submit', async function(e){
+    e.preventDefault(); say('','');
+    var a = amountVal(), min = parseFloat(settings.min_deposit_usd)||0;
+    var ok = setErr($('amount'), !(a>0) ? 'Enter the amount you sent.' : (cur==='USD' && a<min ? 'The minimum deposit is $'+min+'.' : ''));
+    var d = $('date').value;
+    ok = setErr($('date'), !d ? 'Pick the date of the transfer.' : d>today ? 'The date can\'t be in the future.' : d<$('date').min ? 'Only transfers from the last 30 days.' : '') && ok;
+    var ph = $('sender').value.replace(/\D/g,'');
+    ok = setErr($('sender'), /^(3\d{6}|(03|70|71|76|78|79|81)\d{6})$/.test(ph) ? '' : 'Enter the Whish number you sent from, e.g. 71 123 456.') && ok;
+    ok = setErr($('drop'), file ? '' : 'Upload the screenshot of the receipt.') && ok;
+    ok = setErr($('confirm'), $('confirm').checked ? '' : 'Please confirm this is your transfer.') && ok;
+    if(!ok){ var bad = document.querySelector('.field.bad'); if(bad) bad.scrollIntoView({behavior:'smooth',block:'center'}); return; }
+
+    busy(true);
+    try{
+      var ref = $('ref').value.trim();
+      var hash = await sha256(file);
+      var dup = await sb.rpc('deposit_duplicate', { p_hash: hash, p_ref: ref || null });
+      if(dup.error) throw dup.error;
+      if(dup.data==='proof') throw { message:'proof_hash' };
+      if(dup.data==='ref') throw { message:'txn_ref' };
+
+      var s = await shrink(file);
+      var path = user.id + '/' + Date.now() + '-' + Math.random().toString(36).slice(2,8) + '.' + s.ext;
+      var up = await sb.storage.from(BUCKET).upload(path, s.blob, { contentType: s.type, upsert:false });
+      if(up.error) throw up.error;
+
+      var ins = await sb.from('deposits').insert({
+        amount: a, currency: cur, txn_date: d, sender_whish: '+961'+ph, txn_ref: ref || null,
+        proof_path: path, proof_hash: hash
+      }).select().single();
+      if(ins.error) throw ins.error;
+
+      var dep = ins.data;
+      var waText = 'Hi Al-Bayada, I just sent a Whish deposit of ' + money(a,cur) + ' (deposit #' + dep.id + '). Please confirm it.';
+      say('ok','<b>Deposit #'+dep.id+' received!</b> We\'ll check it and add '+esc(money(a,cur))+' to your balance. You\'ll see the status below.'+
+        '<br><a class="btn btn-wa" href="https://wa.me/'+WA+'?text='+encodeURIComponent(waText)+'" target="_blank" rel="noopener">💬 Tell us on WhatsApp (faster)</a>');
+      $('form').reset(); $('date').value = today; file = null;
+      $('thumb').hidden = true; $('dropIc').hidden = false; $('dropT').textContent='Tap to upload the screenshot'; $('dropS').textContent='PNG or JPG, up to 15 MB';
+      if(user.user_metadata && user.user_metadata.phone) $('sender').value = fmtPhone(user.user_metadata.phone);
+      document.querySelector('.seg button[data-cur=USD]').click();
+      window.scrollTo({top:0,behavior:'smooth'});
+      load();
+    }catch(err){
+      say('err', friendly(err));
+      window.scrollTo({top:0,behavior:'smooth'});
+    }finally{ busy(false); }
+  });
+
+  /* ---------- history + balance ---------- */
+  var rows = [];
+  async function load(){
+    var r = await sb.from('deposits').select('id,amount,currency,txn_date,status,credited_usd,admin_note,proof_path,created_at').order('created_at',{ascending:false}).limit(50);
+    if(r.error){ if(setupMissing(r.error)) return notReady(); $('list').innerHTML = '<p class="empty">Could not load your deposits.</p>'; return; }
+    rows = r.data || [];
+    var b = await sb.rpc('my_balance');
+    $('bal').textContent = '$' + (Number(b.data)||0).toFixed(2);
+    var p = rows.filter(function(x){ return x.status==='pending' });
+    $('pend').hidden = !p.length;
+    $('pend').textContent = '⏳ ' + p.length + (p.length===1?' deposit':' deposits') + ' waiting for review';
+    if(!rows.length){ $('list').innerHTML = '<p class="empty">No deposits yet. Your first one will show up here.</p>'; return; }
+    $('list').innerHTML = rows.map(function(x){
+      var label = x.status==='approved' ? 'ADDED +$'+Number(x.credited_usd).toFixed(2) : x.status==='rejected' ? 'REJECTED' : 'CHECKING…';
+      var when = new Date(x.created_at).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+      return '<div class="item"><div><div class="amt">'+esc(money(x.amount,x.currency))+'</div><div class="meta">#'+x.id+' · sent '+esc(x.txn_date)+'</div></div>'+
+        '<div class="meta when">Submitted '+esc(when)+'<br><button class="view" type="button" data-path="'+esc(x.proof_path)+'">View screenshot</button></div>'+
+        '<span class="st '+x.status+'">'+label+'</span>'+
+        (x.admin_note && x.status!=='pending' ? '<div class="note">'+(x.status==='rejected'?'Reason: ':'Note: ')+esc(x.admin_note)+'</div>' : '')+'</div>';
+    }).join('');
+  }
+  $('list').addEventListener('click', async function(e){
+    var b = e.target.closest('.view'); if(!b) return;
+    var r = await sb.storage.from(BUCKET).createSignedUrl(b.dataset.path, 300);
+    if(r.error) return say('err','Could not open the screenshot.');
+    $('viewImg').src = r.data.signedUrl; $('viewer').showModal();
+  });
+
+  function notReady(){
+    $('app').hidden = true;
+    say('warn','<b>Online deposits are opening soon.</b> For now, send with Whish to <b>71 799 990</b> and send us the screenshot on <a href="https://wa.me/'+WA+'" target="_blank" rel="noopener">WhatsApp</a>.');
+  }
+
+  /* ---------- start ---------- */
+  async function start(){
+    var st = await sb.from('app_settings').select('key,value');
+    if(st.error && setupMissing(st.error)) return notReady();
+    (st.data||[]).forEach(function(r){ settings[r.key] = r.value });
+    $('wNum').textContent = settings.whish_number; $('wName').textContent = settings.whish_name;
+
+    var s = await sb.auth.getSession();
+    user = s.data.session && s.data.session.user;
+    if(!user){ $('gate').hidden = false; return; }
+    var md = user.user_metadata || {};
+    $('who').textContent = (md.full_name || md.name || user.email) + ' · available to spend on any service';
+    if(md.phone) $('sender').value = fmtPhone(md.phone);
+    $('app').hidden = false;
+    load();
+  }
+  start();
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden && user) load(); });
+})();
+</script>
+</body>
+</html>

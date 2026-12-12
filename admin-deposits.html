@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Deposits · Al-Bayada admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0912;--card:#13111f;--card2:#191629;--line:#2a2645;--fg:#f2f0fa;--muted:#9a95b8;
+  --ok:#3dd68c;--bad:#ff5a6e;--warn:#ffcf4d;--acc:#22d3ee;--body:'Rajdhani','Segoe UI',system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--fg);font:500 1.02rem/1.4 var(--body);min-height:100vh;
+  padding:env(safe-area-inset-top,0) max(14px,env(safe-area-inset-right,0px)) 40px max(14px,env(safe-area-inset-left,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0;flex-wrap:wrap}
+.logo{font:800 1.35rem var(--body);color:var(--fg);text-decoration:none}.logo span{color:var(--ok)}
+.logo small{font-size:.8rem;color:var(--muted);font-weight:600;margin-left:8px;padding:3px 8px;border:1px solid var(--line);border-radius:6px}
+.me{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:.95rem;flex-wrap:wrap}
+button,.btn{font:700 .98rem var(--body);border-radius:9px;border:1px solid var(--line);background:var(--card2);color:var(--fg);padding:9px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+button:hover{border-color:#4a4475}
+button:disabled{opacity:.55;cursor:wait}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.b-ok{background:var(--ok);color:#03220f;border-color:var(--ok)}
+.b-bad{background:transparent;color:var(--bad);border-color:#ff5a6e88}
+.b-bad:hover{background:#ff5a6e18;border-color:var(--bad)}
+.b-wa{background:#25d36622;color:#7cf0a6;border-color:#25d36666}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:6px 0 16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.stat b{display:block;font-size:1.7rem;line-height:1.1}
+.stat span{color:var(--muted);font-size:.92rem}
+.stat.p b{color:var(--warn)} .stat.t b,.stat.w b{color:var(--ok)}
+
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button[aria-pressed=true]{background:var(--fg);color:#0a0912;border-color:var(--fg)}
+.tabs .n{font-size:.82rem;opacity:.75}
+.search{flex:1;min-width:200px;background:var(--card);border:1px solid var(--line);border-radius:9px;color:var(--fg);font:600 1rem var(--body);padding:10px 12px}
+
+.list{display:grid;gap:12px}
+.dep{display:grid;grid-template-columns:120px 1fr 300px;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.dep>*{min-width:0}
+.dep.pending{border-left:4px solid var(--warn)} .dep.approved{border-left:4px solid var(--ok)} .dep.rejected{border-left:4px solid var(--bad)}
+.shot{width:120px;height:170px;border-radius:10px;border:1px solid var(--line);background:#000 center/cover no-repeat;cursor:zoom-in;padding:0;display:block}
+.shot.load{background:var(--card2)}
+.top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.amt{font-size:1.6rem;font-weight:700}
+.id{color:var(--muted);font-size:.9rem}
+.st{font-size:.78rem;font-weight:700;letter-spacing:.5px;padding:3px 9px;border-radius:99px;text-transform:uppercase}
+.st.pending{background:#ffcf4d1c;color:var(--warn)} .st.approved{background:#3dd68c1c;color:var(--ok)} .st.rejected{background:#ff5a6e1c;color:var(--bad)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin-top:8px;font-size:.98rem}
+dt{color:var(--muted)} dd{overflow-wrap:anywhere}
+.flag{display:inline-block;margin:8px 6px 0 0;font-size:.86rem;font-weight:700;padding:3px 8px;border-radius:6px;background:#ffcf4d18;color:var(--warn);border:1px solid #ffcf4d55}
+.flag.red{background:#ff5a6e18;color:var(--bad);border-color:#ff5a6e55}
+.act{display:flex;flex-direction:column;gap:8px}
+.act label{font-size:.85rem;color:var(--muted);font-weight:700}
+.inrow{display:flex;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:9px}
+.inrow span{padding-left:10px;color:var(--warn);font-weight:700}
+.inrow input,.act select,.act textarea{flex:1;min-width:0;width:100%;background:var(--bg);border:0;color:var(--fg);font:600 1.05rem var(--body);padding:9px 10px;border-radius:9px}
+.act select,.act textarea{border:1px solid var(--line)}
+.act textarea{resize:vertical;min-height:40px;font-size:.98rem}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.done{background:var(--card2);border-radius:10px;padding:10px 12px;font-size:.95rem;color:var(--muted)}
+.done b{color:var(--fg)}
+.small{display:flex;gap:8px;flex-wrap:wrap}
+.small button,.small a{font-size:.9rem;padding:7px 10px}
+.empty{text-align:center;color:var(--muted);padding:40px 10px;background:var(--card);border:1px dashed var(--line);border-radius:16px}
+
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;max-width:520px;margin:50px auto;text-align:center}
+.panel p{color:var(--muted);margin:8px 0 16px}
+.msg{padding:10px 14px;border-radius:10px;margin-bottom:12px;font-weight:600}
+.msg.ok{background:#3dd68c18;color:#a9f5cd;border:1px solid #3dd68c55}
+.msg.err{background:#ff5a6e18;color:#ffc0c8;border:1px solid #ff5a6e55}
+.msg.warn{background:#ffcf4d14;color:#ffe9a8;border:1px solid #ffcf4d55}
+
+details.settings{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:18px 0}
+details.settings summary{cursor:pointer;font-weight:700}
+.sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.sgrid label{font-size:.85rem;color:var(--muted);font-weight:700;display:flex;flex-direction:column;gap:4px}
+.sgrid input{background:var(--bg);border:1px solid var(--line);border-radius:9px;color:var(--fg);font:600 1rem var(--body);padding:9px 10px}
+
+dialog{border:0;background:transparent;padding:0;max-width:100vw;max-height:100vh}
+dialog::backdrop{background:#000e}
+.lb{position:relative;max-width:96vw;max-height:94vh;overflow:auto;border-radius:10px}
+.lb img{display:block;max-width:96vw;max-height:90vh;cursor:zoom-in;margin:auto}
+.lb img.big{max-width:none;max-height:none;cursor:zoom-out}
+.lbbar{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--fg);color:#0a0912;font-weight:700;padding:10px 16px;border-radius:10px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
+#toast.on{opacity:1}
+[hidden]{display:none!important}
+@media (max-width:900px){.dep{grid-template-columns:100px 1fr}.act{grid-column:1/-1}.shot{width:100px;height:140px}.stats{grid-template-columns:repeat(2,1fr)}.sgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:460px){.dep{grid-template-columns:1fr}.shot{width:100%;height:200px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="logo" href="index.html">Al-<span>Bayada</span><small>ADMIN · DEPOSITS</small></a>
+  <div class="me" id="me" hidden><span id="meEmail"></span><button type="button" id="refresh">↻ Refresh</button><button type="button" id="logout">Log out</button></div>
+</header>
+
+<div id="notice"></div>
+
+<section class="panel" id="gate" hidden>
+  <h2 id="gateT">Admin login</h2>
+  <p id="gateP">Log in with your admin account to review deposits.</p>
+  <a class="btn b-ok" href="login.html?next=admin-deposits.html">Log in</a>
+</section>
+
+<div id="app" hidden>
+  <div class="stats">
+    <div class="stat p"><b id="sPending">0</b><span>Waiting for review</span></div>
+    <div class="stat t"><b id="sToday">$0</b><span>Approved today</span></div>
+    <div class="stat w"><b id="sWeek">$0</b><span>Approved last 7 days</span></div>
+    <div class="stat"><b id="sAll">$0</b><span>Customer balances (total approved)</span></div>
+  </div>
+
+  <div class="msg warn" style="margin-bottom:14px">Before you approve, open your <b>Whish app</b> and check the money actually arrived. Screenshots can be edited; your Whish history can't.</div>
+
+  <div class="bar">
+    <div class="tabs" id="tabs">
+      <button type="button" data-f="pending" aria-pressed="true">Pending <span class="n" id="nPending"></span></button>
+      <button type="button" data-f="approved" aria-pressed="false">Approved <span class="n" id="nApproved"></span></button>
+      <button type="button" data-f="rejected" aria-pressed="false">Rejected <span class="n" id="nRejected"></span></button>
+      <button type="button" data-f="all" aria-pressed="false">All</button>
+    </div>
+    <input class="search" id="q" type="search" placeholder="Search name, phone, email, reference, #id">
+  </div>
+
+  <div class="list" id="list"></div>
+
+  <details class="settings">
+    <summary>⚙ Deposit settings (shown to customers)</summary>
+    <form id="sform" class="sgrid">
+      <label>Whish number<input name="whish_number"></label>
+      <label>Name on the account<input name="whish_name"></label>
+      <label>Minimum deposit ($)<input name="min_deposit_usd" inputmode="decimal"></label>
+      <label>LBP per $1<input name="lbp_rate" inputmode="numeric"></label>
+      <div style="grid-column:1/-1"><button class="b-ok" type="submit">Save settings</button></div>
+    </form>
+  </details>
+</div>
+</div>
+
+<dialog id="lb"><div class="lbbar"><a class="btn" id="lbOpen" target="_blank" rel="noopener">Open full size ↗</a><button type="button" onclick="document.getElementById('lb').close()">Close ✕</button></div>
+  <div class="lb"><img id="lbImg" alt="Receipt screenshot"></div></dialog>
+<div id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+var SUPABASE_URL = "https://omurffwapvyetkecisgt.supabase.co";
+var SUPABASE_ANON_KEY = "sb_publishable_uWOJv4_lNj_grVI01JI3cA_axTTI90o";
+var BUCKET = "deposit-proofs";
+
+(function(){
+  var $ = function(id){ return document.getElementById(id) };
+  var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  var all = [], urls = {}, filter = 'pending', settings = {};
+  var REASONS = ['Money not received in Whish','Amount does not match the screenshot','Screenshot is not clear','Old or already-used transfer','Sent to the wrong number'];
+
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]}) }
+  function say(type, html){ $('notice').innerHTML = html ? '<div class="msg '+type+'">'+html+'</div>' : '' }
+  function toast(t){ var e=$('toast'); e.textContent=t; e.classList.add('on'); clearTimeout(e._t); e._t=setTimeout(function(){ e.classList.remove('on') },2500) }
+  function money(n,c){ n=Number(n)||0; return c==='LBP' ? n.toLocaleString('en-US',{maximumFractionDigits:0})+' LBP' : '$'+n.toFixed(2) }
+  function usd(n){ return '$'+(Number(n)||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}) }
+  function bDay(d){ return new Date(d).toLocaleDateString('en-CA',{timeZone:'Asia/Beirut'}) }
+  function dayDiff(a,b){ return Math.round((new Date(a+'T12:00:00Z')-new Date(b+'T12:00:00Z'))/864e5) }
+  function waNum(p){ var d=String(p||'').replace(/\D/g,''); if(!d) return ''; if(d.indexOf('961')!==0) d='961'+d.replace(/^0/,''); return d }
+
+  /* ---------- auth ---------- */
+  async function start(){
+    var s = await sb.auth.getSession(), u = s.data.session && s.data.session.user;
+    if(!u){ $('gate').hidden=false; return; }
+    $('me').hidden=false; $('meEmail').textContent=u.email;
+    var a = await sb.rpc('is_admin');
+    if(a.error){
+      $('gate').hidden=false; $('gateT').textContent='Setup needed';
+      $('gateP').textContent='The deposits database isn\'t set up yet. Run the setup script in Supabase → SQL Editor, then refresh.'; return;
+    }
+    if(!a.data){
+      $('gate').hidden=false; $('gateT').textContent='Not an admin account';
+      $('gateP').innerHTML='You\'re logged in as <b>'+esc(u.email)+'</b>, which isn\'t an admin. Log out and log in with your admin account.'; return;
+    }
+    $('app').hidden=false;
+    loadSettings(); load();
+    setInterval(function(){ if(!document.hidden) load(true) }, 30000);
+  }
+  $('logout').onclick = async function(){ await sb.auth.signOut(); location.reload() };
+  $('refresh').onclick = function(){ load() };
+
+  /* ---------- data ---------- */
+  var lastPending = null;
+  async function load(quiet){
+    var r = await sb.from('deposits').select('*').order('created_at',{ascending:false}).limit(1000);
+    if(r.error){ if(!quiet) say('err','Could not load deposits: '+esc(r.error.message)); return; }
+    all = r.data || [];
+    var need = all.filter(function(d){ return !urls[d.proof_path] }).map(function(d){ return d.proof_path }).slice(0,200);
+    if(need.length){
+      var su = await sb.storage.from(BUCKET).createSignedUrls(need, 3600);
+      (su.data||[]).forEach(function(x){ if(x.signedUrl) urls[x.path] = x.signedUrl });
+    }
+    var pend = all.filter(function(d){ return d.status==='pending' }).length;
+    document.title = (pend ? '('+pend+') ' : '') + 'Deposits · Al-Bayada admin';
+    if(quiet && lastPending!==null && pend>lastPending) toast('New deposit waiting for review');
+    lastPending = pend;
+    stats(); render();
+  }
+
+  function stats(){
+    var today = bDay(Date.now()), t=0, w=0, tot=0, c={pending:0,approved:0,rejected:0};
+    all.forEach(function(d){
+      c[d.status]++;
+      if(d.status!=='approved') return;
+      var v = Number(d.credited_usd)||0; tot+=v;
+      var rd = bDay(d.reviewed_at||d.created_at);
+      if(rd===today) t+=v;
+      if(dayDiff(today, rd) < 7) w+=v;
+    });
+    $('sPending').textContent=c.pending; $('sToday').textContent=usd(t); $('sWeek').textContent=usd(w); $('sAll').textContent=usd(tot);
+    $('nPending').textContent=c.pending||''; $('nApproved').textContent=c.approved||''; $('nRejected').textContent=c.rejected||'';
+  }
+
+  function balanceOf(uid){ return all.reduce(function(s,d){ return s + (d.user_id===uid && d.status==='approved' ? Number(d.credited_usd)||0 : 0) },0) }
+
+  function flags(d){
+    var f = [], sub = bDay(d.created_at), age = dayDiff(sub, d.txn_date);
+    if(age>=2) f.push(['Transfer was '+age+' days before submitting', age>=7]);
+    var sameAmt = all.filter(function(x){ return x.id!==d.id && x.user_id===d.user_id && x.txn_date===d.txn_date && Number(x.amount)===Number(d.amount) && x.currency===d.currency });
+    if(sameAmt.length) f.push(['Same amount & date as #'+sameAmt.map(function(x){return x.id}).join(', #'), true]);
+    var rej = all.filter(function(x){ return x.user_id===d.user_id && x.status==='rejected' }).length;
+    if(rej) f.push([rej+' rejected deposit'+(rej>1?'s':'')+' before', rej>=2]);
+    if(!d.txn_ref) f.push(['No reference given', false]);
+    return f.map(function(x){ return '<span class="flag'+(x[1]?' red':'')+'">⚠ '+esc(x[0])+'</span>' }).join('');
+  }
+
+  function suggestCredit(d){
+    if(d.currency==='USD') return Number(d.amount).toFixed(2);
+    var r = parseFloat(settings.lbp_rate); return r>0 ? (Number(d.amount)/r).toFixed(2) : '';
+  }
+
+  function render(){
+    var q = $('q').value.trim().toLowerCase();
+    var rows = all.filter(function(d){
+      if(filter!=='all' && d.status!==filter) return false;
+      if(!q) return true;
+      return [d.id,'#'+d.id,d.customer_name,d.customer_email,d.customer_phone,d.sender_whish,d.txn_ref].join(' ').toLowerCase().indexOf(q)>-1;
+    });
+    if(filter==='pending') rows.reverse(); // oldest first, so nobody waits forever
+    if(!rows.length){ $('list').innerHTML='<div class="empty">'+(filter==='pending'?'🎉 No deposits waiting. You\'re all caught up.':'Nothing here.')+'</div>'; return; }
+    $('list').innerHTML = rows.map(card).join('');
+  }
+
+  function card(d){
+    var url = urls[d.proof_path];
+    var sub = new Date(d.created_at).toLocaleString('en-GB',{timeZone:'Asia/Beirut',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+    var phone = d.sender_whish || d.customer_phone;
+    var head = '<div class="top"><span class="amt">'+esc(money(d.amount,d.currency))+'</span><span class="st '+d.status+'">'+d.status+'</span><span class="id">#'+d.id+'</span></div>';
+    var info = '<dl>'+
+      '<dt>Customer</dt><dd><b>'+esc(d.customer_name||'—')+'</b> · '+esc(d.customer_email||'')+'</dd>'+
+      '<dt>Sent from</dt><dd>'+esc(d.sender_whish||'—')+(d.customer_phone && d.customer_phone!==d.sender_whish ? ' <span style="color:var(--muted)">(account: '+esc(d.customer_phone)+')</span>':'')+'</dd>'+
+      '<dt>Transfer date</dt><dd><b>'+esc(d.txn_date)+'</b></dd>'+
+      '<dt>Reference</dt><dd>'+esc(d.txn_ref||'—')+'</dd>'+
+      '<dt>Submitted</dt><dd>'+esc(sub)+'</dd>'+
+      '<dt>Balance now</dt><dd>'+usd(balanceOf(d.user_id))+'</dd>'+
+      '</dl>'+(d.status==='pending' ? flags(d) : '');
+    var wa = waNum(phone);
+    var act;
+    if(d.status==='pending'){
+      act = '<div class="act">'+
+        '<label for="c'+d.id+'">Amount to add to balance</label>'+
+        '<div class="inrow"><span>$</span><input id="c'+d.id+'" inputmode="decimal" value="'+esc(suggestCredit(d))+'"></div>'+
+        (d.currency==='LBP' ? '<div style="font-size:.85rem;color:var(--muted)">Sent in LBP; converted at '+esc(settings.lbp_rate||'?')+' LBP/$. Change it if needed.</div>' : '')+
+        '<select id="r'+d.id+'" aria-label="Rejection reason"><option value="">Reason (for reject)…</option>'+REASONS.map(function(r){ return '<option>'+esc(r)+'</option>' }).join('')+'<option value="__other">Other…</option></select>'+
+        '<textarea id="n'+d.id+'" placeholder="Note to customer (optional)" rows="1"></textarea>'+
+        '<div class="btns"><button class="b-ok" type="button" data-act="approve" data-id="'+d.id+'">✓ Approve</button><button class="b-bad" type="button" data-act="reject" data-id="'+d.id+'">✕ Reject</button></div>'+
+        (wa ? '<div class="small"><a class="btn b-wa" target="_blank" rel="noopener" href="https://wa.me/'+wa+'">💬 WhatsApp customer</a></div>' : '')+
+        '</div>';
+    } else {
+      var rv = d.reviewed_at ? new Date(d.reviewed_at).toLocaleString('en-GB',{timeZone:'Asia/Beirut',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}) : '';
+      var msg = d.status==='approved'
+        ? 'Hi '+(d.customer_name||'').split(' ')[0]+'! Your Whish deposit #'+d.id+' was confirmed: '+usd(d.credited_usd)+' was added to your Al-Bayada balance. 🎉'
+        : 'Hi '+(d.customer_name||'').split(' ')[0]+', we couldn\'t confirm your Whish deposit #'+d.id+'. Reason: '+(d.admin_note||'not received')+'. Reply here if you think this is a mistake.';
+      act = '<div class="act"><div class="done">'+(d.status==='approved' ? 'Added <b>'+usd(d.credited_usd)+'</b>' : 'Rejected')+
+        (d.admin_note ? '<br>Note: <b>'+esc(d.admin_note)+'</b>' : '')+'<br>'+esc(rv)+(d.reviewed_by?' · '+esc(d.reviewed_by):'')+'</div>'+
+        '<div class="small">'+(wa ? '<a class="btn b-wa" target="_blank" rel="noopener" href="https://wa.me/'+wa+'?text='+encodeURIComponent(msg)+'">💬 Tell customer</a>' : '')+
+        '<button type="button" data-act="reopen" data-id="'+d.id+'">↶ Undo</button></div></div>';
+    }
+    return '<article class="dep '+d.status+'">'+
+      '<button class="shot'+(url?'':' load')+'" type="button" data-shot="'+esc(d.proof_path)+'" '+(url?'style="background-image:url(\''+esc(url)+'\')"':'')+' aria-label="Open screenshot for deposit #'+d.id+'"></button>'+
+      '<div>'+head+info+'</div>'+act+'</article>';
+  }
+
+  /* ---------- actions ---------- */
+  $('tabs').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    filter = b.dataset.f;
+    this.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', x===b) });
+    render();
+  });
+  $('q').addEventListener('input', render);
+
+  $('list').addEventListener('click', async function(e){
+    var s = e.target.closest('[data-shot]');
+    if(s){ var u = urls[s.dataset.shot]; if(!u) return;
+      $('lbImg').src = u; $('lbImg').classList.remove('big'); $('lbOpen').href = u; $('lb').showModal(); return; }
+    var b = e.target.closest('[data-act]'); if(!b) return;
+    var id = Number(b.dataset.id), d = all.find(function(x){ return x.id===id }); if(!d) return;
+    var act = b.dataset.act, r;
+
+    if(act==='approve'){
+      var c = parseFloat(($('c'+id).value||'').replace(/[, $]/g,''));
+      if(!(c>0)){ $('c'+id).focus(); return toast('Enter the amount to add'); }
+      if(d.currency==='USD' && Math.abs(c-Number(d.amount))>0.009 && !confirm('You\'re adding '+usd(c)+' but the customer said '+money(d.amount,d.currency)+'. Continue?')) return;
+      if(!confirm('Approve #'+id+' and add '+usd(c)+' to '+(d.customer_name||'this customer')+'\'s balance?\n\nDid you check the money arrived in your Whish app?')) return;
+      b.disabled = true;
+      r = await sb.rpc('review_deposit',{ p_id:id, p_approve:true, p_credit:c, p_note:$('n'+id).value });
+    } else if(act==='reject'){
+      var reason = $('r'+id).value, note = $('n'+id).value.trim();
+      if(reason==='__other') reason = '';
+      var text = [reason, note].filter(Boolean).join('. ');
+      if(!text){ $('r'+id).focus(); return toast('Pick a reason or write a note'); }
+      if(!confirm('Reject #'+id+'?\nReason shown to the customer: '+text)) return;
+      b.disabled = true;
+      r = await sb.rpc('review_deposit',{ p_id:id, p_approve:false, p_credit:null, p_note:text });
+    } else if(act==='reopen'){
+      if(!confirm('Undo #'+id+' and put it back to pending?'+(d.status==='approved'?' This removes '+usd(d.credited_usd)+' from the customer\'s balance.':''))) return;
+      b.disabled = true;
+      r = await sb.rpc('reopen_deposit',{ p_id:id });
+    }
+    if(r.error){ b.disabled=false; return say('err', esc(r.error.message)); }
+    say('',''); toast(act==='approve' ? '✓ Approved #'+id : act==='reject' ? 'Rejected #'+id : 'Back to pending');
+    load();
+  });
+
+  $('lbImg').onclick = function(){ this.classList.toggle('big') };
+
+  /* ---------- settings ---------- */
+  async function loadSettings(){
+    var r = await sb.from('app_settings').select('key,value');
+    (r.data||[]).forEach(function(x){ settings[x.key]=x.value; var i=$('sform').elements[x.key]; if(i) i.value=x.value });
+  }
+  $('sform').addEventListener('submit', async function(e){
+    e.preventDefault();
+    var rows = ['whish_number','whish_name','min_deposit_usd','lbp_rate'].map(function(k){ return { key:k, value:String(this.elements[k].value).trim() } }, this);
+    if(rows.some(function(x){ return !x.value })) return toast('Fill all settings');
+    var r = await sb.from('app_settings').upsert(rows);
+    if(r.error) return say('err','Could not save: '+esc(r.error.message));
+    rows.forEach(function(x){ settings[x.key]=x.value }); toast('Settings saved'); render();
+  });
+
+  start();
+})();
+</script>
+</body>
+</html>
