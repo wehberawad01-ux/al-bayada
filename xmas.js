@@ -8,7 +8,7 @@
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var css = [
-'.xm-snow{position:fixed;inset:0;width:100%;height:100%;z-index:45;pointer-events:none}',
+'.xm-snow{position:fixed;left:0;top:0;z-index:45;pointer-events:none;contain:strict}',
 /* light string + stockings */
 '.xm-lights{position:absolute;left:0;right:0;top:0;height:120px;z-index:6;pointer-events:none;overflow:visible}',
 '.xm-lights svg{display:block;overflow:visible}',
@@ -122,54 +122,77 @@
   /* ---------- snow you can pop ---------- */
   function snow(){
     var cv = el('canvas','xm-snow'); cv.setAttribute('aria-hidden','true'); document.body.appendChild(cv);
-    var ctx = cv.getContext('2d'), dpr = Math.min(2, window.devicePixelRatio||1), W, H, flakes = [], bits = [], rings = [];
-    function size(){ W = innerWidth; H = innerHeight; cv.width = W*dpr; cv.height = H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0) }
-    size(); addEventListener('resize', size);
+    var ctx = cv.getContext('2d'), flakes = [], bits = [], rings = [], W = 0, H = 0, dpr = 1;
+    // The canvas covers the tallest the screen gets (phones grow/shrink the screen while scrolling as the address
+    // bar hides), so scrolling never resizes it. It only resizes when the width really changes (rotating the phone).
+    function size(force){
+      var w = document.documentElement.clientWidth, h = Math.max(innerHeight, document.documentElement.clientHeight, (window.visualViewport && visualViewport.height) || 0);
+      if(!force && w === W && h <= H) return;
+      var grew = h > H; W = w; H = Math.max(h, force ? 0 : H); if(force) H = h;
+      dpr = Math.min(W < 600 ? 1.5 : 2, window.devicePixelRatio || 1);
+      cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr); cv.style.width = W+'px'; cv.style.height = H+'px';
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+      if(!grew) flakes.forEach(function(f){ if(f.x > W) f.x = Math.random()*W });
+    }
+    size(true);
+    var rt; addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){ size(false) }, 200) });
+
+    // each flake look is drawn once (with its glow) and then just copied, which is cheap even while scrolling
+    var SPR = {};
+    function sprite(kind, r){
+      var k = kind + Math.round(r*2); if(SPR[k]) return SPR[k];
+      var pad = 10, R = (kind==='star' ? r*1.7 : r) + pad, c = document.createElement('canvas'), x = c.getContext('2d');
+      c.width = c.height = Math.ceil(R*2*dpr); x.scale(dpr,dpr); x.translate(R,R);
+      if(kind==='star'){
+        x.strokeStyle = 'rgba(255,255,255,.95)'; x.lineWidth = 1.4; x.lineCap = 'round'; x.shadowColor = '#22f0ff'; x.shadowBlur = 8;
+        for(var i=0;i<6;i++){ x.rotate(Math.PI/3); x.beginPath(); x.moveTo(0,0); x.lineTo(0,-r*1.6); x.moveTo(0,-r*.9); x.lineTo(r*.5,-r*1.3); x.moveTo(0,-r*.9); x.lineTo(-r*.5,-r*1.3); x.stroke() }
+      } else {
+        x.fillStyle = 'rgba(255,255,255,.9)'; x.shadowColor = 'rgba(255,255,255,.8)'; x.shadowBlur = 6; x.beginPath(); x.arc(0,0,r,0,Math.PI*2); x.fill();
+      }
+      return SPR[k] = { c:c, R:R };
+    }
+
     var N = W < 600 ? 38 : 70;
-    function flake(top){ var r = 2 + Math.random()*Math.random()*7;
-      return { x:Math.random()*W, y: top ? -10 - Math.random()*H*0.3 : Math.random()*H, r:r, vy:.35 + r*.12 + Math.random()*.35, sw:Math.random()*Math.PI*2, ss:.006 + Math.random()*.014, rot:Math.random()*6, star:r>4.6 } }
+    function flake(top){ var r = 2 + Math.random()*Math.random()*7, star = r > 4.6;
+      return { x:Math.random()*W, y: top ? -12 - Math.random()*innerHeight*0.3 : Math.random()*innerHeight, r:r, vy:.35 + r*.12 + Math.random()*.35,
+               sw:Math.random()*Math.PI*2, ss:.006 + Math.random()*.014, rot:Math.random()*6, star:star, s:sprite(star ? 'star' : 'dot', r) } }
     for(var i=0;i<N;i++) flakes.push(flake(false));
 
-    function drawFlake(f){
-      ctx.save(); ctx.translate(f.x, f.y);
-      if(f.star){
-        ctx.rotate(f.rot); ctx.strokeStyle = 'rgba(255,255,255,.95)'; ctx.lineWidth = 1.4; ctx.lineCap = 'round';
-        ctx.shadowColor = '#22f0ff'; ctx.shadowBlur = 8;
-        for(var k=0;k<6;k++){ ctx.rotate(Math.PI/3); ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(0,-f.r*1.6); ctx.moveTo(0,-f.r*.9); ctx.lineTo(f.r*.5,-f.r*1.3); ctx.moveTo(0,-f.r*.9); ctx.lineTo(-f.r*.5,-f.r*1.3); ctx.stroke() }
-      } else {
-        ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.shadowColor = 'rgba(255,255,255,.8)'; ctx.shadowBlur = 6;
-        ctx.beginPath(); ctx.arc(0,0,f.r,0,Math.PI*2); ctx.fill();
-      }
-      ctx.restore();
-    }
     function pop(f){
       var cols = ['#fff','#22f0ff','#ff2bd6','#ffe14d'];
       for(var k=0;k<12;k++){ var a = Math.PI*2*k/12 + Math.random()*.3, v = 1.5 + Math.random()*2.6;
         bits.push({ x:f.x, y:f.y, vx:Math.cos(a)*v, vy:Math.sin(a)*v, life:1, c:cols[k%4], r:1.2+Math.random()*1.8 }) }
       rings.push({ x:f.x, y:f.y, r:f.r, life:1 });
+      kick();
     }
-    // tap / click anywhere near a flake pops it; the page under it still gets the click
+    // tap / click anywhere near a flake pops it; the page under it still gets the tap
     document.addEventListener('pointerdown', function(e){
       var best = -1, bd = 30*30;
       for(var i=0;i<flakes.length;i++){ var dx = flakes[i].x-e.clientX, dy = flakes[i].y-e.clientY, dd = dx*dx+dy*dy; if(dd < bd){ bd = dd; best = i } }
-      if(best > -1){ pop(flakes[best]); flakes[best] = flake(true); if(still) frame() }
+      if(best > -1){ pop(flakes[best]); flakes[best] = flake(true) }
     }, { passive:true, capture:true });
 
-    var running = !still;
-    function frame(){
+    var running = !still, looping = false, last = 0;
+    function kick(){ if(!looping && !document.hidden){ looping = true; last = 0; requestAnimationFrame(frame) } }
+    function frame(t){
+      // move by elapsed time (60 steps a second), so a slow frame while scrolling doesn't make the snow jump or crawl
+      var k = last ? Math.min(3, (t - last) / 16.67) : 1; last = t;
+      var bottom = innerHeight + 14;
       ctx.clearRect(0,0,W,H);
       for(var i=0;i<flakes.length;i++){ var f = flakes[i];
-        if(running){ f.sw += f.ss; f.y += f.vy; f.x += Math.sin(f.sw)*.6; f.rot += .004; if(f.y > H+12) flakes[i] = f = flake(true) }
-        drawFlake(f) }
-      for(i=bits.length-1;i>=0;i--){ var b = bits[i]; b.x += b.vx; b.y += b.vy; b.vy += .08; b.vx *= .97; b.life -= .03;
+        if(running){ f.sw += f.ss*k; f.y += f.vy*k; f.x += Math.sin(f.sw)*.6*k; f.rot += .004*k; if(f.y > bottom) flakes[i] = f = flake(true) }
+        if(f.star){ ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(f.rot); ctx.drawImage(f.s.c, -f.s.R, -f.s.R, f.s.R*2, f.s.R*2); ctx.restore() }
+        else ctx.drawImage(f.s.c, f.x - f.s.R, f.y - f.s.R, f.s.R*2, f.s.R*2);
+      }
+      for(i=bits.length-1;i>=0;i--){ var b = bits[i]; b.x += b.vx*k; b.y += b.vy*k; b.vy += .08*k; b.vx *= Math.pow(.97,k); b.life -= .03*k;
         if(b.life<=0){ bits.splice(i,1); continue } ctx.globalAlpha = b.life; ctx.fillStyle = b.c; ctx.beginPath(); ctx.arc(b.x,b.y,b.r,0,Math.PI*2); ctx.fill() }
-      for(i=rings.length-1;i>=0;i--){ var r = rings[i]; r.r += 2.4; r.life -= .06;
+      for(i=rings.length-1;i>=0;i--){ var r = rings[i]; r.r += 2.4*k; r.life -= .06*k;
         if(r.life<=0){ rings.splice(i,1); continue } ctx.globalAlpha = r.life; ctx.strokeStyle = '#22f0ff'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(r.x,r.y,r.r,0,Math.PI*2); ctx.stroke() }
       ctx.globalAlpha = 1;
-      if((running || bits.length || rings.length) && !document.hidden) requestAnimationFrame(frame);
+      if((running || bits.length || rings.length) && !document.hidden) requestAnimationFrame(frame); else looping = false;
     }
-    document.addEventListener('visibilitychange', function(){ if(!document.hidden && running) requestAnimationFrame(frame) });
-    frame();
+    document.addEventListener('visibilitychange', function(){ if(!document.hidden && running) kick() });
+    if(running) kick(); else { looping = true; frame(performance.now()) }
   }
 
   function init(){
