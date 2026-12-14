@@ -110,12 +110,12 @@ var D = {
 "No ads, unlimited hearts. Max adds AI video calls and explanations":"بلا إعلانات وقلوب غير محدودة. Max بيزيد مكالمات فيديو وشروحات بالذكاء الاصطناعي","The owl still knows where you live. Now it's ad-free.":"البومة لسّا بتعرف وين ساكن. بس هلّق بلا إعلانات.",
 "Shared account · USD":"حساب مشترك · بالدولار","Private account · USD":"حساب خاص · بالدولار","Super · 1 year":"Super · سنة","Max · 1 year":"Max · سنة",
 "3 steps":"3 خطوات","STEP 1":"الخطوة 1","STEP 2":"الخطوة 2","STEP 3":"الخطوة 3","Pick your app":"اختار تطبيقك","Choose the plan and how long you want it.":"اختار الباقة والمدة يلي بدك ياها.",
-"Message us":"اطلب","Tap Order on the card or send us the app name on WhatsApp.":"اكبس اطلب على البطاقة، وبيندفع من رصيدك. أو ابعتلنا اسم التطبيق على واتساب.",
+"Order":"اطلب","Tap Order on the card and it's paid from your balance. Or send us the app name on WhatsApp.":"اكبس اطلب على البطاقة، وبيندفع من رصيدك. أو ابعتلنا اسم التطبيق على واتساب.",
 "Get activated":"وبيتفعّل","We set it up on your account and you start using it.":"منجهّزه على حسابك وبتبلّش تستعمله.",
 "Unlocked in":"متاح في","No international card, no VPN drama. We handle the activation.":"بلا بطاقة أجنبية وبلا وجع راس VPN. نحنا منفعّل.","WhatsApp":"واتساب",
 /* ---------- games ---------- */
 "Al-Bayada Games":"البيضا | الألعاب","GAME":"اللعب","ON.":"بلّش.","Your squad needs you. Your wallet doesn't need to know.":"فريقك بحاجتك. محفظتك مش لازم تعرف.",
-"UC, Diamonds, Robux, Gems and coins for the games you actually play. Send us your Player ID on WhatsApp, we top you up, you go back to winning.":"UC، Diamonds، Robux، Gems وكوينز للألعاب يلي فعلًا بتلعبها. اطلب من رصيدك مع الـPlayer ID تبعك، منشحنلك، وبترجع تربح.",
+"UC, Diamonds, Robux, Gems and coins for the games you actually play. Order from your balance with your Player ID, we top you up, you go back to winning.":"UC، Diamonds، Robux، Gems وكوينز للألعاب يلي فعلًا بتلعبها. اطلب من رصيدك مع الـPlayer ID تبعك، منشحنلك، وبترجع تربح.",
 "Browse games":"تصفّح الألعاب","🎯 Which game are you?":"🎯 أي لعبة إنت؟","AL-BAYADA ARCADE":"أركيد البيضا","GEM CATCHER":"صيّاد الجواهر","Catch 🪙 💎 ⭐ · dodge 💣":"التقط 🪙 💎 ⭐ · وتجنّب 💣","Press START":"اكبس START",
 "HI-SCORE":"أعلى نتيجة","CREDITS":"رصيد","START":"ابدأ","◀ ▶, arrow keys or drag the screen":"◀ ▶ أو أسهم الكيبورد أو اسحب الشاشة","🎲 Pick my game":"🎲 اختارلي لعبة","Move left":"لليسار","Move right":"لليمين","Gem Catcher mini game":"لعبة صيّاد الجواهر",
 "GAME OVER":"انتهت اللعبة","NEW HI-SCORE!":"رقم قياسي جديد!","PLAY AGAIN":"العب مرة تانية","Press START to play Gem Catcher.":"اكبس START لتلعب صيّاد الجواهر.","Top up for real ↓":"اشحن عن جد ↓",
@@ -134,7 +134,7 @@ var D = {
 "Tap the line that sounds most like you. We'll tell you where to spend your top-up.":"اكبس على الجملة يلي بتشبهك أكتر، ومنقلك وين تصرف شحنتك.",
 "⚡ No time, quick matches":"⚡ ما عندي وقت، جولات سريعة","🎯 I only play to win":"🎯 بلعب بس لأربح","🏰 I like to build":"🏰 بحب عمّر","☕ Cards with the family":"☕ ورق مع العيلة","🎱 Chill but competitive":"🎱 رايق بس بحب المنافسة","🎭 Hanging out with friends":"🎭 قعدة مع الأصحاب","🔥 Fast and loud":"🔥 سريع وصاخب",
 "Example: “No time, quick matches” → Brawl Stars.":"مثال: «ما عندي وقت، جولات سريعة» ← Brawl Stars.","See the card ↓":"شوف البطاقة ↓",
-"How top-ups work":"كيف بيصير الشحن","Pick your game":"اختار لعبتك","Choose it below and tap Order.":"اختارها تحت واكبس اطلب.","Send your Player ID":"ادفع من رصيدك","On WhatsApp, with the amount you want.":"اكتب الـPlayer ID تبعك بنافذة الطلب.","We charge your account. You go flex on your squad.":"منشحن حسابك. وإنت روح فرجيهن.",
+"How top-ups work":"كيف بيصير الشحن","Pick your game":"اختار لعبتك","Choose it below and tap Order.":"اختارها تحت واكبس اطلب.","Pay from your balance":"ادفع من رصيدك","Type your Player ID in the order window.":"اكتب الـPlayer ID تبعك بنافذة الطلب.","We charge your account. You go flex on your squad.":"منشحن حسابك. وإنت روح فرجيهن.",
 "Don't see your game?":"ما لقيت لعبتك؟","We probably have it anyway. Send us the game name and your Player ID on WhatsApp.":"على الأغلب موجودة عنا. ابعتلنا اسم اللعبة والـPlayer ID على واتساب.","Player ID":"Player ID","Player 1 selected":"اللاعب 1 اختار",
 "Ask us on WhatsApp":"اسألنا على واتساب",", we probably have it.":"، على الأغلب موجودة.",
 /* ---------- placeholder category pages ---------- */
