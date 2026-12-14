@@ -396,7 +396,9 @@ var BUCKET = "deposit-proofs";
     var n = nameOf(u);
     return '<div class="av" style="--hue:'+hue(u.email)+'">'+(u.avatar_url ? '<img src="'+esc(u.avatar_url)+'" alt="" referrerpolicy="no-referrer" loading="lazy">' : esc((n[0]||'?').toUpperCase()))+'</div>';
   }
-  function accNo(id){ var n = parseInt(String(id).replace(/-/g,'').slice(0,8),16); return isNaN(n) ? '' : '#'+(n % 900000 + 100000) }
+  // member numbers come from the database (sql/member-numbers.sql): owner No. 1, members from 101
+  var memNos = {};
+  function accNo(id){ var n = memNos[id]; return n ? 'No. '+n : '' }
 
   /* navigation */
   function go(v){
@@ -468,6 +470,8 @@ var BUCKET = "deposit-proofs";
   var lastUsers = null;
   async function loadUsers(quiet){
     var r = await sb.rpc('admin_users');
+    var mn = await sb.rpc('admin_member_numbers');
+    if(!mn.error && mn.data){ memNos = {}; mn.data.forEach(function(x){ memNos[x.user_id] = x.member_no }) }
     if(r.error){ usersErr = r.error; users = users || []; renderAll(); return; }
     usersErr = null; users = r.data || [];
     if(quiet && lastUsers!==null && users.length>lastUsers) toast('🎉 New customer just signed up');
@@ -699,7 +703,7 @@ var BUCKET = "deposit-proofs";
     if(!u){ var d0 = mine[0]; if(!d0) return; u = { id:uid, email:d0.customer_email, full_name:d0.customer_name, phone:d0.customer_phone, balance:balanceOf(uid), deposits_count:mine.length }; }
     var wa = waNum(u.phone || (mine[0] && mine[0].sender_whish));
     $('dBody').innerHTML =
-      '<div class="card prof">'+avatar(u)+'<h4>'+esc(nameOf(u))+'</h4><p>'+esc(u.email||'')+'</p>'+(accNo(uid)?'<p style="margin-top:2px">Account '+accNo(uid)+'</p>':'')+
+      '<div class="card prof">'+avatar(u)+'<h4>'+esc(nameOf(u))+'</h4><p>'+esc(u.email||'')+'</p>'+(accNo(uid)?'<p style="margin-top:2px">Member '+accNo(uid)+'</p>':'')+
         '<div class="minis"><div><b style="color:var(--green)">'+usd(u.balance)+'</b><span>Balance</span></div><div><b>'+(u.deposits_count||0)+'</b><span>Deposits</span></div><div><b>'+(u.orders_count||0)+'</b><span>Orders</span></div></div></div>'+
       '<div class="row">'+(wa?'<a class="btn wa" style="flex:1" target="_blank" rel="noopener" href="https://wa.me/'+wa+'">💬 WhatsApp</a>':'')+
         '<a class="btn" style="flex:1" href="mailto:'+esc(u.email)+'">✉️ Email</a></div>'+

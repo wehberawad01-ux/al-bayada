@@ -33,19 +33,23 @@
 ' background:radial-gradient(130% 100% at 100% 100%,rgba(255,255,255,.26),transparent 55%),repeating-radial-gradient(circle at 108% 118%,transparent 0 7px,var(--cl) 7px 8px),var(--cf);',
 ' box-shadow:0 0 0 1px var(--ce),inset 0 1px 0 rgba(255,255,255,.4),inset 0 -1px 0 rgba(0,0,0,.2),0 12px 22px -12px rgba(0,0,0,.8);transition:background-color .35s,color .35s}',
 '.abm .abm-hole{position:absolute;left:50%;top:11px;width:40px;height:12px;margin-left:-20px;border-radius:99px;background:#0b0b10;box-shadow:inset 0 2px 3px rgba(0,0,0,.7),0 1px 0 rgba(255,255,255,.35)}',
-'.abm .abm-c-top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}',
+'.abm .abm-c-top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:28px}',
+'.abm .abm-owner{padding:3px 10px;border-radius:99px;background:var(--ci);color:var(--cf);font-size:.74rem;font-weight:800;letter-spacing:.4px}',
+'.abm .abm-c-id{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;margin-top:12px}',
+'.abm .abm-c-id>div{min-width:0}',
+'.abm .abm-photo{width:74px;height:92px;border-radius:10px;display:grid;place-items:center;overflow:hidden;background:var(--ci);color:var(--cf);font:400 2.5rem/1 Impact,"Arial Black",sans-serif;box-shadow:0 0 0 3px rgba(255,255,255,.4),0 4px 10px -4px rgba(0,0,0,.45)}',
+'.abm .abm-photo img{width:100%;height:100%;object-fit:cover;display:block}',
+'.abm .abm-photo svg{width:46px;height:46px;fill:var(--cf);margin-top:14px}',
 '.abm .abm-c-logo{font-weight:600;font-size:1rem;letter-spacing:.3px;opacity:.85}',
 '.abm .abm-c-logo b{font-weight:800}',
-'.abm .abm-av{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:var(--ci);color:var(--cf);font:400 1.35rem/1 Impact,"Arial Black",sans-serif;box-shadow:0 0 0 2px rgba(4,38,28,.25)}',
-'.abm .abm-av img{width:100%;height:100%;object-fit:cover;display:block}',
-'.abm .abm-av svg{width:24px;height:24px;fill:var(--cf)}',
-'.abm .abm-c-name{margin-top:14px;font:400 1.7rem/1.05 Impact,"Arial Black","Haettenschweiler",sans-serif;letter-spacing:.4px;overflow-wrap:anywhere}',
-'.abm .abm-c-line{margin-top:5px;font-size:.86rem;opacity:.78;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
+'.abm .abm-c-name{font:400 1.5rem/1.05 Impact,"Arial Black","Haettenschweiler",sans-serif;letter-spacing:.4px;overflow-wrap:anywhere}',
+'.abm .abm-c-line{margin-top:4px;font-size:.84rem;opacity:.78;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
 '.abm .abm-c-line.wrap{white-space:normal}',
-'.abm .abm-c-bot{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:16px}',
+'.abm .abm-c-bot{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:14px}',
+'.abm .abm-c-id .abm-foil{margin-top:9px}',
 '.abm .abm-foil{display:inline-block;padding:4px 10px;border-radius:6px;color:#25272d;font-size:.82rem;font-weight:700;letter-spacing:1px;font-variant-numeric:tabular-nums;white-space:nowrap;',
 ' background:linear-gradient(100deg,#a4a8b1,#f1f2f5 38%,#b7bac3 58%,#e4e6ea 80%,#a9adb6);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}',
-'.abm .abm-since{display:block;margin-top:6px;font-size:.78rem;opacity:.75}',
+'.abm .abm-since{display:block;font-size:.78rem;opacity:.75}',
 '.abm .abm-c-bal{text-align:right;flex:none}',
 '.abm .abm-c-bal small{display:block;font-size:.78rem;opacity:.75}',
 '.abm .abm-c-bal b{display:block;font:400 2.1rem/1 Impact,"Arial Black",sans-serif;letter-spacing:.5px;font-variant-numeric:tabular-nums}',
@@ -53,8 +57,12 @@
 '.abm .abm-card.again{animation:abm-swing .9s cubic-bezier(.3,.6,.4,1) both}',
 '@keyframes abm-swing{0%{transform:rotate(-7deg)}28%{transform:rotate(4.5deg)}52%{transform:rotate(-2.2deg)}74%{transform:rotate(1deg)}100%{transform:rotate(0)}}',
 /* actions under the card */
-'.abm .abm-colors{position:relative;z-index:4;display:flex;flex-direction:column;gap:8px;margin-top:16px}',
-'.abm .abm-colors>span{font-size:.86rem;font-weight:600;color:#8d8d9c}',
+'.abm .abm-colors{padding:6px 12px 12px}',
+'.abm button.abm-navb{width:100%;font:inherit;font-weight:600;background:none;border:0;cursor:pointer;text-align:left}',
+'.abm .abm-navb .abm-chev{margin-left:auto;width:18px;height:18px;transition:transform .2s}',
+'.abm .abm-navb[aria-expanded="true"]{color:#fff}',
+'.abm .abm-navb[aria-expanded="true"] .abm-chev{transform:rotate(180deg)}',
+'.abm .abm-navb .abm-dot{width:16px;height:16px;border-radius:50%;background:var(--dot,#25d3a0);box-shadow:0 0 0 1px rgba(255,255,255,.25)}',
 '.abm .abm-sws{display:flex;justify-content:space-between;gap:6px}',
 '.abm .abm-sw{width:28px;height:28px;border-radius:50%;padding:0;cursor:pointer;background:var(--sw);border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 -3px 0 rgba(0,0,0,.18);transition:transform .15s}',
 '.abm .abm-sw:hover{transform:scale(1.12)}',
@@ -69,8 +77,8 @@
 '.abm .abm-b[disabled]{opacity:.6;cursor:default}',
 /* page links */
 '.abm .abm-nav{display:flex;flex-direction:column;gap:2px;margin-top:22px;padding-top:14px;border-top:1px solid #23232f;font-size:1rem;color:#b9b9c6}',
-'.abm .abm-nav a{position:relative;display:flex;align-items:center;gap:14px;min-height:48px;padding:10px 12px;border-radius:12px;color:#b9b9c6;text-decoration:none;font-weight:600}',
-'.abm .abm-nav a:hover{color:#fff;background:#14141d}',
+'.abm .abm-nav a,.abm .abm-nav .abm-navb{position:relative;display:flex;align-items:center;gap:14px;min-height:48px;padding:10px 12px;border-radius:12px;color:#b9b9c6;text-decoration:none;font-weight:600}',
+'.abm .abm-nav a:hover,.abm .abm-nav .abm-navb:hover{color:#fff;background:#14141d}',
 '.abm .abm-nav a.cur{color:#fff}',
 '.abm .abm-nav a.cur::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:3px;background:#25d3a0}',
 '.abm .abm-nav a.cur svg{stroke:#25d3a0}',
@@ -109,14 +117,22 @@
     ord:'<svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>',
     admin:'<svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>',
     about:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>',
+    paint:'<svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18c1.1 0 1.6-.8 1.6-1.6 0-.5-.2-.9-.5-1.2-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16a5 5 0 005-5c0-4.1-4-7.5-9-7.5z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="14.5" cy="7" r="1.2"/></svg>',
+    chev:'<svg class="abm-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>',
     x:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
     guest:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4 20.5c.8-4 4-6.2 8-6.2s7.2 2.2 8 6.2z"/></svg>',
     wa:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>'
   };
 
   function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]}) }
-  // short, stable account number made from the account's ID
-  function accNo(id){ var n = parseInt(String(id).replace(/-/g,'').slice(0,8),16); return isNaN(n) ? '------' : String(n % 900000 + 100000) }
+  // member number from the database: the owner is No. 1, members count up from 101 in sign-up order
+  var MK = 'ab_member_no';
+  function knownNo(uid){ try{ var o = JSON.parse(localStorage.getItem(MK)||'null'); if(o && o.id===uid) return o.no }catch(e){} return null }
+  function showNo(uid, n){
+    try{ localStorage.setItem(MK, JSON.stringify({id:uid, no:n})) }catch(e){}
+    var el = document.getElementById('abNo'); if(el) el.textContent = 'ID No. ' + n;
+    var ow = document.getElementById('abOwner'); if(ow) ow.hidden = n !== 1;
+  }
   function page(){ var p = location.pathname.split('/').pop() || 'index.html'; return p }
   function money(v){ return '$' + (Number(v)||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}) }
 
@@ -145,10 +161,18 @@
       '<div class="abm-top"><p class="abm-title">Your account</p><button type="button" class="abm-x" aria-label="Close menu">'+ICON.x+'</button></div>'+
       '<div class="abm-hook" aria-hidden="true"></div>'+
       '<div id="abMe"></div>'+
-      '<div class="abm-nav" role="navigation" aria-label="Account pages">'+link('index.html','home','Home')+link('my-payments.html','pay','My payments')+link('my-orders.html','ord','My orders')+link('about.html','about','About us')+'<a href="admin-deposits.html" class="adm" id="abAdmLink" hidden>'+ICON.admin+'<span>Admin panel</span></a></div>'+
+      '<div class="abm-nav" role="navigation" aria-label="Account pages">'+link('index.html','home','Home')+link('my-payments.html','pay','My payments')+link('my-orders.html','ord','My orders')+link('about.html','about','About us')+
+        '<button type="button" class="abm-navb" id="abColBtn" aria-expanded="false" aria-controls="abColors">'+ICON.paint+'<span>Card color</span><i class="abm-dot" id="abDot" aria-hidden="true"></i>'+ICON.chev+'</button>'+
+        '<div class="abm-colors" id="abColors" hidden>'+swatches()+'</div>'+
+        '<a href="admin-deposits.html" class="adm" id="abAdmLink" hidden>'+ICON.admin+'<span>Admin panel</span></a></div>'+
       '<p class="abm-help">Questions? <a href="https://wa.me/'+WA+'" target="_blank" rel="noopener">'+ICON.wa+'WhatsApp 71 799 990</a></p>';
     document.body.appendChild(ov); document.body.appendChild(nav);
-    guest();
+    guest(); paintDot();
+    var colBtn = document.getElementById('abColBtn');
+    colBtn.addEventListener('click', function(){
+      var on = colBtn.getAttribute('aria-expanded') !== 'true';
+      colBtn.setAttribute('aria-expanded', String(on)); document.getElementById('abColors').hidden = !on;
+    });
 
     // tap the card and it swings on its hook again
     nav.addEventListener('click', function(e){
@@ -160,6 +184,7 @@
     var opener = null;
     function open(btn){
       opener = btn;
+      var cb = document.getElementById('abColBtn'); cb.setAttribute('aria-expanded','false'); document.getElementById('abColors').hidden = true;
       var c = nav.querySelector('.abm-card'); if(c) c.classList.remove('again');
       ov.classList.add('on'); nav.classList.add('on'); nav.setAttribute('aria-hidden','false');
       document.body.classList.add('abm-lock');
@@ -211,19 +236,21 @@
   function curColor(){ try{ var k = localStorage.getItem(CK); if(COLORS[k]) return k }catch(e){} return 'mint' }
   function vars(k){ var c = COLORS[k]; return '--cf:'+c[1]+';--ci:'+c[2]+';--cl:'+c[3]+';--ce:'+(c[4]||'transparent') }
   function card(inner, label){
-    return '<div class="abm-card" role="group" aria-label="'+esc(label)+'" style="'+vars(curColor())+'"><span class="abm-hole" aria-hidden="true"></span>'+inner+'</div>'+swatches();
+    return '<div class="abm-card" role="group" aria-label="'+esc(label)+'" style="'+vars(curColor())+'"><span class="abm-hole" aria-hidden="true"></span>'+inner+'</div>';
   }
   function swatches(){
     var k = curColor(), h = '';
     for(var key in COLORS) h += '<button type="button" class="abm-sw" data-c="'+key+'" style="--sw:'+COLORS[key][1]+'" aria-label="'+COLORS[key][0]+'" aria-pressed="'+(key===k)+'"></button>';
-    return '<div class="abm-colors" role="group" aria-label="Card color"><span>Card color</span><div class="abm-sws">'+h+'</div></div>';
+    return '<div class="abm-sws" role="group" aria-label="Card color">'+h+'</div>';
   }
+  function paintDot(){ var d = document.getElementById('abDot'); if(d) d.style.setProperty('--dot', COLORS[curColor()][1]) }
   function setColor(k){
     if(!COLORS[k]) return; picked = true;
     try{ localStorage.setItem(CK, k) }catch(e){}
     var c = document.querySelector('.abm .abm-card');
     if(c){ c.setAttribute('style', vars(k)); c.classList.remove('again'); void c.offsetWidth; c.classList.add('again') }
     document.querySelectorAll('.abm .abm-sw').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-c')===k)) });
+    paintDot();
     // logged in: save it on the account so the card keeps its colour on every device
     if(me) client().then(function(cl){ if(cl) cl.auth.updateUser({data:{card_color:k}}) });
   }
@@ -232,10 +259,12 @@
     me = null;
     document.getElementById('abMe').innerHTML =
       card(
-        '<div class="abm-c-top"><span class="abm-c-logo">Al-<b>Bayada</b></span><span class="abm-av">'+ICON.guest+'</span></div>'+
-        '<p class="abm-c-name">Guest</p>'+
-        '<p class="abm-c-line wrap">Log in to see your balance, payments and orders.</p>'+
-        '<div class="abm-c-bot"><div><span class="abm-foil">Log in to reveal</span></div></div>',
+        '<div class="abm-c-top"><span class="abm-c-logo">Al-<b>Bayada</b></span></div>'+
+        '<div class="abm-c-id"><span class="abm-photo">'+ICON.guest+'</span><div>'+
+          '<p class="abm-c-name">Guest</p>'+
+          '<p class="abm-c-line wrap">Log in to see your balance, payments and orders.</p>'+
+          '<span class="abm-foil">Log in to reveal</span>'+
+        '</div></div>',
         'Al-Bayada guest card'
       )+
       '<div class="abm-acts"><a class="abm-b main" href="login.html?next='+encodeURIComponent(page())+'">Log in</a><a class="abm-b" href="login.html?mode=signup&next='+encodeURIComponent(page())+'">Sign up</a></div>';
@@ -247,18 +276,21 @@
     var name = md.full_name || md.name || (u.email||'').split('@')[0] || 'Member';
     var pic = md.avatar_url || md.picture;
     var since = u.created_at ? new Date(u.created_at).toLocaleDateString('en-GB',{month:'short',year:'numeric'}) : '';
-    var no = accNo(u.id);
+    var no = knownNo(u.id);
     me = u;
     if(!picked && COLORS[md.card_color]){ try{ localStorage.setItem(CK, md.card_color) }catch(e){} }
     document.getElementById('abMe').innerHTML =
       card(
-        '<div class="abm-c-top"><span class="abm-c-logo">Al-<b>Bayada</b></span><span class="abm-av">'+(pic ? '<img src="'+esc(pic)+'" alt="" referrerpolicy="no-referrer">' : esc((name[0]||'A').toUpperCase()))+'</span></div>'+
-        '<p class="abm-c-name">'+esc(name)+'</p>'+
-        '<p class="abm-c-line" title="'+esc(u.email||'')+'">'+esc(u.email||'')+'</p>'+
-        (md.phone ? '<p class="abm-c-line">'+esc(md.phone)+'</p>' : '')+
-        '<div class="abm-c-bot"><div><span class="abm-foil">No. '+no+'</span>'+(since ? '<span class="abm-since">Member since '+esc(since)+'</span>' : '')+'</div>'+
+        '<div class="abm-c-top"><span class="abm-c-logo">Al-<b>Bayada</b></span><span class="abm-owner" id="abOwner"'+(no===1?'':' hidden')+'>Owner</span></div>'+
+        '<div class="abm-c-id"><span class="abm-photo">'+(pic ? '<img src="'+esc(pic)+'" alt="Profile photo" referrerpolicy="no-referrer">' : '<span aria-hidden="true">'+esc((name[0]||'A').toUpperCase())+'</span>')+'</span><div>'+
+          '<p class="abm-c-name">'+esc(name)+'</p>'+
+          '<p class="abm-c-line" title="'+esc(u.email||'')+'">'+esc(u.email||'')+'</p>'+
+          (md.phone ? '<p class="abm-c-line">'+esc(md.phone)+'</p>' : '')+
+          '<span class="abm-foil" id="abNo">ID No. '+(no || '–')+'</span>'+
+        '</div></div>'+
+        '<div class="abm-c-bot"><span class="abm-since">'+(since ? 'Member since '+esc(since) : '')+'</span>'+
         '<div class="abm-c-bal"><small>Balance</small><b id="abBalV">'+money(shownBal||0)+'</b></div></div>',
-        'Al-Bayada card of '+name+', account number '+no
+        'Al-Bayada card of '+name
       )+
       '<div class="abm-acts"><a class="abm-b main" href="deposit.html">Add balance</a><button type="button" class="abm-b quiet" id="abOut">Log out</button></div>';
     document.getElementById('abOut').onclick = async function(){
@@ -312,7 +344,9 @@
     if(!u){ guest(); setAdmin(false); return; }
     showUser(u);
     checkAdmin(c);
-    var b = await c.rpc('my_balance');
+    var res = await Promise.all([c.rpc('my_balance'), c.rpc('my_member_no')]);
+    var b = res[0], m = res[1];
+    if(!m.error && m.data) showNo(u.id, Number(m.data));
     shownBal = b.error ? 0 : Number(b.data)||0;
     var el = document.getElementById('abBalV'); if(el) el.textContent = money(shownBal);
   }
