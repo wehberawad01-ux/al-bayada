@@ -58,6 +58,26 @@ dialog .bar{display:flex;justify-content:flex-end;padding:8px}
 .btn.renew:hover{background:#ffdb7a}
 .row.hl{outline:2px solid #ffcf4d;outline-offset:2px}
 .rnw{border:1px solid var(--line);border-radius:18px;background:#0e1222;color:var(--fg);padding:22px;max-width:min(94vw,420px)}
+.row.click{cursor:pointer}.row.click:hover{border-color:#4b5585}
+.btn.keys{grid-column:1/-1;width:100%;padding:14px;font-size:1.02rem;background:linear-gradient(135deg,#0f2a22,#123528);border-color:#25d3a066;color:#a6f3d9}
+.btn.keys:hover{border-color:var(--green)}
+.btn.view{grid-column:2/-1;justify-self:start;padding:8px 14px;font-size:.88rem}
+.od{margin:auto;border:1px solid var(--line);border-radius:20px;background:#0e1222;color:var(--fg);padding:22px;width:min(94vw,560px);max-width:none;max-height:90vh;overflow:auto}
+.od .hd{display:flex;align-items:flex-start;gap:12px}.od .hd>div{flex:1;min-width:0}
+.od h2{font-size:1.3rem}.od .sub{color:var(--muted);font-size:.92rem;margin-top:4px}
+.od .x{background:#1a2038;border:1px solid var(--line);color:var(--fg);width:38px;height:38px;border-radius:10px;cursor:pointer;font-size:1.1rem;flex:none}
+.kbox{margin-top:16px;border-radius:16px;border:1px solid #25d3a066;background:linear-gradient(160deg,#0f2a22,#0c1a17);padding:16px}
+.kbox.msgb{border-color:var(--line);background:#141a30}
+.kbox h3{font-size:1.05rem;display:flex;align-items:center;gap:8px}
+.kv{display:grid;gap:8px;margin-top:12px}
+.kv .l{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:#0b0f1c;border:1px solid #1f2742}
+.kv .l>div{flex:1;min-width:0}
+.kv .k{display:block;font-size:.78rem;color:var(--muted);font-weight:700}
+.kv .v{display:block;font:700 1.05rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;direction:ltr;text-align:left;user-select:all}
+.kv .l button{flex:none;padding:8px 12px;font-size:.85rem}
+.kbox .all{margin-top:12px;width:100%}
+.kbox .tip{color:var(--muted);font-size:.85rem;margin-top:10px}
+.od .exp{margin-top:14px}
 .rnw h2{font-size:1.2rem}.rnw p{color:var(--muted);margin-top:8px}
 .rnw .sum{display:flex;justify-content:space-between;margin-top:14px;padding:12px 14px;border-radius:12px;background:#151a2e;font-weight:700}
 .rnw .acts{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}.rnw .acts .btn{flex:1}
@@ -124,17 +144,57 @@ var LOGIN_BOX = function(next, what){ return emptyBox('🔒','Log in to see your
       '<div class="chips" role="group" aria-label="Filter">'+[['all','All'],['open','In progress'],['completed','Delivered'],['cancelled','Cancelled']].map(function(x){
         return '<button type="button" data-f="'+x[0]+'" aria-pressed="'+(f===x[0])+'">'+x[1]+'</button>' }).join('')+'</div>'+
       '<div class="list">'+(list.length ? list.map(function(r){
-        return '<div class="card row" id="o'+r.id+'"><div class="ic" aria-hidden="true">🛍️</div>'+
+        return '<div class="card row click" id="o'+r.id+'" data-open="'+r.id+'"><div class="ic" aria-hidden="true">🛍️</div>'+
           '<div><div class="t">'+esc(r.service)+'</div><div class="m">Order #'+r.id+(r.details?' · '+esc(r.details):'')+' · '+esc(fmtDate(r.created_at))+'</div></div>'+
           '<div class="amt">$'+(Number(r.price_usd)||0).toFixed(2)+'<br><span class="st '+r.status+'">'+(LABEL[r.status]||esc(r.status))+'</span></div>'+
-          (r.note ? '<div class="note" style="color:var(--muted)">'+esc(r.note)+'</div>' : '')+
           expiry(r)+
+          (r.status==='completed' && r.note ? '<button type="button" class="btn keys" data-open="'+r.id+'"><span aria-hidden="true">🔑</span> <span>Show account details</span></button>'
+            : '<button type="button" class="btn view" data-open="'+r.id+'">View order</button>')+
           '</div>' }).join('') : '<div class="card empty"><p>Nothing here.</p></div>')+'</div>';
   }
   out.addEventListener('click', function(e){
     var c = e.target.closest('[data-f]'); if(c){ f = c.dataset.f; render(); return }
-    var b = e.target.closest('[data-renew]'); if(b) renew(Number(b.dataset.renew));
+    var b = e.target.closest('[data-renew]'); if(b){ renew(Number(b.dataset.renew)); return }
+    var o = e.target.closest('[data-open]'); if(o && !e.target.closest('a')) showOrder(Number(o.dataset.open));
   });
+
+  /* order window: the account details we sent (email, password, 2FA...) are the main thing */
+  var od = document.createElement('dialog'); od.className = 'od'; document.body.appendChild(od);
+  od.addEventListener('click', function(e){
+    if(e.target===od || e.target.closest('[data-x]')) return od.close();
+    var c = e.target.closest('[data-copy]');
+    if(c){ var t = c.dataset.copy, lbl = c.textContent;
+      var done = function(){ c.textContent = 'Copied ✓'; setTimeout(function(){ c.textContent = lbl }, 1500) };
+      if(navigator.clipboard) navigator.clipboard.writeText(t).then(done, function(){ c.textContent = 'Select and copy' }); return; }
+    var rn = e.target.closest('[data-renew]'); if(rn){ od.close(); renew(Number(rn.dataset.renew)) }
+  });
+  function lines(note){
+    return String(note).split(/\r?\n/).filter(function(x){ return x.trim() }).map(function(x){
+      var m = /^\s*([^:\n]{1,30}?)\s*[:：]\s*(\S.*)$/.exec(x);
+      if(m && !/^https?$/i.test(m[1])) return '<div class="l"><div><span class="k">'+esc(m[1])+'</span><span class="v">'+esc(m[2])+'</span></div><button type="button" class="btn" data-copy="'+esc(m[2].trim())+'">Copy</button></div>';
+      return '<div class="l"><div><span class="v">'+esc(x)+'</span></div><button type="button" class="btn" data-copy="'+esc(x.trim())+'">Copy</button></div>';
+    }).join('');
+  }
+  function showOrder(id){
+    var r = rows.filter(function(x){ return x.id===id })[0]; if(!r) return;
+    var box = '';
+    if(r.note && r.status==='completed'){
+      box = '<div class="kbox"><h3><span aria-hidden="true">🔑</span> <span>Your account details</span></h3>'+
+        '<div class="kv" data-no-ar>'+lines(r.note)+'</div>'+
+        '<button type="button" class="btn all" data-copy="'+esc(r.note)+'">Copy all</button>'+
+        '<p class="tip">Keep these details private.</p></div>';
+    } else if(r.note){
+      box = '<div class="kbox msgb"><h3><span aria-hidden="true">💬</span> <span>Message from us</span></h3><div class="kv" data-no-ar>'+lines(r.note)+'</div></div>';
+    } else if(r.status==='pending' || r.status==='processing'){
+      box = '<div class="kbox msgb"><h3><span aria-hidden="true">⏳</span> <span>We\'re getting it ready</span></h3><p class="tip">When it\'s delivered, your account details will show up here.</p></div>';
+    }
+    od.innerHTML = '<div class="hd"><div><h2>'+esc(r.service)+'</h2>'+
+      '<p class="sub">Order #'+r.id+(r.details?' · '+esc(r.details):'')+' · '+esc(fmtDate(r.created_at))+'</p>'+
+      '<p class="sub"><span class="st '+r.status+'">'+(LABEL[r.status]||esc(r.status))+'</span> · $'+(Number(r.price_usd)||0).toFixed(2)+'</p></div>'+
+      '<button type="button" class="x" data-x aria-label="Close">✕</button></div>'+
+      box + expiry(r);
+    od.showModal();
+  }
 
   /* renew: order the same plan again, paid from the balance */
   var dlg = document.createElement('dialog'); dlg.className = 'rnw'; document.body.appendChild(dlg);

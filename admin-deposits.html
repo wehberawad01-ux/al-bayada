@@ -119,6 +119,18 @@ select.sel{padding:10px 12px;border-radius:12px;border:1px solid var(--line);bac
 .dep>*{min-width:0}
 .dep.pending{box-shadow:inset 4px 0 0 var(--amber)}.dep.approved{box-shadow:inset 4px 0 0 var(--green)}.dep.rejected{box-shadow:inset 4px 0 0 var(--red)}
 .dep.ord{grid-template-columns:1fr 290px}
+.delv{grid-column:1/-1;border-radius:14px;border:1px solid #2ee59d55;background:linear-gradient(160deg,#0f2a22,#0c1a17);padding:14px}
+.delv.wait{border-color:#38bdf866;background:linear-gradient(160deg,#0e2030,#0c1520)}
+.delv h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:1rem;font-weight:800;margin:0 0 4px}
+.delv h3 small{font-weight:600;color:var(--muted);font-size:.8rem}
+.delv h3 .sp{flex:1}
+.delv textarea{width:100%;min-height:170px;resize:vertical;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:600 1rem/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--fg)}
+.delv pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border-radius:12px;padding:12px 14px;font:600 1rem/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--fg)}
+.delv pre.none{font:inherit;color:var(--muted);font-weight:600}
+.delv .ins{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.delv .ins button{font-size:.8rem;font-weight:700;padding:5px 10px;border-radius:99px;border:1px solid var(--line);background:var(--card2);cursor:pointer}
+.delv .ins button:hover{border-color:#4b5585}
+.delv .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .dep.ord.processing{box-shadow:inset 4px 0 0 var(--blue)}.dep.ord.completed{box-shadow:inset 4px 0 0 var(--green)}.dep.ord.cancelled{box-shadow:inset 4px 0 0 var(--red)}
 .osvc{font-size:1.15rem;font-weight:800;margin-top:6px}
 .oplan{color:var(--muted);font-weight:600}
@@ -746,6 +758,23 @@ var BUCKET = "deposit-proofs";
     $('oList').innerHTML = rows.length ? rows.map(ordCard).join('') :
       '<div class="card empty"><span class="e">'+(oFilter==='open'?'🎉':oFilter==='renew'?'⏰':'🗂️')+'</span>'+(oFilter==='open'?'No orders waiting. You\'re all caught up.':oFilter==='renew'?'No subscriptions ending in the next 7 days.'+(orders.length && !('expires_at' in orders[0]) ? '<br>Run <b>sql/upgrade-renewals-prices.sql</b> in Supabase to switch renewals on.' : ''):'Nothing here.')+'</div>';
   }
+  /* account details box (the order's note): the account, email, password, 2FA... the customer sees it in My orders */
+  var INS = ['Email: ','Password: ','2FA code: ','Profile: ','PIN: ','Link: '];
+  function delvBox(o, edit){
+    var id = esc(o.id), open = o.status==='pending'||o.status==='processing';
+    if(o.status==='cancelled') return '';
+    if(open || edit){
+      return '<div class="delv wait"><h3>🔑 Account details for the customer <small>(they see this in their order)</small></h3>'+
+        '<div class="ins">'+INS.map(function(t){ return '<button type="button" data-dins="'+esc(t)+'" data-oid="'+id+'">+ '+esc(t.replace(': ',''))+'</button>' }).join('')+'</div>'+
+        '<textarea id="on'+id+'" spellcheck="false" autocomplete="off" placeholder="Email: ...&#10;Password: ...&#10;2FA code: ...&#10;Profile: ...">'+esc(id in drafts ? drafts[id] : (o.note||''))+'</textarea>'+
+        (edit ? '<div class="row"><button class="btn ok sm" type="button" data-dsave="'+id+'">💾 Save details</button><button class="btn sm" type="button" data-dedit="">Cancel</button></div>' : '')+'</div>';
+    }
+    return '<div class="delv"><h3>🔑 Account details sent <span class="sp"></span>'+
+      (o.note ? '<button class="btn sm" type="button" data-ocopy="'+esc(o.note)+'">📋 Copy</button>' : '')+
+      '<button class="btn sm" type="button" data-dedit="'+id+'">✏️ Edit</button></h3>'+
+      (o.note ? '<pre>'+esc(o.note)+'</pre>' : '<pre class="none">No details written for this order.</pre>')+'</div>';
+  }
+  var editing = null, drafts = {}; // drafts keep what you typed when the list refreshes
   function ordCard(o){
     var u = whoOf(o.user_id), wa = waNum(u.phone), first = (nameOf(u)||'').split(' ')[0];
     var plan = String(o.details||''); if(o.customer_input) plan = plan.replace(' · '+o.customer_input,'');
@@ -762,7 +791,6 @@ var BUCKET = "deposit-proofs";
       act = '<div class="act">'+
         '<div class="two">'+(o.status==='pending' ? '<button class="btn sm" type="button" data-oact="processing" data-oid="'+esc(o.id)+'">▶ Start</button>' : '<span></span>')+
           '<button class="btn ok" type="button" data-oact="completed" data-oid="'+esc(o.id)+'">✓ Delivered</button></div>'+
-        '<textarea id="on'+esc(o.id)+'" rows="1" placeholder="Note to customer (optional)"></textarea>'+
         '<button class="btn no" type="button" data-oact="cancelled" data-oid="'+esc(o.id)+'">✕ Cancel &amp; refund '+usd(o.price_usd)+'</button>'+
         (wa ? '<a class="btn wa sm" target="_blank" rel="noopener" href="https://wa.me/'+wa+'?text='+encodeURIComponent('Hi '+first+'! About your Al-Bayada order #'+o.id+' ('+o.service+'):')+'">💬 WhatsApp customer</a>' : '')+'</div>';
     } else {
@@ -771,20 +799,31 @@ var BUCKET = "deposit-proofs";
         var msg = 'Hi '+first+'! Your Al-Bayada '+o.service+' ('+plan0+') '+(dl<0 ? 'ended '+(-dl)+' day'+(dl===-1?'':'s')+' ago' : dl===0 ? 'ends today' : 'ends in '+dl+' day'+(dl===1?'':'s'))+'. Want to renew it? You can renew in one tap from My orders: https://wehberawad01-ux.github.io/al-bayada/my-orders.html';
         return '<article class="dep ord completed"><div>'+info+'</div><div class="act">'+
           (wa ? '<a class="btn wa" target="_blank" rel="noopener" data-remind="'+esc(o.id)+'" href="https://wa.me/'+wa+'?text='+encodeURIComponent(msg)+'">💬 Remind on WhatsApp</a>' : '<p class="muted">No phone number on this account.</p>')+
-          '<div class="two"><button class="btn sm" type="button" data-rdone="'+esc(o.id)+'">✓ Mark reminded</button><button class="btn sm" type="button" data-exp="'+esc(o.id)+'">📅 Change end date</button></div></div></article>';
+          '<div class="two"><button class="btn sm" type="button" data-rdone="'+esc(o.id)+'">✓ Mark reminded</button><button class="btn sm" type="button" data-exp="'+esc(o.id)+'">📅 Change end date</button></div></div>'+delvBox(o, editing===String(o.id))+'</article>';
       }
-      act = '<div class="act"><div class="done">'+(o.status==='completed' ? 'Delivered' : 'Cancelled, '+usd(o.price_usd)+' refunded')+(o.note?'<br>Note: <b>'+esc(o.note)+'</b>':'')+(o.updated_at?'<br>'+esc(fdt(o.updated_at)):'')+'</div>'+
+      act = '<div class="act"><div class="done">'+(o.status==='completed' ? 'Delivered' : 'Cancelled, '+usd(o.price_usd)+' refunded')+(o.note && o.status==='cancelled'?'<br>Note: <b>'+esc(o.note)+'</b>':'')+(o.updated_at?'<br>'+esc(fdt(o.updated_at)):'')+'</div>'+
         '<div class="row">'+(wa ? '<a class="btn wa sm" target="_blank" rel="noopener" href="https://wa.me/'+wa+'?text='+encodeURIComponent(o.status==='completed' ? 'Hi '+first+'! Your Al-Bayada order #'+o.id+' ('+o.service+') is ready. Enjoy! 🎉' : 'Hi '+first+', we couldn\'t deliver your order #'+o.id+' ('+o.service+'). '+usd(o.price_usd)+' is back on your Al-Bayada balance.')+'">💬 Tell customer</a>' : '')+
         '<button class="btn sm" type="button" data-oact="pending" data-oid="'+esc(o.id)+'">↶ Undo</button></div></div>';
     }
-    return '<article class="dep ord '+esc(o.status)+'"><div>'+info+'</div>'+act+'</article>';
+    return '<article class="dep ord '+esc(o.status)+'"><div>'+info+'</div>'+act+delvBox(o, editing===String(o.id))+'</article>';
   }
   function setOFilter(f){ oFilter=f; $('oTabs').querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', x.dataset.f===f) }); ordList(true) }
   $('oTabs').addEventListener('click', function(e){ var b=e.target.closest('button'); if(!b) return; setOFilter(b.dataset.f) });
   $('oq').addEventListener('input', function(){ ordList(true) });
+  $('oList').addEventListener('input', function(e){ if(e.target.id && e.target.id.indexOf('on')===0 && e.target.tagName==='TEXTAREA') drafts[e.target.id.slice(2)] = e.target.value });
   $('oList').addEventListener('click', async function(e){
     var cp = e.target.closest('[data-ocopy]');
     if(cp){ navigator.clipboard.writeText(cp.dataset.ocopy).then(function(){ toast('📋 Copied') }, function(){ toast('Select it and copy') }); return; }
+    var di = e.target.closest('[data-dins]');
+    if(di){ var ta = document.getElementById('on'+di.dataset.oid); if(ta){ var v = ta.value; ta.value = v + (v && !/\n$/.test(v) ? '\n' : '') + di.dataset.dins; drafts[di.dataset.oid] = ta.value; ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length) } return; }
+    var de = e.target.closest('[data-dedit]');
+    if(de){ if(!de.dataset.dedit && editing) delete drafts[editing]; editing = de.dataset.dedit || null; ordList(true); if(editing){ var t2 = document.getElementById('on'+editing); if(t2){ t2.focus(); t2.setSelectionRange(t2.value.length, t2.value.length) } } return; }
+    var ds = e.target.closest('[data-dsave]');
+    if(ds){ var sid = ds.dataset.dsave, so = orders.find(function(x){ return String(x.id)===sid }), sv = document.getElementById('on'+sid).value.trim();
+      if(!so) return; if(!sv) return toast('Write the details first');
+      ds.disabled = true; var sr = await sb.rpc('admin_set_order', { p_id:sid, p_status:so.status, p_note:sv });
+      if(sr.error){ ds.disabled = false; return say('err', esc(sr.error.message)); }
+      delete drafts[sid]; editing = null; toast('💾 Details saved for #'+sid); await loadOrders(); return; }
     var rm = e.target.closest('[data-remind],[data-rdone]');
     if(rm){ var rid = Number(rm.dataset.remind || rm.dataset.rdone); var rr = await sb.rpc('admin_mark_reminded', { p_id: rid }); if(rr.error) return say('err', esc(rr.error.message)); if(rm.dataset.rdone) toast('✓ Marked as reminded'); loadOrders(); return; }
     var ex = e.target.closest('[data-exp]');
@@ -797,12 +836,13 @@ var BUCKET = "deposit-proofs";
     var b = e.target.closest('[data-oact]'); if(!b) return;
     var id = b.dataset.oid, st = b.dataset.oact, o = orders.find(function(x){ return String(x.id)===id }); if(!o) return;
     var noteEl = document.getElementById('on'+id), note = noteEl ? noteEl.value.trim() : '';
+    if(st==='completed' && !note && !confirm('Deliver order #'+id+' without account details? The customer will see nothing in their order.')) return;
     if(st==='cancelled' && !confirm('Cancel order #'+id+' and put '+usd(o.price_usd)+' back on the customer\'s balance?')) return;
     if(st==='pending' && !confirm('Move order #'+id+' back to "To deliver"?'+(o.status==='cancelled' ? ' This takes '+usd(o.price_usd)+' from their balance again.' : ''))) return;
     b.disabled = true;
     var r = await sb.rpc('admin_set_order', { p_id:id, p_status:st, p_note:note || null });
     if(r.error){ b.disabled = false; return say('err', esc(r.error.message)); }
-    say('','');
+    delete drafts[id]; say('','');
     toast(st==='completed' ? '✅ #'+id+' delivered' : st==='cancelled' ? '↩ #'+id+' cancelled and refunded' : st==='processing' ? '▶ Working on #'+id : 'Back to "To deliver"');
     await loadOrders(); loadUsers(true);
   });
