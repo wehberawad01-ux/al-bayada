@@ -15,7 +15,7 @@ var D = {
 "Join the Bayada Gang":"انضم لعصابة البيضا","now":"الآن","Join the group":"انضم للمجموعة","WhatsApp group invite":"دعوة لمجموعة واتساب","Close":"إغلاق",
 "Offers, discounts and weekly challenge winners, straight to your WhatsApp. Your number stays private.":"عروض وخصومات وأسماء الفائزين بالتحدي الأسبوعي، مباشرة على واتساب. رقمك بيبقى مخفي.",
 "Streaming, music, AI tools and game top-ups. Add balance with Whish and order any time.":"اشتراكات بث وموسيقى وأدوات ذكاء اصطناعي وشحن ألعاب. اشحن رصيدك بـ Whish واطلب بأي وقت.",
-"Services":"الخدمات","Help":"المساعدة","Streaming":"البث","Music":"الموسيقى","AI & Education":"الذكاء الاصطناعي والتعليم","Get the Work Done":"خلّص شغلك","Games":"الألعاب",
+"Services":"الخدمات","Help":"المساعدة","Streaming":"البث","Music":"الموسيقى","AI & Education":"الذكاء الاصطناعي والتعليم","Gets the Work Done":"بيخلّص الشغل","Games":"الألعاب",
 "Replacement policy":"سياسة الاستبدال","Terms of service":"شروط الخدمة","Privacy policy":"سياسة الخصوصية","WhatsApp community":"مجتمع واتساب",
 "All prices in USD":"كل الأسعار بالدولار","Next":"التالي","Previous":"السابق","Featured services":"خدمات مميزة",
 "Time to renew":"حان وقت التجديد","Renew now":"جدّد الآن",
@@ -77,7 +77,7 @@ var D = {
 "Shuffle landed on":"وقعت القرعة على","Next track:":"الأغنية الجاية:","The DJ picked":"الـDJ اختار","Tonight you're on":"الليلة إنت مع",
 "Silence. Your neighbours say thank you.":"هدوء. الجيران بيشكروك.","Music off. The awkward silence is free.":"الموسيقى مطفية. السكوت المحرج ببلاش.","Paused. The beat misses you already.":"توقّف. الإيقاع اشتاقلك من هلّق.",
 /* ---------- AI & education ---------- */
-"Al-Bayada AI & Education":"البيضا | الذكاء الاصطناعي والتعليم","Al-Bayada Get the Work Done":"البيضا | خلّص شغلك","AI and Education":"الذكاء الاصطناعي والتعليم","AI &":"الذكاء الاصطناعي و","WORK":"اشتغل","SMARTER.":"بذكاء.","HARDER.":"بتعب.",
+"Al-Bayada AI & Education":"البيضا | الذكاء الاصطناعي والتعليم","Al-Bayada Gets the Work Done":"البيضا | بيخلّص الشغل","AI and Education":"الذكاء الاصطناعي والتعليم","AI &":"الذكاء الاصطناعي و","WORK":"اشتغل","SMARTER.":"بذكاء.","HARDER.":"بتعب.",
 "Your teacher said use your brain. They never said whose.":"الأستاذ قال استعمل عقلك. ما قال عقل مين.",
 "AI assistants, design and video editing tools, Office 365, online courses and language learning. Pro features unlocked, no foreign card needed. Pick your app, we activate it.":"مساعدات ذكاء اصطناعي، أدوات تصميم ومونتاج، Office 365، كورسات أونلاين وتعلّم لغات. ميزات Pro مفتوحة وبلا بطاقة أجنبية. اختار تطبيقك ونحنا منفعّله.",
 "How to order":"كيف تطلب","AL-BAYADA AI":"البيضا AI","Ask the assistant":"اسأل المساعد","Use":"استخدم",
@@ -352,7 +352,7 @@ var P = [
 /* headings written in two colours (two pieces): translated as a whole so the word order is right */
 var E = {
   "Our Services":"كل <span>خدماتنا</span>","Streaming Apps":"تطبيقات <span>البث</span>","Music Apps":"تطبيقات <span>الموسيقى</span>",
-  "What's the mood?":"شو <span>مزاجك؟</span>","AI & Education":"الذكاء الاصطناعي <span>والتعليم</span>","Get the Work Done":"خلّص <span>شغلك</span>","Unlocked in 3 steps":"مفعّل <span>بـ3 خطوات</span>",
+  "What's the mood?":"شو <span>مزاجك؟</span>","AI & Education":"الذكاء الاصطناعي <span>والتعليم</span>","Gets the Work Done":"بيخلّص <span>الشغل</span>","Unlocked in 3 steps":"مفعّل <span>بـ3 خطوات</span>",
   "Game Top-ups":"شحن <span>الألعاب</span>","Pick a card":"اختار <span>بطاقتك</span>","About Al-Bayada":"عن <span>البيضا</span>","WORK SMARTER. HARDER.":null
 };
 function heading(el){

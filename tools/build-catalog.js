@@ -26,7 +26,7 @@ const items = [];
   const PRICES = vm.runInNewContext(pre + '(' + literal(s, 'var PRICES=') + ')');
   Object.keys(PRICES).forEach(n => items.push(['streaming', 'Streaming', { n, prices: PRICES[n] }]));
 }
-[['music', 'music.html', 'var APPS=', 'Music'], ['ai', 'ai-education.html', 'var APPS=', 'Get the Work Done'], ['games', 'games.html', 'var GAMES=', 'Games'], ['gifts', 'gift-cards.html', 'var CARDS=', 'Gift Cards']]
+[['music', 'music.html', 'var APPS=', 'Music'], ['ai', 'ai-education.html', 'var APPS=', 'Gets the Work Done'], ['games', 'games.html', 'var GAMES=', 'Games'], ['gifts', 'gift-cards.html', 'var CARDS=', 'Gift Cards']]
   .forEach(([page, file, marker, cat]) => {
     const list = vm.runInNewContext('(' + literal(read(file), marker) + ')');
     list.forEach(it => items.push([page, cat, it]));
