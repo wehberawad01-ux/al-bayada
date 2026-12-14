@@ -146,6 +146,29 @@ var D = {
 "Al-Bayada Digital Banks":"البيضا | البنوك الرقمية","BANK DIGITAL":"بنك رقمي","Digital Banks":"البنوك الرقمية","Digital banking services.":"خدمات بنوك رقمية.","Your bank, in your pocket.":"بنكك، بجيبتك.",
 "Al-Bayada Activation Numbers":"البيضا | أرقام التفعيل","NUMBER READY":"الرقم جاهز","Activation Numbers":"أرقام التفعيل","Activation numbers for your apps.":"أرقام تفعيل لتطبيقاتك.","One number, every app activated.":"رقم واحد، وكل التطبيقات متفعّلة.",
 "Al-Bayada Gift Cards":"البيضا | بطاقات الهدايا","PlayStation, Xbox, iTunes, Google Play and more.":"PlayStation، Xbox، iTunes، Google Play وغيرها.","No wrapping paper, no shipping. Just the gift.":"بلا تغليف وبلا شحن. بس الهدية.","Recharge Services":"خدمات التشريج","Verification Services":"خدمات التوثيق",
+/* ---------- gift cards ---------- */
+"GIFT":"هدية","DROP.":"جاهزة.","Pay $10, get a $10 card. Groundbreaking, we know.":"بتدفع $10، بتاخد بطاقة $10. اختراع، منعرف.",
+"PlayStation, Xbox, Nintendo, Razer Gold and Roblox codes. You pay exactly the value on the card from your balance, and the code lands in My orders.":"أكواد PlayStation وXbox وNintendo وRazer Gold وRoblox. بتدفع من رصيدك نفس القيمة يلي عالبطاقة بالظبط، والكود بيوصلك عصفحة طلباتي.",
+"See the cards":"شوف البطاقات","⚠️ Check your region":"⚠️ تأكد من منطقتك","Scratch to find your card":"احكّ لتعرف بطاقتك","Your card":"بطاقتك","Gift card":"بطاقة هدية","GIFT CARD":"بطاقة هدية",
+"Scratch the silver to see it.":"احكّ الفضّي لتشوفها.","✨ Reveal":"✨ اكشفها","See this card ↓":"شوف هالبطاقة ↓","🔄 New card":"🔄 بطاقة جديدة","Rub it with your finger or mouse. Just for fun, it's not a prize.":"احكّها بإصبعك أو بالماوس. للتسلية بس، مش جايزة.",
+"How gift cards work":"كيف بتشتغل بطاقات الهدايا","Pick a card and a value":"اختار بطاقة وقيمة","Choose the store and how much you want on it.":"اختار المتجر وقدّيش بدك يكون عليها.",
+"You pay exactly what's on the card. A $20 card costs $20.":"بتدفع قدّ ما عالبطاقة بالظبط. بطاقة الـ$20 حقها $20.","Redeem your code":"فعّل الكود","The code shows up in My orders. Type it in the store and enjoy.":"الكود بيطلعلك بصفحة طلباتي. اكتبه بالمتجر وانبسط.",
+"Search a card…":"دوّر على بطاقة…","Search gift cards":"البحث ببطاقات الهدايا","Filter by device":"فلترة حسب الجهاز","Console":"كونسول","Mobile":"موبايل","PC":"كمبيوتر",
+"Lebanon account":"حساب لبناني","US account":"حساب أميركي","Global wallet":"محفظة Global","Any account":"أي حساب","Card value":"قيمة البطاقة","You pay":"بتدفع","Ask us":"اسألنا","Ask on WhatsApp":"اسأل على واتساب",
+"Wallet money for PS4 and PS5 games, PS Plus and add-ons":"رصيد للمحفظة لألعاب PS4 وPS5 وPS Plus والإضافات","Microsoft Store money for Xbox games, Game Pass and add-ons":"رصيد Microsoft Store لألعاب Xbox وGame Pass والإضافات",
+"eShop money for Switch games and Nintendo Switch Online":"رصيد eShop لألعاب Switch وNintendo Switch Online","Razer Gold credit to pay in PUBG, Free Fire and lots of other games":"رصيد Razer Gold لتدفع فيه بـPUBG وFree Fire وألعاب كتير غيرها","Roblox credit for Robux or Premium":"رصيد Roblox لـRobux أو Premium",
+"Your PS5 has been staring at you. Feed it.":"الـPS5 عم يتطلّع فيك. طعميه.","Achievement unlocked: wallet loaded.":"إنجاز جديد: المحفظة مليانة.","Mario saved the princess. You can save the birthday.":"ماريو أنقذ الأميرة. وإنت فيك تنقذ عيد الميلاد.",
+"One gold wallet. Many games. Zero excuses.":"محفظة ذهب وحدة. ألعاب كتير. وما في أعذار.","Robux beat pocket money. That's just science.":"الـRobux أحسن من الخرجية. هيدا علم.",
+"Only for PlayStation accounts set to Lebanon.":"بس لحسابات PlayStation يلي منطقتها لبنان.","Only for Microsoft accounts set to the United States.":"بس لحسابات Microsoft يلي منطقتها أميركا.",
+"Only for Nintendo accounts set to the United States.":"بس لحسابات Nintendo يلي منطقتها أميركا.","Only for Razer Gold wallets set to Global (“Other”).":"بس لمحافظ Razer Gold يلي منطقتها Global («Other»).","Works on any Roblox account, in any country.":"بيمشي على أي حساب Roblox، بأي بلد.",
+"Check your account region before you order":"تأكد من منطقة حسابك قبل ما تطلب",
+"Gift cards are locked to a country. A code for the wrong region won't work, and delivered codes can't be returned. Not sure what region your account is? Ask us on WhatsApp first.":"بطاقات الهدايا مربوطة ببلد معيّن. كود لمنطقة غلط ما بيشتغل، والأكواد يلي تسلّمت ما بترجع. مش متأكد شو منطقة حسابك؟ اسألنا على واتساب قبل.",
+"Need another card?":"بدك بطاقة تانية؟","Another store or a value you don't see here? Send us the card and the value on WhatsApp.":"متجر تاني أو قيمة مش موجودة هون؟ ابعتلنا البطاقة والقيمة على واتساب.",", we can probably get it.":"، على الأغلب منقدر نجيبها.",
+"For example: it's a gift for my brother":"مثلًا: هدية لخيي","PlayStation, Xbox, Nintendo, Razer Gold and Roblox.":"PlayStation وXbox وNintendo وRazer Gold وRoblox.",
+"For the one who says “one more match” at 3am.":"للي بيقول «جولة وحدة بعد» عالـ3 الصبح.","For the Game Pass hoarder. You know who you are.":"لجامع ألعاب الـGame Pass. بتعرف حالك مين.",
+"For the Switch that only leaves the dock for family trips.":"للـSwitch يلي ما بيطلع من مكانه إلا بمشاوير العيلة.","For the PUBG and Free Fire grinder. Gold suits you.":"للي ما بيترك PUBG وFree Fire. الذهب لابقلك.",
+"For the little cousin who keeps asking. Make them happy.":"لابن عمك الصغير يلي ما بيوقف يطلب. فرّحه.",
+"Streaming, music, AI tools, game top-ups and gift cards. Add balance with Whish and order any time.":"اشتراكات بث وموسيقى وأدوات ذكاء اصطناعي وشحن ألعاب وبطاقات هدايا. اشحن رصيدك بـ Whish واطلب بأي وقت.",
 /* ---------- order window ---------- */
 "Paid from your Al-Bayada balance":"بيندفع من رصيدك بالبيضا","Choose a plan":"اختار باقة","Plan":"الباقة","Note for us (optional)":"ملاحظة إلنا (اختياري)","For example the email for your account":"مثلًا الإيميل تبع حسابك",
 "Price":"السعر","Your balance":"رصيدك","Checking…":"عم نتأكد…","This order":"هالطلب","Left after":"بيبقى معك","You need":"بدك","Log in to order":"سجّل دخولك لتطلب","OK":"تمام",
@@ -294,6 +317,11 @@ var P = [
   [/^ID No\. (.+)$/, function(m){ return 'رقم العضوية '+m[1] }],
   [/^Al-Bayada card of (.+)$/, function(m){ return 'بطاقة البيضا لـ'+m[1] }],
   [/^No app matches “(.*)”\.$/, function(m){ return 'ما في تطبيق اسمه «'+m[1]+'».' }],
+  [/^No card matches “(.*)”\.$/, function(m){ return 'ما في بطاقة بتطابق «'+m[1]+'».' }],
+  [/^Get the (\$[\d.,]+) card$/, function(m){ return 'خود بطاقة الـ'+m[1] }],
+  [/^(\$[\d.,]+) card$/, function(m){ return 'بطاقة '+m[1] }],
+  [/^Your card: (.+)$/, function(m){ return 'بطاقتك: '+m[1] }],
+  [/^(.+) Your code shows up in My orders\.$/, function(m){ return (tr(m[1])||m[1])+' الكود بيطلعلك بصفحة طلباتي.' }],
   [/^No game matches “(.*)”\.$/, function(m){ return 'ما في لعبة اسمها «'+m[1]+'».' }],
   [/^You are a$/, function(){ return 'إنت لاعب' }],
   [/^player (\S+) Load up on (.+)\.$/, function(m){ return m[1]+' اشحن '+m[2]+'.' }],
@@ -325,7 +353,7 @@ var P = [
 var E = {
   "Our Services":"كل <span>خدماتنا</span>","Streaming Apps":"تطبيقات <span>البث</span>","Music Apps":"تطبيقات <span>الموسيقى</span>",
   "What's the mood?":"شو <span>مزاجك؟</span>","AI & Education":"الذكاء الاصطناعي <span>والتعليم</span>","Unlocked in 3 steps":"مفعّل <span>بـ3 خطوات</span>",
-  "Game Top-ups":"شحن <span>الألعاب</span>","About Al-Bayada":"عن <span>البيضا</span>","WORK SMARTER. HARDER.":null
+  "Game Top-ups":"شحن <span>الألعاب</span>","Pick a card":"اختار <span>بطاقتك</span>","About Al-Bayada":"عن <span>البيضا</span>","WORK SMARTER. HARDER.":null
 };
 function heading(el){
   if(!/^H[1-3]$/.test(el.tagName) || el.__abH) return;

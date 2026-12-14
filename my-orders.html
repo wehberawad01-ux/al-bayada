@@ -115,7 +115,7 @@ var LOGIN_BOX = function(next, what){ return emptyBox('🔒','Log in to see your
   var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY), rows = [], f = 'all';
   var out = document.getElementById('out');
   var LABEL = {pending:'Received', processing:'In progress', completed:'Delivered', cancelled:'Cancelled'};
-  var PAGE = {streaming:'streaming.html', music:'music.html', ai:'ai-education.html', games:'games.html'};
+  var PAGE = {streaming:'streaming.html', music:'music.html', ai:'ai-education.html', games:'games.html', gifts:'gift-cards.html'};
   var NONE = emptyBox('🛍️','No orders yet','When you order a service, it shows up here with its status: received, in progress, delivered.','<a class="btn main" href="index.html">Browse services</a><a class="btn" href="deposit.html">Add balance</a>');
   function usd(v){ return '$'+(Number(v)||0).toFixed(2) }
   function day(t){ return new Date(t).toLocaleDateString('en-GB',{timeZone:'Asia/Beirut',day:'numeric',month:'short',year:'numeric'}) }

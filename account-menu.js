@@ -372,10 +372,10 @@
     f.innerHTML =
       '<div class="abf-in">'+
         '<div><a class="abf-logo" href="index.html">Al-<b>Bayada</b></a>'+
-          '<p class="abf-about">Streaming, music, AI tools and game top-ups. Add balance with Whish and order any time.</p>'+
+          '<p class="abf-about">Streaming, music, AI tools, game top-ups and gift cards. Add balance with Whish and order any time.</p>'+
           '<div class="abf-btns"><a class="abf-wa" href="https://wa.me/'+WA+'" target="_blank" rel="noopener">'+ICON.wa+'<span>WhatsApp 71 799 990</span></a>'+
           '<button type="button" class="abf-lang" data-ab-lang>🌐 <span lang="'+(isAr()?'en':'ar')+'">'+(isAr()?'English':'عربي')+'</span></button></div></div>'+
-        '<div><h4>Services</h4><ul>'+li('streaming.html','Streaming')+li('music.html','Music')+li('ai-education.html','AI &amp; Education')+li('games.html','Games')+'</ul></div>'+
+        '<div><h4>Services</h4><ul>'+li('streaming.html','Streaming')+li('music.html','Music')+li('ai-education.html','AI &amp; Education')+li('games.html','Games')+li('gift-cards.html','Gift Cards')+'</ul></div>'+
         '<div><h4>Your account</h4><ul>'+li('my-orders.html','My orders')+li('my-payments.html','My payments')+li('deposit.html','Add balance')+li('about.html','About us')+'</ul></div>'+
         '<div><h4>Help</h4><ul>'+li('replacement.html','Replacement policy')+li('terms.html','Terms of service')+li('privacy.html','Privacy policy')+li('community.html','WhatsApp community')+'</ul></div>'+
       '</div>'+

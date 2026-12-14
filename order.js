@@ -15,7 +15,7 @@
     if(page==='streaming'){
       var P = it.prices; if(!P) return out;
       Object.keys(P.tabs).forEach(function(tab){ (P.tabs[tab].rows||[]).forEach(function(r){ add(tab, [tab, r[0], r[1]], r[0]+', '+r[1], r[2]) }) });
-    } else if(page==='music' || page==='games'){
+    } else if(page==='music' || page==='games' || page==='gifts'){
       (it.p||[]).forEach(function(r){ add('', [r[0]], r[0], r[1]) });
     } else if(page==='ai'){
       var g = group(it.pn);
@@ -125,6 +125,7 @@
     var ask = opts.ask || { label:'Note for us', placeholder:'For example the email for your account', required:false };
     var pick = 0;
     if(opts.preferGroup){ for(var i=0;i<plans.length;i++) if(plans[i].group===opts.preferGroup){ pick = i; break } }
+    if(opts.preferName){ for(var j=0;j<plans.length;j++) if(plans[j].name===opts.preferName){ pick = j; break } }
     opener = document.activeElement;
 
     var ov = document.createElement('div'); ov.className = 'abo-ov';
@@ -292,7 +293,7 @@
         var tabs = Object.keys(P.tabs);
         if(!P.tabs[P.tab]) P.tab = tabs[0];
         if(!tabs.length) it.prices = null;
-      } else if(page==='music' || page==='games' || page==='ai'){
+      } else if(page==='music' || page==='games' || page==='gifts' || page==='ai'){
         if(it.p){ it.p = it.p.filter(function(r){ return fix(page+'|'+it.n+'|'+r[0], r, 1) !== 'drop' }); if(!it.p.length) delete it.p }
         if(page==='ai' && typeof it.priv === 'string'){
           var dur = it.priv.split('·').slice(1).join('·').trim() || 'Private';
