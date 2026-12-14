@@ -403,6 +403,8 @@
     }, 2500);
   }
 
+  window.ABMenu = { client: client, refresh: function(){ return refresh() } };
+
   function init(){
     build();
     invite();

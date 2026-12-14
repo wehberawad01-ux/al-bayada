@@ -81,7 +81,7 @@ var LOGIN_BOX = function(next, what){ return emptyBox('🔒','Log in to see your
   var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY), rows = [], f = 'all';
   var out = document.getElementById('out');
   var LABEL = {pending:'Received', processing:'In progress', completed:'Delivered', cancelled:'Cancelled'};
-  var NONE = emptyBox('🛍️','No orders yet','When you order a service, it shows up here with its status: received, in progress, delivered.','<a class="btn main" href="index.html">Browse services</a><a class="btn" href="https://wa.me/96171799990" target="_blank" rel="noopener">Order on WhatsApp</a>');
+  var NONE = emptyBox('🛍️','No orders yet','When you order a service, it shows up here with its status: received, in progress, delivered.','<a class="btn main" href="index.html">Browse services</a><a class="btn" href="deposit.html">Add balance</a>');
   function render(){
     var done = rows.filter(function(r){ return r.status==='completed' }).length;
     var open = rows.filter(function(r){ return r.status==='pending'||r.status==='processing' }).length;

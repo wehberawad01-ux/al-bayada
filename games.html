@@ -134,7 +134,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .pnote{font-size:.72rem;letter-spacing:1px;text-transform:uppercase;color:var(--muted);text-align:right;margin-top:-6px}
 .tags{display:flex;gap:6px;flex-wrap:wrap}
 .tags span{font-size:.72rem;letter-spacing:.5px;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:color-mix(in srgb,var(--c) 18%,#14141d);color:#e8e8ef;border:1px solid color-mix(in srgb,var(--c) 40%,transparent)}
-.order{margin-top:auto;display:block;text-align:center;padding:12px;border-radius:14px;font:700 .95rem var(--body);text-decoration:none;background:var(--c);color:var(--ink,#fff)}
+.order{margin-top:auto;display:block;width:100%;border:0;cursor:pointer;text-align:center;padding:12px;border-radius:14px;font:700 .95rem var(--body);text-decoration:none;background:var(--c);color:var(--ink,#fff)}
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 0;line-height:1.6}
 .empty a{color:var(--accent)}
 
@@ -168,6 +168,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 @media (max-width:560px){.grid{grid-template-columns:1fr}.cover{height:130px}}
 @media (prefers-reduced-motion:reduce){.ticker-track,.blink,.card.pick{animation:none}.card,.emo{transition:none}.card:hover{transform:none}}
 </style>
+<script src="order.js"></script>
 <style id="abm-btn">/* menu button: same rules as account-menu.js, here so it looks right before the script loads */.abm-burger{position:relative;display:inline-block;width:44px;height:44px;flex:none;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);cursor:pointer;padding:0;vertical-align:middle;-webkit-tap-highlight-color:transparent}.abm-burger:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.26)}.abm-burger span,.abm-burger span::before,.abm-burger span::after{position:absolute;left:12px;height:2px;border-radius:2px;background:#fff;transition:width .25s ease}.abm-burger span{top:21px;width:20px}.abm-burger span::before,.abm-burger span::after{content:"";left:0}.abm-burger span::before{top:-6px;width:20px}.abm-burger span::after{top:6px;width:11px;background:#25d3a0}.abm-burger:hover span::after,.abm-burger[aria-expanded="true"] span::after{width:20px}.abm-burger:focus-visible{outline:2px solid #25d3a0;outline-offset:2px}@media (prefers-reduced-motion:reduce){.abm-burger span::after{transition:none}}</style>
 </head>
 <body>
@@ -294,10 +295,15 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
         (g.p?'<ul class="plist" aria-label="'+esc(g.s)+' prices">'+g.p.map(function(r){return '<li><span class="dur">'+r[0]+(r[2]?'<span class="hot">🔥 Hot</span>':'')+'</span><span class="pr">'+r[1]+'</span></li>'}).join('')+'</ul><p class="pnote">'+esc(g.pn||'Prices in USD')+'</p>'
             :'<div class="cur"><span>You get</span><b>'+esc(g.cur)+'</b></div>')+
         '<div class="tags">'+g.t.map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</div>'+
-        '<a class="order" href="'+link(g)+'" target="_blank" rel="noopener">Top up '+esc(g.s)+'</a></div></article>';
+        '<button class="order" type="button" data-game="'+esc(g.n)+'">'+(ABOrder.plansFor('games',g).length?'Top up '+esc(g.s):'Price coming soon')+'</button></div></article>';
     }).join(''):'<p class="empty">No game matches “'+esc(qi.value)+'”.<br><a href="'+WA+encodeURIComponent('Hi Al-Bayada, do you have top-ups for '+qi.value+'?')+'" target="_blank" rel="noopener">Ask us on WhatsApp</a>, we probably have it.</p>';
   }
   qi.addEventListener('input',render);
+  grid.addEventListener('click',function(e){
+    var b=e.target.closest('.order');if(!b)return;
+    var g=GAMES.filter(function(x){return x.n===b.dataset.game})[0];if(!g)return;
+    ABOrder.open('games',g,{color:g.c,emoji:g.e,ask:g.msg?null:{label:'Player ID',prefix:'Player ID',placeholder:'Your '+g.s+' Player ID',hint:'Find it in your '+g.s+' profile. We top up this ID, so check it carefully.',required:true}});
+  });
 
   function say(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(say.t);say.t=setTimeout(function(){toast.classList.remove('show')},2800)}
 
