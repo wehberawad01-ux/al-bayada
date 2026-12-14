@@ -29,16 +29,16 @@
 '.abm .abm-hook::before{content:"";position:absolute;left:-18px;right:-18px;top:7px;height:2px;background:#23232f}',
 '.abm .abm-hook::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:41px;margin-left:-2px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,#3d404c,#6b6f7d 50%,#3d404c);z-index:3}',
 /* the card */
-'.abm .abm-card{position:relative;z-index:2;border-radius:18px;padding:16px 16px 15px;color:#04261c;cursor:pointer;transform-origin:50% 18px;',
-' background:radial-gradient(130% 100% at 100% 100%,rgba(255,255,255,.26),transparent 55%),repeating-radial-gradient(circle at 108% 118%,transparent 0 7px,rgba(4,38,28,.075) 7px 8px),#25d3a0;',
-' box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(4,38,28,.25),0 12px 22px -12px rgba(0,0,0,.8)}',
+'.abm .abm-card{--cf:#25d3a0;--ci:#04261c;--cl:rgba(4,38,28,.075);--ce:transparent;position:relative;z-index:2;border-radius:18px;padding:16px 16px 15px;color:var(--ci);cursor:pointer;transform-origin:50% 18px;',
+' background:radial-gradient(130% 100% at 100% 100%,rgba(255,255,255,.26),transparent 55%),repeating-radial-gradient(circle at 108% 118%,transparent 0 7px,var(--cl) 7px 8px),var(--cf);',
+' box-shadow:0 0 0 1px var(--ce),inset 0 1px 0 rgba(255,255,255,.4),inset 0 -1px 0 rgba(0,0,0,.2),0 12px 22px -12px rgba(0,0,0,.8);transition:background-color .35s,color .35s}',
 '.abm .abm-hole{position:absolute;left:50%;top:11px;width:40px;height:12px;margin-left:-20px;border-radius:99px;background:#0b0b10;box-shadow:inset 0 2px 3px rgba(0,0,0,.7),0 1px 0 rgba(255,255,255,.35)}',
 '.abm .abm-c-top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}',
 '.abm .abm-c-logo{font-weight:600;font-size:1rem;letter-spacing:.3px;opacity:.85}',
 '.abm .abm-c-logo b{font-weight:800}',
-'.abm .abm-av{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:#04261c;color:#25d3a0;font:400 1.35rem/1 Impact,"Arial Black",sans-serif;box-shadow:0 0 0 2px rgba(4,38,28,.25)}',
+'.abm .abm-av{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:var(--ci);color:var(--cf);font:400 1.35rem/1 Impact,"Arial Black",sans-serif;box-shadow:0 0 0 2px rgba(4,38,28,.25)}',
 '.abm .abm-av img{width:100%;height:100%;object-fit:cover;display:block}',
-'.abm .abm-av svg{width:24px;height:24px;fill:#25d3a0}',
+'.abm .abm-av svg{width:24px;height:24px;fill:var(--cf)}',
 '.abm .abm-c-name{margin-top:14px;font:400 1.7rem/1.05 Impact,"Arial Black","Haettenschweiler",sans-serif;letter-spacing:.4px;overflow-wrap:anywhere}',
 '.abm .abm-c-line{margin-top:5px;font-size:.86rem;opacity:.78;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
 '.abm .abm-c-line.wrap{white-space:normal}',
@@ -53,6 +53,12 @@
 '.abm .abm-card.again{animation:abm-swing .9s cubic-bezier(.3,.6,.4,1) both}',
 '@keyframes abm-swing{0%{transform:rotate(-7deg)}28%{transform:rotate(4.5deg)}52%{transform:rotate(-2.2deg)}74%{transform:rotate(1deg)}100%{transform:rotate(0)}}',
 /* actions under the card */
+'.abm .abm-colors{position:relative;z-index:4;display:flex;flex-direction:column;gap:8px;margin-top:16px}',
+'.abm .abm-colors>span{font-size:.86rem;font-weight:600;color:#8d8d9c}',
+'.abm .abm-sws{display:flex;justify-content:space-between;gap:6px}',
+'.abm .abm-sw{width:28px;height:28px;border-radius:50%;padding:0;cursor:pointer;background:var(--sw);border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 -3px 0 rgba(0,0,0,.18);transition:transform .15s}',
+'.abm .abm-sw:hover{transform:scale(1.12)}',
+'.abm .abm-sw[aria-pressed="true"]{box-shadow:0 0 0 2px #0b0b10,0 0 0 4px #fff}',
 '.abm .abm-acts{position:relative;z-index:4;display:flex;gap:8px;margin-top:14px}',
 '.abm .abm-b{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 14px;border-radius:99px;font:700 .95rem "Segoe UI",system-ui,Arial,sans-serif;text-decoration:none;cursor:pointer;border:1px solid #2c2c3a;background:transparent;color:#fff}',
 '.abm .abm-b:hover{border-color:#4a4a5c}',
@@ -146,6 +152,7 @@
 
     // tap the card and it swings on its hook again
     nav.addEventListener('click', function(e){
+      var sw = e.target.closest && e.target.closest('.abm-sw'); if(sw){ setColor(sw.getAttribute('data-c')); return }
       var c = e.target.closest && e.target.closest('.abm-card'); if(!c) return;
       c.classList.remove('again'); void c.offsetWidth; c.classList.add('again');
     });
@@ -190,11 +197,39 @@
     nav.addEventListener('touchend', function(e){ if(sx!==null && sx - e.changedTouches[0].clientX > 60) close(); sx = null });
   }
 
+  // card colours: [face, ink, pattern lines, edge]
+  var COLORS = {
+    mint:['Mint','#25d3a0','#04261c','rgba(4,38,28,.075)'],
+    gold:['Gold','#f6c646','#3a2a00','rgba(58,42,0,.08)'],
+    coral:['Coral','#ff6b8b','#3d0716','rgba(61,7,22,.09)'],
+    sky:['Sky','#4cc9ff','#03202c','rgba(3,32,44,.08)'],
+    lilac:['Lilac','#b9a2ff','#1f1142','rgba(31,17,66,.09)'],
+    pearl:['Pearl','#eceef2','#14141d','rgba(20,20,29,.06)'],
+    midnight:['Midnight','#1e1e2b','#f2f2f7','rgba(255,255,255,.05)','#34344a']
+  };
+  var CK = 'ab_card_color', picked = false, me = null;
+  function curColor(){ try{ var k = localStorage.getItem(CK); if(COLORS[k]) return k }catch(e){} return 'mint' }
+  function vars(k){ var c = COLORS[k]; return '--cf:'+c[1]+';--ci:'+c[2]+';--cl:'+c[3]+';--ce:'+(c[4]||'transparent') }
   function card(inner, label){
-    return '<div class="abm-card" role="group" aria-label="'+esc(label)+'"><span class="abm-hole" aria-hidden="true"></span>'+inner+'</div>';
+    return '<div class="abm-card" role="group" aria-label="'+esc(label)+'" style="'+vars(curColor())+'"><span class="abm-hole" aria-hidden="true"></span>'+inner+'</div>'+swatches();
+  }
+  function swatches(){
+    var k = curColor(), h = '';
+    for(var key in COLORS) h += '<button type="button" class="abm-sw" data-c="'+key+'" style="--sw:'+COLORS[key][1]+'" aria-label="'+COLORS[key][0]+'" aria-pressed="'+(key===k)+'"></button>';
+    return '<div class="abm-colors" role="group" aria-label="Card color"><span>Card color</span><div class="abm-sws">'+h+'</div></div>';
+  }
+  function setColor(k){
+    if(!COLORS[k]) return; picked = true;
+    try{ localStorage.setItem(CK, k) }catch(e){}
+    var c = document.querySelector('.abm .abm-card');
+    if(c){ c.setAttribute('style', vars(k)); c.classList.remove('again'); void c.offsetWidth; c.classList.add('again') }
+    document.querySelectorAll('.abm .abm-sw').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-c')===k)) });
+    // logged in: save it on the account so the card keeps its colour on every device
+    if(me) client().then(function(cl){ if(cl) cl.auth.updateUser({data:{card_color:k}}) });
   }
 
   function guest(){
+    me = null;
     document.getElementById('abMe').innerHTML =
       card(
         '<div class="abm-c-top"><span class="abm-c-logo">Al-<b>Bayada</b></span><span class="abm-av">'+ICON.guest+'</span></div>'+
@@ -213,6 +248,8 @@
     var pic = md.avatar_url || md.picture;
     var since = u.created_at ? new Date(u.created_at).toLocaleDateString('en-GB',{month:'short',year:'numeric'}) : '';
     var no = accNo(u.id);
+    me = u;
+    if(!picked && COLORS[md.card_color]){ try{ localStorage.setItem(CK, md.card_color) }catch(e){} }
     document.getElementById('abMe').innerHTML =
       card(
         '<div class="abm-c-top"><span class="abm-c-logo">Al-<b>Bayada</b></span><span class="abm-av">'+(pic ? '<img src="'+esc(pic)+'" alt="" referrerpolicy="no-referrer">' : esc((name[0]||'A').toUpperCase()))+'</span></div>'+
