@@ -132,7 +132,7 @@
 '@media (prefers-reduced-motion:reduce){.abn{transition:opacity .2s,visibility .2s;transform:none}}',
 '@media (prefers-reduced-motion:reduce){.abm,.abm-ov,.abm-burger span::after{transition:none}.abm.on .abm-card,.abm .abm-card.again{animation:none}}',
 /* site footer, on every page */
-'.abf{position:relative;z-index:5;clear:both;margin:60px calc(50% - 50vw) 0;padding:38px max(20px,env(safe-area-inset-right,0px)) max(26px,env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));background:#07070b;border-top:1px solid #23232f;color:#b9b9c6;font:400 15px/1.5 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;text-align:start}',
+'.abf{position:relative;z-index:5;clear:both;margin:60px 0 0;padding:38px 4px max(26px,env(safe-area-inset-bottom,0px));background:#07070b;box-shadow:0 0 0 100vmax #07070b;clip-path:inset(0 -100vmax);border-top:1px solid #23232f;color:#b9b9c6;font:400 15px/1.5 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;text-align:start}',
 '.abf *{box-sizing:border-box;margin:0}',
 '.abf-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px}',
 '.abf-logo{font-weight:800;font-size:1.35rem;color:#fff;text-decoration:none}.abf-logo b{color:#25d3a0}',
