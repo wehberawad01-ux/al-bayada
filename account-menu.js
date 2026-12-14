@@ -1,99 +1,160 @@
 /* Al-Bayada account side menu.
-   Add <button data-ab-menu>…</button> anywhere on a page and include this script.
-   It builds the slide-in "Your account" panel, reads the Supabase login, shows the balance. */
+   Put <button type="button" class="abm-burger" data-ab-menu aria-label="Open account menu"><span></span></button>
+   next to the logo and include this script. If a page has no button, the script adds one next to the header logo.
+   It builds the slide-in "Your account" panel (the hanging Al-Bayada card), reads the Supabase login, shows the balance. */
 (function(){
   var SUPABASE_URL = "https://omurffwapvyetkecisgt.supabase.co";
   var SUPABASE_ANON_KEY = "sb_publishable_uWOJv4_lNj_grVI01JI3cA_axTTI90o";
   var WA = "96171799990";
 
-  var css = '\
-.abm-ov{position:fixed;inset:0;z-index:1000;background:rgba(3,4,10,.62);backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}\
-.abm-ov.on{opacity:1;visibility:visible}\
-.abm{position:fixed;top:0;left:0;bottom:0;z-index:1001;width:min(340px,88vw);display:flex;flex-direction:column;gap:14px;overflow-y:auto;\
- padding:max(16px,env(safe-area-inset-top,0px)) 16px max(18px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));\
- background:linear-gradient(180deg,#121729 0,#0c0f1c 100%);border-right:1px solid #232a45;box-shadow:20px 0 60px rgba(0,0,0,.5);\
- color:#eef1ff;font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;transform:translateX(-105%);transition:transform .45s cubic-bezier(.2,.9,.25,1);visibility:hidden}\
-.abm.on{transform:none;visibility:visible}\
-.abm *{box-sizing:border-box;margin:0}\
-.abm>*{opacity:0;transform:translateX(-18px);transition:opacity .4s,transform .4s}\
-.abm.on>*{opacity:1;transform:none}\
-.abm.on>*:nth-child(2){transition-delay:.08s}.abm.on>*:nth-child(3){transition-delay:.14s}.abm.on>*:nth-child(4){transition-delay:.2s}.abm.on>*:nth-child(5){transition-delay:.26s}\
-.abm-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 2px}\
-.abm-top h2{display:flex;align-items:center;gap:10px;font-size:1.05rem;font-weight:800;letter-spacing:.3px}\
-.abm-top h2 i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,#38bdf8,#8b5cf6);font-style:normal}\
-.abm-x{width:38px;height:38px;border-radius:10px;border:1px solid #2a3150;background:#161b30;color:#c9cfee;font-size:1.1rem;cursor:pointer}\
-.abm-x:hover{border-color:#ff5a6e;color:#ff5a6e}\
-.abm-card{border:1px solid #232a45;border-radius:20px;padding:18px;background:linear-gradient(160deg,#171d34,#11152a)}\
-.abm-me{text-align:center}\
-.abm-av{position:relative;width:92px;height:92px;margin:0 auto 12px;border-radius:50%;padding:3px;background:conic-gradient(#38bdf8,#8b5cf6,#25d3a0,#38bdf8)}\
-.abm-av>div,.abm-av img{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;object-fit:cover;background:#1d2340;font-size:2.1rem;font-weight:800;color:#fff;border:3px solid #121729}\
-.abm-name{font-size:1.2rem;font-weight:800;overflow-wrap:anywhere}\
-.abm-no{color:#8f97c0;font-size:.92rem;margin-top:2px;font-variant-numeric:tabular-nums}\
-.abm-info{display:grid;gap:7px;margin-top:14px;text-align:left;font-size:.9rem}\
-.abm-info div{display:flex;gap:9px;align-items:center;color:#b6bddf;padding:8px 10px;border-radius:10px;background:#0e1224;overflow:hidden}\
-.abm-info span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\
-.abm-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}\
-.abm-b{display:flex;align-items:center;justify-content:center;gap:7px;padding:11px 10px;border-radius:12px;font-weight:700;font-size:.95rem;text-decoration:none;cursor:pointer;border:1px solid #2a3150;background:#1a2038;color:#eef1ff;font-family:inherit}\
-.abm-b:hover{border-color:#4b5585}\
-.abm-b.out{background:#3a1622;border-color:#6b2537;color:#ffd1d9}\
-.abm-b.out:hover{border-color:#ff5a6e}\
-.abm-b.main{background:linear-gradient(135deg,#38bdf8,#8b5cf6);border:0;color:#fff;box-shadow:0 6px 20px rgba(99,102,241,.35)}\
-.abm-bal{display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(135deg,#1b2a52,#1a1f3d);border-color:#2c3a6b}\
-.abm-bal small{display:block;color:#9fb0e0;font-size:.82rem}\
-.abm-bal b{display:block;font-size:1.7rem;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}\
-.abm-bal em{font-style:normal;color:#38bdf8;font-weight:800;font-size:.75rem;letter-spacing:1px}\
-.abm-bal .abm-b{flex:none;padding:12px 14px}\
-.abm-nav{display:grid;gap:4px}\
-.abm-nav a{display:flex;align-items:center;gap:14px;padding:13px 14px;border-radius:12px;color:#d7dcf5;text-decoration:none;font-weight:600;font-size:1.02rem;border:1px solid transparent;transition:background .2s,border-color .2s,transform .2s}\
-.abm-nav a:hover{background:#161c33;transform:translateX(4px)}\
-.abm-nav a.cur{background:#1a2140;border-color:#2c3a6b;color:#fff}\
-.abm-nav svg{flex:none;width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}\
-.abm-help{margin-top:auto;text-align:center;font-size:.86rem;color:#8f97c0}\
-.abm-help a{color:#25d3a0;font-weight:700;text-decoration:none}\
-.abm a:focus-visible,.abm button:focus-visible{outline:2px solid #38bdf8;outline-offset:2px}\
-.abm-burger{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);cursor:pointer;padding:0;flex:none}\
-.abm-burger:hover{background:rgba(255,255,255,.12)}\
-.abm-burger span{display:block;width:20px;height:2px;border-radius:2px;background:#fff;box-shadow:0 -6px 0 #fff,0 6px 0 #fff}\
-.abm-burger:focus-visible{outline:2px solid #38bdf8;outline-offset:2px}\
-body.abm-lock{overflow:hidden}\
-.abm-adm{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:999;display:flex;align-items:center;gap:8px; padding:11px 16px;border-radius:99px;background:linear-gradient(135deg,#ff8a3d,#ff2bd6);color:#fff;font:800 .92rem "Segoe UI",system-ui,Arial,sans-serif;text-decoration:none; box-shadow:0 8px 26px rgba(255,43,214,.4);border:2px solid rgba(255,255,255,.25);transition:transform .2s}\
-.abm-adm:hover{transform:translateY(-3px)}\
-.abm-adm:focus-visible{outline:2px solid #fff;outline-offset:3px}\
-.abm-nav a.adm{color:#ffb38a;border-color:#ff8a3d44;background:#ff8a3d12}\
-@media (prefers-reduced-motion:reduce){.abm,.abm>*,.abm-ov{transition:none}}';
+  /* palette: page #0b0b10 · raised #14141d · line #23232f · mint card #25d3a0 · card ink #04261c · muted #b9b9c6 */
+  var css = [
+'.abm-ov{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.62);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}',
+'.abm-ov.on{opacity:1;visibility:visible}',
+'.abm{position:fixed;top:0;left:0;bottom:0;z-index:1001;width:min(360px,90vw);display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;',
+' padding:max(14px,env(safe-area-inset-top,0px)) 18px max(18px,env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px));',
+' background:#0b0b10;border-right:1px solid #23232f;box-shadow:24px 0 60px rgba(0,0,0,.55);color:#fff;',
+' font:400 16px/1.4 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;transform:translateX(-102%);transition:transform .42s cubic-bezier(.2,.9,.25,1),visibility .42s;visibility:hidden}',
+'.abm.on{transform:none;visibility:visible}',
+'.abm *{box-sizing:border-box;margin:0}',
+'.abm [hidden]{display:none!important}',
+/* top row */
+'.abm .abm-top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}',
+'.abm .abm-title{font-size:1rem;font-weight:700;color:#b9b9c6}',
+'.abm .abm-x{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;border:1px solid #23232f;background:transparent;color:#b9b9c6;cursor:pointer;padding:0}',
+'.abm .abm-x svg{width:18px;height:18px;stroke:currentColor;stroke-width:2;stroke-linecap:round;fill:none}',
+'.abm .abm-x:hover{color:#fff;border-color:#3a3a4a}',
+/* the hook the card hangs on */
+'.abm .abm-hook{position:relative;height:30px;margin-top:8px}',
+'.abm .abm-hook::before{content:"";position:absolute;left:-18px;right:-18px;top:7px;height:2px;background:#23232f}',
+'.abm .abm-hook::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:41px;margin-left:-2px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,#3d404c,#6b6f7d 50%,#3d404c);z-index:3}',
+/* the card */
+'.abm .abm-card{position:relative;z-index:2;border-radius:18px;padding:16px 16px 15px;color:#04261c;cursor:pointer;transform-origin:50% 18px;',
+' background:radial-gradient(130% 100% at 100% 100%,rgba(255,255,255,.26),transparent 55%),repeating-radial-gradient(circle at 108% 118%,transparent 0 7px,rgba(4,38,28,.075) 7px 8px),#25d3a0;',
+' box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(4,38,28,.25),0 12px 22px -12px rgba(0,0,0,.8)}',
+'.abm .abm-hole{position:absolute;left:50%;top:11px;width:40px;height:12px;margin-left:-20px;border-radius:99px;background:#0b0b10;box-shadow:inset 0 2px 3px rgba(0,0,0,.7),0 1px 0 rgba(255,255,255,.35)}',
+'.abm .abm-c-top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}',
+'.abm .abm-c-logo{font-weight:600;font-size:1rem;letter-spacing:.3px;opacity:.85}',
+'.abm .abm-c-logo b{font-weight:800}',
+'.abm .abm-av{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:#04261c;color:#25d3a0;font:400 1.35rem/1 Impact,"Arial Black",sans-serif;box-shadow:0 0 0 2px rgba(4,38,28,.25)}',
+'.abm .abm-av img{width:100%;height:100%;object-fit:cover;display:block}',
+'.abm .abm-av svg{width:24px;height:24px;fill:#25d3a0}',
+'.abm .abm-c-name{margin-top:14px;font:400 1.7rem/1.05 Impact,"Arial Black","Haettenschweiler",sans-serif;letter-spacing:.4px;overflow-wrap:anywhere}',
+'.abm .abm-c-line{margin-top:5px;font-size:.86rem;opacity:.78;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
+'.abm .abm-c-line.wrap{white-space:normal}',
+'.abm .abm-c-bot{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:16px}',
+'.abm .abm-foil{display:inline-block;padding:4px 10px;border-radius:6px;color:#25272d;font-size:.82rem;font-weight:700;letter-spacing:1px;font-variant-numeric:tabular-nums;white-space:nowrap;',
+' background:linear-gradient(100deg,#a4a8b1,#f1f2f5 38%,#b7bac3 58%,#e4e6ea 80%,#a9adb6);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}',
+'.abm .abm-since{display:block;margin-top:6px;font-size:.78rem;opacity:.75}',
+'.abm .abm-c-bal{text-align:right;flex:none}',
+'.abm .abm-c-bal small{display:block;font-size:.78rem;opacity:.75}',
+'.abm .abm-c-bal b{display:block;font:400 2.1rem/1 Impact,"Arial Black",sans-serif;letter-spacing:.5px;font-variant-numeric:tabular-nums}',
+'.abm.on .abm-card{animation:abm-swing 1.15s .22s cubic-bezier(.3,.6,.4,1) both}',
+'.abm .abm-card.again{animation:abm-swing .9s cubic-bezier(.3,.6,.4,1) both}',
+'@keyframes abm-swing{0%{transform:rotate(-7deg)}28%{transform:rotate(4.5deg)}52%{transform:rotate(-2.2deg)}74%{transform:rotate(1deg)}100%{transform:rotate(0)}}',
+/* actions under the card */
+'.abm .abm-acts{position:relative;z-index:4;display:flex;gap:8px;margin-top:14px}',
+'.abm .abm-b{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 14px;border-radius:99px;font:700 .95rem "Segoe UI",system-ui,Arial,sans-serif;text-decoration:none;cursor:pointer;border:1px solid #2c2c3a;background:transparent;color:#fff}',
+'.abm .abm-b:hover{border-color:#4a4a5c}',
+'.abm .abm-b.main{background:#fff;border-color:#fff;color:#0b0b10}',
+'.abm .abm-b.main:hover{background:#dff8ef;border-color:#dff8ef}',
+'.abm .abm-b.quiet{flex:0 0 auto;color:#b9b9c6}',
+'.abm .abm-b.quiet:hover{color:#ff8592;border-color:#5a2a33}',
+'.abm .abm-b[disabled]{opacity:.6;cursor:default}',
+/* page links */
+'.abm .abm-nav{display:flex;flex-direction:column;gap:2px;margin-top:22px;padding-top:14px;border-top:1px solid #23232f;font-size:1rem;color:#b9b9c6}',
+'.abm .abm-nav a{position:relative;display:flex;align-items:center;gap:14px;min-height:48px;padding:10px 12px;border-radius:12px;color:#b9b9c6;text-decoration:none;font-weight:600}',
+'.abm .abm-nav a:hover{color:#fff;background:#14141d}',
+'.abm .abm-nav a.cur{color:#fff}',
+'.abm .abm-nav a.cur::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:3px;background:#25d3a0}',
+'.abm .abm-nav a.cur svg{stroke:#25d3a0}',
+'.abm .abm-nav svg{flex:none;width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}',
+'.abm .abm-nav a.adm{color:#ffb38a}',
+'.abm .abm-nav a.adm:hover{background:#ff8a3d14}',
+/* help line */
+'.abm .abm-help{margin-top:auto;padding-top:22px;font-size:.88rem;color:#8d8d9c}',
+'.abm .abm-help a{display:inline-flex;align-items:center;gap:7px;color:#25d3a0;font-weight:700;text-decoration:none}',
+'.abm .abm-help a:hover{text-decoration:underline}',
+'.abm .abm-help svg{width:18px;height:18px;fill:currentColor}',
+'.abm a:focus-visible,.abm button:focus-visible{outline:2px solid #25d3a0;outline-offset:2px}',
+/* the menu button that opens it, used on every page */
+'.abm-burger{position:relative;display:inline-block;width:44px;height:44px;flex:none;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);cursor:pointer;padding:0;vertical-align:middle;-webkit-tap-highlight-color:transparent}',
+'.abm-burger:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.26)}',
+'.abm-burger span,.abm-burger span::before,.abm-burger span::after{position:absolute;left:12px;height:2px;border-radius:2px;background:#fff;transition:width .25s ease}',
+'.abm-burger span{top:21px;width:20px}',
+'.abm-burger span::before,.abm-burger span::after{content:"";left:0}',
+'.abm-burger span::before{top:-6px;width:20px}',
+'.abm-burger span::after{top:6px;width:11px;background:#25d3a0}',
+'.abm-burger:hover span::after,.abm-burger[aria-expanded="true"] span::after{width:20px}',
+'.abm-burger:focus-visible{outline:2px solid #25d3a0;outline-offset:2px}',
+'.abm-brand{display:flex;align-items:center;gap:12px;min-width:0}',
+'.abm-float{position:fixed;top:max(12px,env(safe-area-inset-top,0px));left:max(12px,env(safe-area-inset-left,0px));z-index:998;background:rgba(11,11,16,.8)}',
+'body.abm-lock{overflow:hidden}',
+/* admin shortcut (only for the admin account) */
+'.abm-adm{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:999;display:flex;align-items:center;gap:8px;padding:11px 16px;border-radius:99px;background:linear-gradient(135deg,#ff8a3d,#ff2bd6);color:#fff;font:800 .92rem "Segoe UI",system-ui,Arial,sans-serif;text-decoration:none;box-shadow:0 8px 26px rgba(255,43,214,.4);border:2px solid rgba(255,255,255,.25);transition:transform .2s}',
+'.abm-adm:hover{transform:translateY(-3px)}',
+'.abm-adm:focus-visible{outline:2px solid #fff;outline-offset:3px}',
+'@media (prefers-reduced-motion:reduce){.abm,.abm-ov,.abm-burger span::after{transition:none}.abm.on .abm-card,.abm .abm-card.again{animation:none}}'
+  ].join('\n');
 
   var ICON = {
     home:'<svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>',
     pay:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg>',
     ord:'<svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>',
     admin:'<svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>',
-    about:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>'
+    about:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>',
+    x:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    guest:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4 20.5c.8-4 4-6.2 8-6.2s7.2 2.2 8 6.2z"/></svg>',
+    wa:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>'
   };
 
   function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]}) }
   // short, stable account number made from the account's ID
-  function accNo(id){ var n = parseInt(String(id).replace(/-/g,'').slice(0,8),16); return '#' + (isNaN(n) ? '------' : n % 900000 + 100000) }
+  function accNo(id){ var n = parseInt(String(id).replace(/-/g,'').slice(0,8),16); return isNaN(n) ? '------' : String(n % 900000 + 100000) }
   function page(){ var p = location.pathname.split('/').pop() || 'index.html'; return p }
+  function money(v){ return '$' + (Number(v)||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}) }
+
+  // every page gets the menu button: if the page has none, put one next to the header logo
+  function ensureButton(){
+    if(document.querySelector('[data-ab-menu]')) return;
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'abm-burger'; b.setAttribute('data-ab-menu',''); b.setAttribute('aria-label','Open account menu');
+    b.innerHTML = '<span></span>';
+    var logo = document.querySelector('header .logo') || document.querySelector('.logo');
+    if(logo && logo.parentNode){
+      var wrap = document.createElement('div'); wrap.className = 'abm-brand';
+      logo.parentNode.insertBefore(wrap, logo); wrap.appendChild(b); wrap.appendChild(logo);
+    } else { b.classList.add('abm-float'); document.body.appendChild(b) }
+  }
 
   function build(){
     var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+    ensureButton();
     var ov = document.createElement('div'); ov.className = 'abm-ov';
     var nav = document.createElement('aside');
     nav.className = 'abm'; nav.id = 'abMenu'; nav.setAttribute('aria-label','Your account'); nav.setAttribute('aria-hidden','true'); nav.tabIndex = -1;
     var cur = page();
-    function link(href, ic, label){ return '<a href="'+href+'"'+(cur===href?' class="cur" aria-current="page"':'')+'>'+ICON[ic]+label+'</a>' }
+    function link(href, ic, label){ return '<a href="'+href+'"'+(cur===href?' class="cur" aria-current="page"':'')+'>'+ICON[ic]+'<span>'+label+'</span></a>' }
     nav.innerHTML =
-      '<div class="abm-top"><h2><i aria-hidden="true">👤</i>Your account</h2><button type="button" class="abm-x" aria-label="Close menu">✕</button></div>'+
-      '<section class="abm-card abm-me" id="abMe"></section>'+
-      '<section class="abm-card abm-bal" id="abBal" hidden><div><small>Available balance</small><b id="abBalV">0.00</b><em>USD</em></div><a class="abm-b main" href="deposit.html">＋ Add credit</a></section>'+
-      '<nav class="abm-nav" aria-label="Account menu">'+link('index.html','home','Home')+link('my-payments.html','pay','My payments')+link('my-orders.html','ord','My orders')+link('about.html','about','About us')+'<a href="admin-deposits.html" class="adm" id="abAdmLink" hidden>'+ICON.admin+'Admin panel</a></nav>'+
-      '<p class="abm-help">Need help? <a href="https://wa.me/'+WA+'" target="_blank" rel="noopener">WhatsApp 71 799 990</a></p>';
+      '<div class="abm-top"><p class="abm-title">Your account</p><button type="button" class="abm-x" aria-label="Close menu">'+ICON.x+'</button></div>'+
+      '<div class="abm-hook" aria-hidden="true"></div>'+
+      '<div id="abMe"></div>'+
+      '<div class="abm-nav" role="navigation" aria-label="Account pages">'+link('index.html','home','Home')+link('my-payments.html','pay','My payments')+link('my-orders.html','ord','My orders')+link('about.html','about','About us')+'<a href="admin-deposits.html" class="adm" id="abAdmLink" hidden>'+ICON.admin+'<span>Admin panel</span></a></div>'+
+      '<p class="abm-help">Questions? <a href="https://wa.me/'+WA+'" target="_blank" rel="noopener">'+ICON.wa+'WhatsApp 71 799 990</a></p>';
     document.body.appendChild(ov); document.body.appendChild(nav);
     guest();
 
+    // tap the card and it swings on its hook again
+    nav.addEventListener('click', function(e){
+      var c = e.target.closest && e.target.closest('.abm-card'); if(!c) return;
+      c.classList.remove('again'); void c.offsetWidth; c.classList.add('again');
+    });
+
     var opener = null;
     function open(btn){
-      opener = btn; ov.classList.add('on'); nav.classList.add('on'); nav.setAttribute('aria-hidden','false');
+      opener = btn;
+      var c = nav.querySelector('.abm-card'); if(c) c.classList.remove('again');
+      ov.classList.add('on'); nav.classList.add('on'); nav.setAttribute('aria-hidden','false');
       document.body.classList.add('abm-lock');
       document.querySelectorAll('[data-ab-menu]').forEach(function(b){ b.setAttribute('aria-expanded','true') });
       setTimeout(function(){ nav.querySelector('.abm-x').focus() }, 50);
@@ -116,7 +177,8 @@ body.abm-lock{overflow:hidden}\
       if(!nav.classList.contains('on')) return;
       if(e.key==='Escape') close();
       if(e.key==='Tab'){ // keep focus inside the panel
-        var f = nav.querySelectorAll('a,button'); if(!f.length) return;
+        var f = [].filter.call(nav.querySelectorAll('a,button'), function(el){ return el.offsetParent !== null });
+        if(!f.length) return;
         var a = f[0], z = f[f.length-1];
         if(e.shiftKey && document.activeElement===a){ e.preventDefault(); z.focus() }
         else if(!e.shiftKey && document.activeElement===z){ e.preventDefault(); a.focus() }
@@ -128,29 +190,40 @@ body.abm-lock{overflow:hidden}\
     nav.addEventListener('touchend', function(e){ if(sx!==null && sx - e.changedTouches[0].clientX > 60) close(); sx = null });
   }
 
-  function guest(){
-    document.getElementById('abMe').innerHTML =
-      '<div class="abm-av"><div aria-hidden="true">👋</div></div>'+
-      '<p class="abm-name">Welcome!</p><p class="abm-no">Log in to see your balance, payments and orders.</p>'+
-      '<div class="abm-row"><a class="abm-b main" href="login.html?next='+encodeURIComponent(page())+'">Log in</a><a class="abm-b" href="login.html?mode=signup&next='+encodeURIComponent(page())+'">Sign up</a></div>';
-    document.getElementById('abBal').hidden = true;
+  function card(inner, label){
+    return '<div class="abm-card" role="group" aria-label="'+esc(label)+'"><span class="abm-hole" aria-hidden="true"></span>'+inner+'</div>';
   }
 
+  function guest(){
+    document.getElementById('abMe').innerHTML =
+      card(
+        '<div class="abm-c-top"><span class="abm-c-logo">Al-<b>Bayada</b></span><span class="abm-av">'+ICON.guest+'</span></div>'+
+        '<p class="abm-c-name">Guest</p>'+
+        '<p class="abm-c-line wrap">Log in to see your balance, payments and orders.</p>'+
+        '<div class="abm-c-bot"><div><span class="abm-foil">Log in to reveal</span></div></div>',
+        'Al-Bayada guest card'
+      )+
+      '<div class="abm-acts"><a class="abm-b main" href="login.html?next='+encodeURIComponent(page())+'">Log in</a><a class="abm-b" href="login.html?mode=signup&next='+encodeURIComponent(page())+'">Sign up</a></div>';
+  }
+
+  var shownBal = null;
   function showUser(u){
     var md = u.user_metadata || {};
-    var name = md.full_name || md.name || (u.email||'').split('@')[0];
+    var name = md.full_name || md.name || (u.email||'').split('@')[0] || 'Member';
     var pic = md.avatar_url || md.picture;
     var since = u.created_at ? new Date(u.created_at).toLocaleDateString('en-GB',{month:'short',year:'numeric'}) : '';
+    var no = accNo(u.id);
     document.getElementById('abMe').innerHTML =
-      '<div class="abm-av">'+(pic ? '<img src="'+esc(pic)+'" alt="" referrerpolicy="no-referrer">' : '<div aria-hidden="true">'+esc((name[0]||'A').toUpperCase())+'</div>')+'</div>'+
-      '<p class="abm-name">'+esc(name)+'</p><p class="abm-no">Account '+accNo(u.id)+'</p>'+
-      '<div class="abm-info">'+
-        '<div title="'+esc(u.email)+'"><b aria-hidden="true">✉️</b><span>'+esc(u.email||'')+'</span></div>'+
-        (md.phone ? '<div><b aria-hidden="true">📱</b><span>'+esc(md.phone)+'</span></div>' : '')+
-        (since ? '<div><b aria-hidden="true">📅</b><span>Member since '+esc(since)+'</span></div>' : '')+
-      '</div>'+
-      '<div class="abm-row" style="grid-template-columns:1fr"><button type="button" class="abm-b out" id="abOut">↪ Log out</button></div>';
-    document.getElementById('abBal').hidden = false;
+      card(
+        '<div class="abm-c-top"><span class="abm-c-logo">Al-<b>Bayada</b></span><span class="abm-av">'+(pic ? '<img src="'+esc(pic)+'" alt="" referrerpolicy="no-referrer">' : esc((name[0]||'A').toUpperCase()))+'</span></div>'+
+        '<p class="abm-c-name">'+esc(name)+'</p>'+
+        '<p class="abm-c-line" title="'+esc(u.email||'')+'">'+esc(u.email||'')+'</p>'+
+        (md.phone ? '<p class="abm-c-line">'+esc(md.phone)+'</p>' : '')+
+        '<div class="abm-c-bot"><div><span class="abm-foil">No. '+no+'</span>'+(since ? '<span class="abm-since">Member since '+esc(since)+'</span>' : '')+'</div>'+
+        '<div class="abm-c-bal"><small>Balance</small><b id="abBalV">'+money(shownBal||0)+'</b></div></div>',
+        'Al-Bayada card of '+name+', account number '+no
+      )+
+      '<div class="abm-acts"><a class="abm-b main" href="deposit.html">Add balance</a><button type="button" class="abm-b quiet" id="abOut">Log out</button></div>';
     document.getElementById('abOut').onclick = async function(){
       this.disabled = true; this.textContent = 'Logging out…';
       var c = await client(); if(c) await c.auth.signOut();
@@ -203,7 +276,8 @@ body.abm-lock{overflow:hidden}\
     showUser(u);
     checkAdmin(c);
     var b = await c.rpc('my_balance');
-    document.getElementById('abBalV').textContent = (b.error ? 0 : Number(b.data)||0).toFixed(2);
+    shownBal = b.error ? 0 : Number(b.data)||0;
+    var el = document.getElementById('abBalV'); if(el) el.textContent = money(shownBal);
   }
 
   function init(){

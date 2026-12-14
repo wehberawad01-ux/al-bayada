@@ -62,11 +62,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 @media (max-width:520px){.shelf .ghost:nth-child(n+3){display:none}}
 @media (prefers-reduced-motion:reduce){.emo{animation:none}}
 </style>
+<style id="abm-btn">/* menu button: same rules as account-menu.js, here so it looks right before the script loads */.abm-burger{position:relative;display:inline-block;width:44px;height:44px;flex:none;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);cursor:pointer;padding:0;vertical-align:middle;-webkit-tap-highlight-color:transparent}.abm-burger:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.26)}.abm-burger span,.abm-burger span::before,.abm-burger span::after{position:absolute;left:12px;height:2px;border-radius:2px;background:#fff;transition:width .25s ease}.abm-burger span{top:21px;width:20px}.abm-burger span::before,.abm-burger span::after{content:"";left:0}.abm-burger span::before{top:-6px;width:20px}.abm-burger span::after{top:6px;width:11px;background:#25d3a0}.abm-burger:hover span::after,.abm-burger[aria-expanded="true"] span::after{width:20px}.abm-burger:focus-visible{outline:2px solid #25d3a0;outline-offset:2px}@media (prefers-reduced-motion:reduce){.abm-burger span::after{transition:none}}</style>
 </head>
 <body>
 <div class="wrap">
 <header>
-  <a class="logo" href="index.html">Al-<span>Bayada</span></a>
+  <div class="abm-brand" style="display:flex;align-items:center;gap:12px"><button type="button" class="abm-burger" data-ab-menu aria-label="Open account menu"><span></span></button><a class="logo" href="index.html">Al-<span>Bayada</span></a></div>
 </header>
 
 <section class="hero" aria-label="Chat Apps">
