@@ -130,7 +130,41 @@
 '.abn a:focus-visible,.abn button:focus-visible{outline:2px solid #25d366;outline-offset:2px}',
 '@media (max-width:520px){.abn{left:12px;right:12px;width:auto;top:max(70px,calc(env(safe-area-inset-top,0px) + 64px))}}',
 '@media (prefers-reduced-motion:reduce){.abn{transition:opacity .2s,visibility .2s;transform:none}}',
-'@media (prefers-reduced-motion:reduce){.abm,.abm-ov,.abm-burger span::after{transition:none}.abm.on .abm-card,.abm .abm-card.again{animation:none}}'
+'@media (prefers-reduced-motion:reduce){.abm,.abm-ov,.abm-burger span::after{transition:none}.abm.on .abm-card,.abm .abm-card.again{animation:none}}',
+/* site footer, on every page */
+'.abf{position:relative;z-index:5;clear:both;margin:60px calc(50% - 50vw) 0;padding:38px max(20px,env(safe-area-inset-right,0px)) max(26px,env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));background:#07070b;border-top:1px solid #23232f;color:#b9b9c6;font:400 15px/1.5 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;text-align:start}',
+'.abf *{box-sizing:border-box;margin:0}',
+'.abf-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px}',
+'.abf-logo{font-weight:800;font-size:1.35rem;color:#fff;text-decoration:none}.abf-logo b{color:#25d3a0}',
+'.abf-about{margin-top:10px;max-width:34ch;font-size:.92rem}',
+'.abf-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}',
+'.abf-wa,.abf-lang{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border-radius:99px;font:700 .9rem "Segoe UI",system-ui,Arial,sans-serif;text-decoration:none;cursor:pointer}',
+'.abf-wa{background:#25d366;color:#04210f;border:0}.abf-wa:hover{background:#3be37a}.abf-wa svg{width:18px;height:18px;fill:currentColor}',
+'.abf-lang{background:transparent;color:#fff;border:1px solid #2c2c3a}.abf-lang:hover{border-color:#4a4a5c}',
+'.abf h4{color:#fff;font-size:.95rem;font-weight:700;margin-bottom:10px}',
+'.abf ul{list-style:none;padding:0;display:grid;gap:7px}',
+'.abf ul a{color:#b9b9c6;text-decoration:none;font-size:.92rem}.abf ul a:hover{color:#fff;text-decoration:underline}',
+'.abf-bot{max-width:1180px;margin:30px auto 0;padding-top:18px;border-top:1px solid #1c1c26;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:.84rem;color:#7c7c8c}',
+'.abf a:focus-visible,.abf button:focus-visible{outline:2px solid #25d3a0;outline-offset:2px}',
+'@media (max-width:820px){.abf-in{grid-template-columns:1fr 1fr}.abf-in>div:first-child{grid-column:1/-1}}',
+'@media (max-width:380px){.abf-in{grid-template-columns:1fr}}',
+/* renewal reminder: same look as a phone notification, amber */
+'.abr{position:fixed;z-index:991;bottom:max(16px,env(safe-area-inset-bottom,0px));right:max(16px,env(safe-area-inset-right,0px));width:min(380px,calc(100vw - 24px));display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;align-items:start;',
+' padding:14px 12px 14px 14px;border-radius:18px;background:rgba(28,22,8,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid #ffc24b66;box-shadow:0 18px 40px -10px rgba(0,0,0,.7);',
+' color:#fff;font:400 15px/1.35 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;transform:translateY(14px);opacity:0;visibility:hidden;transition:transform .45s cubic-bezier(.2,.9,.25,1.2),opacity .3s,visibility .3s}',
+'.abr.on{transform:none;opacity:1;visibility:visible}',
+'.abr *{box-sizing:border-box;margin:0}',
+'.abr-ic{grid-row:span 2;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#ffc24b;font-size:1.3rem}',
+'.abr b{font-size:.95rem}',
+'.abr-msg{grid-column:2;color:#e9dcc0;font-size:.9rem}',
+'.abr-go{grid-column:2;justify-self:start;margin-top:8px;padding:8px 14px;border-radius:99px;background:#ffc24b;color:#2a1d00;font-weight:800;font-size:.88rem;text-decoration:none}',
+'.abr-go:hover{background:#ffd47a}',
+'.abr-x{grid-row:span 2;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:0;background:#3a3020;color:#e9dcc0;cursor:pointer;padding:0}',
+'.abr-x svg{width:14px;height:14px;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;fill:none}',
+'.abr a:focus-visible,.abr button:focus-visible{outline:2px solid #ffc24b;outline-offset:2px}',
+'.abm .abm-badge{margin-inline-start:auto;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:#ffc24b;color:#2a1d00;font-size:.75rem;font-weight:800;display:grid;place-items:center}',
+'@media (max-width:520px){.abr{left:12px;right:12px;width:auto}}',
+'@media (prefers-reduced-motion:reduce){.abr{transition:opacity .2s,visibility .2s;transform:none}}'
   ].join('\n');
 
   var ICON = {
@@ -140,6 +174,7 @@
     admin:'<svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>',
     about:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>',
     paint:'<svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18c1.1 0 1.6-.8 1.6-1.6 0-.5-.2-.9-.5-1.2-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16a5 5 0 005-5c0-4.1-4-7.5-9-7.5z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="14.5" cy="7" r="1.2"/></svg>',
+    globe:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>',
     chev:'<svg class="abm-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>',
     x:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
     guest:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4 20.5c.8-4 4-6.2 8-6.2s7.2 2.2 8 6.2z"/></svg>',
@@ -183,7 +218,8 @@
       '<div class="abm-top"><p class="abm-title">Your account</p><button type="button" class="abm-x" aria-label="Close menu">'+ICON.x+'</button></div>'+
       '<div class="abm-hook" aria-hidden="true"></div>'+
       '<div id="abMe"></div>'+
-      '<div class="abm-nav" role="navigation" aria-label="Account pages">'+link('index.html','home','Home')+link('my-payments.html','pay','My payments')+link('my-orders.html','ord','My orders')+link('about.html','about','About us')+
+      '<div class="abm-nav" role="navigation" aria-label="Account pages">'+link('index.html','home','Home')+link('my-payments.html','pay','My payments')+link('my-orders.html','ord','My orders').replace('</span></a>','</span><i class="abm-badge" id="abRenewN" hidden></i></a>')+link('about.html','about','About us')+
+        '<button type="button" class="abm-navb" data-ab-lang>'+ICON.globe+'<span lang="'+(isAr()?'en':'ar')+'">'+(isAr()?'English':'عربي')+'</span></button>'+
         '<button type="button" class="abm-navb" id="abColBtn" aria-expanded="false" aria-controls="abColors">'+ICON.paint+'<span>Card color</span><i class="abm-dot" id="abDot" aria-hidden="true"></i>'+ICON.chev+'</button>'+
         '<div class="abm-colors" id="abColors" hidden>'+swatches()+'</div>'+
         '<a href="admin-deposits.html" class="adm" id="abAdmLink" hidden>'+ICON.admin+'<span>Admin panel</span></a></div>'+
@@ -323,6 +359,64 @@
     };
   }
 
+
+  function isAr(){ return !!(window.ABLang && window.ABLang.lang === 'ar') }
+  function setLang(l){ if(window.ABLang && window.ABLang.set) window.ABLang.set(l); else { try{ localStorage.setItem('ab_lang', l) }catch(e){} location.reload() } }
+  document.addEventListener('click', function(e){ var b = e.target.closest && e.target.closest('[data-ab-lang]'); if(b){ e.preventDefault(); setLang(isAr() ? 'en' : 'ar') } });
+
+  // footer on every page (not the admin panel)
+  function footer(){
+    if(page()==='admin-deposits.html' || document.querySelector('.abf')) return;
+    var f = document.createElement('footer'); f.className = 'abf';
+    function li(h, t){ return '<li><a href="'+h+'">'+t+'</a></li>' }
+    f.innerHTML =
+      '<div class="abf-in">'+
+        '<div><a class="abf-logo" href="index.html">Al-<b>Bayada</b></a>'+
+          '<p class="abf-about">Streaming, music, AI tools and game top-ups. Add balance with Whish and order any time.</p>'+
+          '<div class="abf-btns"><a class="abf-wa" href="https://wa.me/'+WA+'" target="_blank" rel="noopener">'+ICON.wa+'<span>WhatsApp 71 799 990</span></a>'+
+          '<button type="button" class="abf-lang" data-ab-lang>🌐 <span lang="'+(isAr()?'en':'ar')+'">'+(isAr()?'English':'عربي')+'</span></button></div></div>'+
+        '<div><h4>Services</h4><ul>'+li('streaming.html','Streaming')+li('music.html','Music')+li('ai-education.html','AI &amp; Education')+li('games.html','Games')+'</ul></div>'+
+        '<div><h4>Your account</h4><ul>'+li('my-orders.html','My orders')+li('my-payments.html','My payments')+li('deposit.html','Add balance')+li('about.html','About us')+'</ul></div>'+
+        '<div><h4>Help</h4><ul>'+li('replacement.html','Replacement policy')+li('terms.html','Terms of service')+li('privacy.html','Privacy policy')+li('community.html','WhatsApp community')+'</ul></div>'+
+      '</div>'+
+      '<div class="abf-bot"><span>© '+new Date().getFullYear()+' Al-Bayada · Lebanon</span><span>All prices in USD</span></div>';
+    document.body.appendChild(f);
+  }
+
+  // renewal reminder: subscriptions that end in the next 5 days (or ended in the last 3) and weren't renewed
+  var RNK = 'ab_renew_hide';
+  function daysLeft(t){ return Math.ceil((new Date(t) - Date.now()) / 864e5) }
+  function whenText(d){ return d < 0 ? 'ended '+(-d)+' day'+(d===-1?'':'s')+' ago' : d === 0 ? 'ends today' : d === 1 ? 'ends tomorrow' : 'ends in '+d+' days' }
+  async function renewals(c){
+    var r = await c.from('orders').select('id,service,details,item_key,status,expires_at,created_at').neq('status','cancelled').order('created_at',{ascending:false}).limit(200);
+    if(r.error || !r.data) return;
+    var due = r.data.filter(function(o){
+      if(o.status!=='completed' || !o.expires_at) return false;
+      var d = daysLeft(o.expires_at); if(d > 5 || d < -3) return false;
+      // renewed already? a newer order for the same service
+      return !r.data.some(function(x){ return x.id !== o.id && x.service === o.service && new Date(x.created_at) > new Date(o.created_at) });
+    });
+    var badge = document.getElementById('abRenewN'); if(badge){ badge.hidden = !due.length; badge.textContent = due.length }
+    if(!due.length || page()==='my-orders.html') return;
+    var hide = {}; try{ hide = JSON.parse(localStorage.getItem(RNK)||'{}') }catch(e){}
+    var o = due.filter(function(x){ return !(hide[x.id] > Date.now()) })[0]; if(!o) return;
+    if(document.getElementById('abRenew')) return;
+    var inv = document.getElementById('abInvite'); if(inv) inv.remove();
+    var n = document.createElement('div'); n.className = 'abr'; n.id = 'abRenew'; n.setAttribute('role','status');
+    var d = daysLeft(o.expires_at);
+    n.innerHTML = '<span class="abr-ic" aria-hidden="true">⏰</span>'+
+      '<p><b>Time to renew '+esc(o.service)+'</b></p>'+
+      '<button type="button" class="abr-x" aria-label="Close">'+ICON.x+'</button>'+
+      '<p class="abr-msg">Your '+esc(o.service)+' '+whenText(d)+'. Renew now so it doesn\'t stop.</p>'+
+      '<a class="abr-go" href="my-orders.html#renew-'+o.id+'">Renew now</a>';
+    document.body.appendChild(n);
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ n.classList.add('on') }) });
+    n.querySelector('.abr-x').onclick = function(){
+      hide[o.id] = Date.now() + 864e5; try{ localStorage.setItem(RNK, JSON.stringify(hide)) }catch(e){}
+      n.classList.remove('on'); setTimeout(function(){ n.remove() }, 450);
+    };
+  }
+
   // supabase client: reuse the page's library or load it once
   var sbP = null;
   function client(){
@@ -360,12 +454,14 @@
     var r = await c.rpc('is_admin');
     setAdmin(!r.error && r.data === true);
   }
+  var renewChecked = false;
   async function refresh(){
     var c = await client(); if(!c) return;
     var s = await c.auth.getSession(); var u = s.data.session && s.data.session.user;
     if(!u){ guest(); setAdmin(false); return; }
     showUser(u);
     checkAdmin(c);
+    if(!renewChecked){ renewChecked = true; renewals(c).catch(function(){}) }
     var res = await Promise.all([c.rpc('my_balance'), c.rpc('my_member_no')]);
     var b = res[0], m = res[1];
     if(!m.error && m.data) showNo(u.id, Number(m.data));
@@ -382,7 +478,7 @@
       if(Number(localStorage.getItem(WAK)||0) > Date.now()) return;
     }catch(e){}
     setTimeout(function(){
-      if(document.getElementById('abInvite')) return;
+      if(document.getElementById('abInvite') || document.getElementById('abRenew')) return;
       var n = document.createElement('div');
       n.className = 'abn'; n.id = 'abInvite'; n.setAttribute('role','status'); n.setAttribute('aria-label','WhatsApp group invite');
       n.innerHTML =
@@ -407,6 +503,7 @@
 
   function init(){
     build();
+    footer();
     invite();
     var u = cached(); if(u) showUser(u);
     try{ if(u && localStorage.getItem(ADM_KEY)) setAdmin(true) }catch(e){}

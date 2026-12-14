@@ -252,4 +252,64 @@
     })();
   }
   API.open = open;
+
+  /* ---------- live prices: the admin price editor changes the database price list (catalog),
+     and every page shows those prices instead of the ones written in the page. Plans the admin
+     hid disappear. Saved on the phone, so the next visit shows the right prices right away. ---------- */
+  var CAT_KEY = 'ab_catalog_v1', catP = null;
+  function fmtPrice(p){ p = Math.round(p*100)/100; return '$' + (p % 1 ? p.toFixed(2) : String(p)) }
+  function cachedCatalog(){ try{ var o = JSON.parse(localStorage.getItem(CAT_KEY)||'null'); if(o && o.rows) return o.rows }catch(e){} return null }
+  function freshCatalog(){
+    if(catP) return catP;
+    catP = fetch(SUPABASE_URL + '/rest/v1/catalog?select=item_key,price_usd,active', { headers:{ apikey:SUPABASE_ANON_KEY, Authorization:'Bearer '+SUPABASE_ANON_KEY } })
+      .then(function(r){ if(!r.ok) throw 0; return r.json() })
+      .then(function(list){
+        var rows = {}; (list||[]).forEach(function(x){ rows[x.item_key] = [Number(x.price_usd), !!x.active] });
+        try{ localStorage.setItem(CAT_KEY, JSON.stringify({ t:Date.now(), rows:rows })) }catch(e){}
+        return rows;
+      }).catch(function(){ return null });
+    return catP;
+  }
+  // change the page's own price data in place; returns true when something changed
+  function applyCatalog(page, items, rows){
+    var changed = false;
+    function fix(key, arr, idx, setStr){
+      var c = rows[key]; if(!c) return 'keep';
+      if(!c[1]) { changed = true; return 'drop' }
+      var s = fmtPrice(c[0]);
+      if(setStr){ if(setStr(s)) changed = true; return 'keep' }
+      if(money(arr[idx]) !== Math.round(c[0]*100)/100){ arr[idx] = s; changed = true }
+      return 'keep';
+    }
+    items.forEach(function(it){
+      if(page==='streaming'){
+        var P = it.prices; if(!P || !P.tabs) return;
+        Object.keys(P.tabs).forEach(function(tab){
+          var t = P.tabs[tab];
+          t.rows = (t.rows||[]).filter(function(r){ return fix(page+'|'+it.n+'|'+[tab, r[0], r[1]].join('|'), r, 2) !== 'drop' });
+          if(!t.rows.length){ delete P.tabs[tab]; changed = true }
+        });
+        var tabs = Object.keys(P.tabs);
+        if(!P.tabs[P.tab]) P.tab = tabs[0];
+        if(!tabs.length) it.prices = null;
+      } else if(page==='music' || page==='games' || page==='ai'){
+        if(it.p){ it.p = it.p.filter(function(r){ return fix(page+'|'+it.n+'|'+r[0], r, 1) !== 'drop' }); if(!it.p.length) delete it.p }
+        if(page==='ai' && typeof it.priv === 'string'){
+          var dur = it.priv.split('·').slice(1).join('·').trim() || 'Private';
+          var res = fix('ai|'+it.n+'|Private account|'+dur, null, 0, function(s){
+            var now = s + ' · ' + dur; if(now === it.priv.replace(/\s+/g,' ').trim()) return false; it.priv = now; return true });
+          if(res === 'drop') delete it.priv;
+        }
+      }
+    });
+    return changed;
+  }
+  // a page calls ABOrder.live('music', function(){ return APPS }, render)
+  API.live = function(page, getItems, rerender){
+    try{
+      var c = cachedCatalog();
+      if(c && applyCatalog(page, getItems(), c)) rerender();
+      freshCatalog().then(function(rows){ if(rows && applyCatalog(page, getItems(), rows)) rerender() });
+    }catch(e){}
+  };
 })(typeof window !== 'undefined' ? window : this);

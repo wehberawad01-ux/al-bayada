@@ -213,12 +213,45 @@ dialog::backdrop{background:#000e}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 .mtab{display:none}
 
+.kpis.k2 .kpi{background:linear-gradient(165deg,#141b33,#10152a)}
+.kpi small.sub{display:block;color:var(--dim);font-size:.75rem;font-weight:700;margin-top:4px}
+.seg{display:inline-flex;gap:4px;padding:3px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
+.seg button,.card h2 .seg button{border:0;background:none;color:var(--muted);font-weight:800;font-size:.78rem;padding:5px 11px;border-radius:99px;cursor:pointer}
+.seg button[aria-pressed=true],.card h2 .seg button[aria-pressed=true]{background:var(--fg);color:#0a0c16}
+.chart.sales .bar{background:linear-gradient(180deg,#2ee59d,#0ea5e9)}
+.top5{display:grid;gap:8px}
+.top5 .t{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center}
+.top5 .t b{font-size:.92rem}.top5 .t span{color:var(--muted);font-size:.8rem;text-align:right}
+.top5 .t i{grid-column:1/-1;height:6px;border-radius:99px;background:#222947;overflow:hidden}
+.top5 .t i::before{content:"";display:block;height:100%;width:var(--w);background:var(--grad);border-radius:99px}
+.exp-chip{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:800;padding:3px 9px;border-radius:99px;background:#ffc24b1a;color:var(--amber)}
+.exp-chip.over{background:#ff5a6e1a;color:var(--red)}.exp-chip.okk{background:#2ee59d1a;color:var(--green)}
+.pt{width:100%;border-collapse:separate;border-spacing:0 6px}
+.pt th{text-align:left;font-size:.72rem;color:var(--dim);font-weight:800;letter-spacing:.8px;text-transform:uppercase;padding:0 10px}
+.pt td{background:var(--card);padding:8px 10px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:.9rem;vertical-align:middle}
+.pt td:first-child{border-left:1px solid var(--line);border-radius:12px 0 0 12px}
+.pt td:last-child{border-right:1px solid var(--line);border-radius:0 12px 12px 0}
+.pt tr.svc td{background:none;border:0;padding:16px 4px 2px;font-weight:800;font-size:.95rem;color:var(--fg)}
+.pt tr.svc td small{color:var(--dim);font-weight:700;margin-left:6px}
+.pt tr.chg td{background:#1d2442;border-color:#4a5590}
+.pt tr.off td:not(:last-child){opacity:.5}
+.pt input.num{width:92px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font-weight:800;font-variant-numeric:tabular-nums}
+.pt input.num:focus{border-color:var(--blue);outline:none}
+.pt .pf{font-weight:800;font-variant-numeric:tabular-nums}.pt .pf.neg{color:var(--red)}.pt .pf.pos{color:var(--green)}
+.sw{position:relative;display:inline-block;width:44px;height:26px}
+.sw input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.sw i{position:absolute;inset:0;border-radius:99px;background:#2a3150;transition:.2s;pointer-events:none}
+.sw i::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
+.sw input:checked+i{background:var(--green)}.sw input:checked+i::after{transform:translateX(18px)}
+.sw input:focus-visible+i{outline:2px solid var(--blue);outline-offset:2px}
+.savebar{position:sticky;bottom:12px;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:12px 14px;border-radius:16px;background:#1d2442;border:1px solid #4a5590;box-shadow:0 14px 30px -10px #000}
+@media (max-width:900px){.savebar{bottom:96px}.pt th:nth-child(4),.pt td:nth-child(4){display:none}.pt input.num{width:72px}}
 @media (max-width:1100px){.kpis{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}
 @media (max-width:900px){
   .shell{grid-template-columns:1fr}
   aside.side{position:fixed;inset:auto 0 0 0;height:auto;flex-direction:row;padding:8px max(8px,env(safe-area-inset-left,0px)) max(8px,env(safe-area-inset-bottom,0px));border-right:0;border-top:1px solid var(--line);z-index:40;gap:0}
   .brand,.side .foot{display:none}
-  .nav{grid-template-columns:repeat(5,1fr);width:100%;gap:4px}
+  .nav{grid-template-columns:repeat(6,1fr);width:100%;gap:2px}
   .nav button{flex-direction:column;gap:3px;padding:8px 4px;font-size:.72rem;justify-content:center;text-align:center;position:relative}
   .nav .badge{position:absolute;top:2px;right:calc(50% - 24px);margin:0;font-size:.65rem;min-width:18px;padding:0 5px}
   main{padding-bottom:110px}
@@ -250,6 +283,7 @@ dialog::backdrop{background:#000e}
       <button type="button" data-view="deposits"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg>Deposits<span class="badge" id="bPending" hidden></span></button>
       <button type="button" data-view="orders"><svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>Orders<span class="badge" id="bOrders" hidden></span></button>
       <button type="button" data-view="customers"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.5c2.4.2 4 1.8 4.5 4.5"/></svg>Customers</button>
+      <button type="button" data-view="prices"><svg viewBox="0 0 24 24"><path d="M3 12V4a1 1 0 011-1h8l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Prices</button>
       <button type="button" data-view="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>Settings</button>
     </nav>
     <div class="foot">
@@ -274,9 +308,16 @@ dialog::backdrop{background:#000e}
         <button type="button" class="card kpi" data-go="customers" style="--c1:#38bdf826"><div class="ic">👥</div><b id="kCust">–</b><span>Customers</span><em id="kNew" hidden></em></button>
         <div class="card kpi" style="--c1:#8b5cf62e"><div class="ic">🏦</div><b id="kBal">$0</b><span>Customer balances</span></div>
       </div>
+      <div class="kpis k2">
+        <div class="card kpi" style="--c1:#2ee59d26"><div class="ic">🛒</div><b id="kSToday">$0</b><span>Sales today</span><small class="sub" id="kSTodayN"></small></div>
+        <div class="card kpi" style="--c1:#38bdf826"><div class="ic">📅</div><b id="kSMonth">$0</b><span>Sales this month</span><small class="sub" id="kSMonthN"></small></div>
+        <button type="button" class="card kpi" data-go="prices" style="--c1:#ffc24b26"><div class="ic">💰</div><b id="kProfit">–</b><span>Profit this month</span><small class="sub" id="kProfitN"></small></button>
+        <button type="button" class="card kpi" data-go="orders" style="--c1:#ff4fd826"><div class="ic">📦</div><b id="kDeliver">0</b><span>Orders to deliver</span><small class="sub" id="kRenewN"></small></button>
+      </div>
       <div class="grid2">
         <div class="card">
-          <h2>Deposits · last 14 days <span class="muted" style="font-size:.82rem;font-weight:700" id="k14"></span></h2>
+          <h2><span><span id="chartT">Deposits</span> · last 14 days <span class="muted" style="font-size:.82rem;font-weight:700" id="k14"></span></span>
+            <span class="seg" id="chartSeg" role="group" aria-label="Chart"><button type="button" data-c="dep" aria-pressed="true">Deposits</button><button type="button" data-c="sales" aria-pressed="false">Sales</button></span></h2>
           <div class="chart" id="chart"></div>
         </div>
         <div class="card">
@@ -286,6 +327,10 @@ dialog::backdrop{background:#000e}
             <div><p class="big" id="goalTxt">$0 of $50</p><p id="goalMsg">Let's get the first one in.</p></div>
           </div>
         </div>
+      </div>
+      <div class="grid2">
+        <div class="card"><h2>Top sellers this month <button type="button" data-go="prices">Prices</button></h2><div class="top5" id="top5"></div></div>
+        <div class="card"><h2>Renew soon <button type="button" data-go="orders" data-of="renew">See all</button></h2><div class="feed" id="renewFeed"></div></div>
       </div>
       <div class="grid2">
         <div class="card"><h2>Needs your attention <button type="button" data-go="deposits">See all</button></h2><div class="feed" id="todo"></div></div>
@@ -298,6 +343,7 @@ dialog::backdrop{background:#000e}
       <div class="bar2">
         <div class="chips" id="oTabs">
           <button type="button" data-f="open" aria-pressed="true">To deliver<span class="n" id="noOpen"></span></button>
+          <button type="button" data-f="renew" aria-pressed="false">⏰ Renew soon<span class="n" id="noRenew"></span></button>
           <button type="button" data-f="completed" aria-pressed="false">Delivered<span class="n" id="noDone"></span></button>
           <button type="button" data-f="cancelled" aria-pressed="false">Cancelled<span class="n" id="noCan"></span></button>
           <button type="button" data-f="all" aria-pressed="false">All</button>
@@ -348,6 +394,17 @@ dialog::backdrop{background:#000e}
       </div>
     </section>
 
+    <section data-sec="prices" hidden>
+      <div class="warn">🏷️ <span>Prices here are what customers see on the website and pay. <b>Your cost</b> is private (only you see it) and is used to work out your profit. Switch a plan off to hide it from the site.</span></div>
+      <div id="pSetup"></div>
+      <div class="bar2">
+        <div class="chips" id="pTabs"></div>
+        <label class="search">🔎<input id="pq" type="search" placeholder="Search a service or plan"></label>
+      </div>
+      <table class="pt" aria-label="Price list"><thead><tr><th>Plan</th><th>Price $</th><th>Your cost $</th><th>Profit</th><th>On sale</th></tr></thead><tbody id="pBody"><tr><td colspan="5" class="empty">Loading prices…</td></tr></tbody></table>
+      <div class="savebar" id="pSave" hidden><span id="pSaveT"></span><span style="display:flex;gap:8px"><button class="btn sm" type="button" id="pUndo">Undo</button><button class="btn ok" type="button" id="pGo">Save changes</button></span></div>
+    </section>
+
     <section data-sec="settings" hidden>
       <div class="grid2">
         <form class="card" id="sform">
@@ -392,6 +449,7 @@ var BUCKET = "deposit-proofs";
   var deps = [], users = null, usersErr = null, urls = {}, settings = {}, me = null;
   var dFilter = 'pending', cFilter = 'all', view = 'overview';
   var orders = [], ordersErr = null, oFilter = 'open', lastOpen = null;
+  var chartMode = 'dep', catalog = null, catalogErr = null, costs = {}, pEdits = {}, pCat = 'All';
   var REASONS = ['Money not received in Whish','Amount does not match the screenshot','Screenshot is not clear','Old or already-used transfer','Sent to the wrong number'];
   var GOAL_KEY = 'ab_admin_goal';
 
@@ -425,7 +483,7 @@ var BUCKET = "deposit-proofs";
 
   /* navigation */
   function go(v){
-    if(['overview','deposits','orders','customers','settings'].indexOf(v)<0) v='overview';
+    if(['overview','deposits','orders','customers','prices','settings'].indexOf(v)<0) v='overview';
     view = v;
     document.querySelectorAll('[data-sec]').forEach(function(s){ s.hidden = s.dataset.sec!==v });
     document.querySelectorAll('.nav button').forEach(function(b){ if(b.dataset.view===v) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current') });
@@ -439,7 +497,7 @@ var BUCKET = "deposit-proofs";
     var h = Number(new Date().toLocaleString('en-US',{timeZone:'Asia/Beirut',hour:'numeric',hour12:false}));
     var part = h<5||h>=22 ? 'Late night grind' : h<12 ? 'Good morning' : h<17 ? 'Good afternoon' : 'Good evening';
     var first = me ? nameOf(me).split(' ')[0] : '';
-    var titles = {overview: part+(first?', '+first:'')+' 👋', deposits:'Deposits', orders:'Orders', customers:'Customers', settings:'Settings'};
+    var titles = {overview: part+(first?', '+first:'')+' 👋', deposits:'Deposits', orders:'Orders', customers:'Customers', prices:'Prices', settings:'Settings'};
     $('hello').textContent = titles[view];
     var today = new Date().toLocaleDateString('en-GB',{timeZone:'Asia/Beirut',weekday:'long',day:'numeric',month:'long'});
     var pend = deps.filter(function(d){ return d.status==='pending' }).length;
@@ -448,6 +506,7 @@ var BUCKET = "deposit-proofs";
       deposits: 'Check the money in Whish, then approve or reject.',
       orders: (function(){ var n = orders.filter(function(o){ return o.status==='pending'||o.status==='processing' }).length; return n ? n+' order'+(n>1?'s':'')+' to deliver' : 'Nothing to deliver right now' })(),
       customers: users && !usersErr ? users.length+' accounts on Al-Bayada' : 'Everyone who made an account',
+      prices: 'Change prices, add your cost, hide plans. Saved prices show on the website right away.',
       settings: 'What customers see on the deposit page, and your daily goal.'
     };
     $('sub').textContent = subs[view];
@@ -466,8 +525,8 @@ var BUCKET = "deposit-proofs";
     $('meAv').innerHTML = me.avatar_url ? '<img src="'+esc(me.avatar_url)+'" alt="" referrerpolicy="no-referrer">' : esc(nameOf(me)[0].toUpperCase());
     $('app').hidden = false;
     go(location.hash.slice(1) || 'overview');
-    loadSettings(); loadDeps(); loadUsers(); loadOrders();
-    setInterval(function(){ if(!document.hidden){ loadDeps(true); loadUsers(true); loadOrders(true); } }, 30000);
+    loadSettings(); loadDeps(); loadUsers(); loadOrders(); loadCatalog();
+    setInterval(function(){ if(!document.hidden){ loadDeps(true); loadUsers(true); loadOrders(true); if(view!=='prices' || !Object.keys(pEdits).length) loadCatalog(); } }, 30000);
   }
   function gate(e,t,p){ $('gate').hidden=false; $('gateE').textContent=e; $('gateT').textContent=t; $('gateP').innerHTML=p; $('gateBtn').textContent='← Back to website'; $('gateBtn').href='index.html' }
   $('logout').onclick = async function(){ await sb.auth.signOut(); location.href='index.html' };
@@ -502,7 +561,7 @@ var BUCKET = "deposit-proofs";
     lastUsers = users.length;
     renderAll();
   }
-  function renderAll(){ header(); overview(); depList(); custList(); ordList(); }
+  function renderAll(){ header(); overview(); sales(); depList(); custList(); ordList(); }
 
   /* overview */
   function overview(){
@@ -516,7 +575,7 @@ var BUCKET = "deposit-proofs";
     $('kPending').textContent = pend.length;
     $('kToday').textContent = usd(t);
     $('kTodayN').hidden = !tn; $('kTodayN').textContent = tn+' approved';
-    $('kBal').textContent = usd(tot);
+    $('kBal').textContent = usd(users && !usersErr ? users.reduce(function(a,u){ return a + (Number(u.balance)||0) },0) : tot);
     if(users && !usersErr){
       $('kCust').textContent = users.length;
       var nw = users.filter(function(u){ return dayDiff(today, bDay(u.created_at)) < 7 }).length;
@@ -526,7 +585,9 @@ var BUCKET = "deposit-proofs";
     var days = [], sum14 = 0;
     for(var i=13;i>=0;i--) days.push({ d:new Date(Date.now()-i*864e5).toLocaleDateString('en-CA',{timeZone:'Asia/Beirut'}), v:0 });
     var idx = {}; days.forEach(function(x){ idx[x.d]=x });
-    deps.forEach(function(d){ if(d.status!=='approved') return; var x = idx[bDay(d.reviewed_at||d.created_at)]; if(x) x.v += Number(d.credited_usd)||0 });
+    if(chartMode==='sales') orders.forEach(function(o){ if(o.status==='cancelled') return; var x = idx[bDay(o.created_at)]; if(x) x.v += Number(o.price_usd)||0 });
+    else deps.forEach(function(d){ if(d.status!=='approved') return; var x = idx[bDay(d.reviewed_at||d.created_at)]; if(x) x.v += Number(d.credited_usd)||0 });
+    $('chartT').textContent = chartMode==='sales' ? 'Sales' : 'Deposits'; $('chart').classList.toggle('sales', chartMode==='sales');
     var max = Math.max.apply(null, days.map(function(x){ return x.v })) || 1;
     days.forEach(function(x){ sum14 += x.v });
     $('k14').textContent = usd(sum14)+' total';
@@ -619,7 +680,7 @@ var BUCKET = "deposit-proofs";
   $('dq').addEventListener('input', function(){ depList(true) });
 
   document.addEventListener('click', async function(e){
-    var g = e.target.closest('[data-go]'); if(g){ e.preventDefault(); go(g.dataset.go); return; }
+    var g = e.target.closest('[data-go]'); if(g){ e.preventDefault(); if(g.dataset.of) setOFilter(g.dataset.of); go(g.dataset.go); return; }
     var s = e.target.closest('[data-shot]');
     if(s){ var u = urls[s.dataset.shot]; if(!u) return; $('lbImg').src=u; $('lbImg').classList.remove('big'); $('lbOpen').href=u; $('lb').showModal(); return; }
     if(e.target.closest('a')) return;
@@ -670,17 +731,20 @@ var BUCKET = "deposit-proofs";
     var c = {open:0,completed:0,cancelled:0};
     orders.forEach(function(o){ if(o.status==='pending'||o.status==='processing') c.open++; else if(c[o.status]!=null) c[o.status]++ });
     $('noOpen').textContent=c.open||''; $('noDone').textContent=c.completed||''; $('noCan').textContent=c.cancelled||'';
+    $('noRenew').textContent = renewDue().length || '';
     if(!force && document.activeElement && $('oList').contains(document.activeElement) && document.activeElement.matches('input,textarea')) return;
     var q = $('oq').value.trim().toLowerCase();
     var rows = orders.filter(function(o){
       var isOpen = o.status==='pending'||o.status==='processing';
-      if(oFilter==='open' ? !isOpen : (oFilter!=='all' && o.status!==oFilter)) return false;
+      if(oFilter==='renew'){ if(!isDue(o)) return false; }
+      else if(oFilter==='open' ? !isOpen : (oFilter!=='all' && o.status!==oFilter)) return false;
       var u = whoOf(o.user_id);
       return !q || [o.id,'#'+o.id,o.service,o.details,o.customer_input,nameOf(u),u.email,u.phone].join(' ').toLowerCase().indexOf(q)>-1;
     });
     if(oFilter==='open') rows.reverse(); // oldest first, so the longest wait is on top
+    if(oFilter==='renew') rows.sort(function(a,b){ return new Date(a.expires_at)-new Date(b.expires_at) });
     $('oList').innerHTML = rows.length ? rows.map(ordCard).join('') :
-      '<div class="card empty"><span class="e">'+(oFilter==='open'?'🎉':'🗂️')+'</span>'+(oFilter==='open'?'No orders waiting. You\'re all caught up.':'Nothing here.')+'</div>';
+      '<div class="card empty"><span class="e">'+(oFilter==='open'?'🎉':oFilter==='renew'?'⏰':'🗂️')+'</span>'+(oFilter==='open'?'No orders waiting. You\'re all caught up.':oFilter==='renew'?'No subscriptions ending in the next 7 days.'+(orders.length && !('expires_at' in orders[0]) ? '<br>Run <b>sql/upgrade-renewals-prices.sql</b> in Supabase to switch renewals on.' : ''):'Nothing here.')+'</div>';
   }
   function ordCard(o){
     var u = whoOf(o.user_id), wa = waNum(u.phone), first = (nameOf(u)||'').split(' ')[0];
@@ -691,7 +755,8 @@ var BUCKET = "deposit-proofs";
       '<dl><dt>Customer</dt><dd><button class="cust" type="button" data-uid="'+esc(o.user_id)+'">'+esc(nameOf(u)||'—')+'</button> <span class="muted">· '+esc(u.email||'')+'</span></dd>'+
       (accNo(o.user_id) ? '<dt>Member</dt><dd>'+esc(accNo(o.user_id))+'</dd>' : '')+
       '<dt>Ordered</dt><dd>'+esc(fdt(o.created_at))+' <span class="muted">('+ago(o.created_at)+')</span></dd>'+
-      '<dt>Paid</dt><dd>'+(o.paid_from_balance ? 'From balance' : 'Not paid on the site')+'</dd></dl>';
+      '<dt>Paid</dt><dd>'+(o.paid_from_balance ? 'From balance' : 'Not paid on the site')+'</dd>'+
+      (o.status==='completed' && o.expires_at ? '<dt>Ends</dt><dd>'+expChip(o)+(o.reminded_at ? ' <span class="muted">· reminded '+ago(o.reminded_at)+'</span>' : '')+'</dd>' : '')+'</dl>';
     var act, open = o.status==='pending'||o.status==='processing';
     if(open){
       act = '<div class="act">'+
@@ -701,17 +766,34 @@ var BUCKET = "deposit-proofs";
         '<button class="btn no" type="button" data-oact="cancelled" data-oid="'+esc(o.id)+'">✕ Cancel &amp; refund '+usd(o.price_usd)+'</button>'+
         (wa ? '<a class="btn wa sm" target="_blank" rel="noopener" href="https://wa.me/'+wa+'?text='+encodeURIComponent('Hi '+first+'! About your Al-Bayada order #'+o.id+' ('+o.service+'):')+'">💬 WhatsApp customer</a>' : '')+'</div>';
     } else {
+      if(isDue(o)){
+        var dl = daysTo(o.expires_at), plan0 = String(o.details||'').replace(o.customer_input ? ' · '+o.customer_input : '', '');
+        var msg = 'Hi '+first+'! Your Al-Bayada '+o.service+' ('+plan0+') '+(dl<0 ? 'ended '+(-dl)+' day'+(dl===-1?'':'s')+' ago' : dl===0 ? 'ends today' : 'ends in '+dl+' day'+(dl===1?'':'s'))+'. Want to renew it? You can renew in one tap from My orders: https://wehberawad01-ux.github.io/al-bayada/my-orders.html';
+        return '<article class="dep ord completed"><div>'+info+'</div><div class="act">'+
+          (wa ? '<a class="btn wa" target="_blank" rel="noopener" data-remind="'+esc(o.id)+'" href="https://wa.me/'+wa+'?text='+encodeURIComponent(msg)+'">💬 Remind on WhatsApp</a>' : '<p class="muted">No phone number on this account.</p>')+
+          '<div class="two"><button class="btn sm" type="button" data-rdone="'+esc(o.id)+'">✓ Mark reminded</button><button class="btn sm" type="button" data-exp="'+esc(o.id)+'">📅 Change end date</button></div></div></article>';
+      }
       act = '<div class="act"><div class="done">'+(o.status==='completed' ? 'Delivered' : 'Cancelled, '+usd(o.price_usd)+' refunded')+(o.note?'<br>Note: <b>'+esc(o.note)+'</b>':'')+(o.updated_at?'<br>'+esc(fdt(o.updated_at)):'')+'</div>'+
         '<div class="row">'+(wa ? '<a class="btn wa sm" target="_blank" rel="noopener" href="https://wa.me/'+wa+'?text='+encodeURIComponent(o.status==='completed' ? 'Hi '+first+'! Your Al-Bayada order #'+o.id+' ('+o.service+') is ready. Enjoy! 🎉' : 'Hi '+first+', we couldn\'t deliver your order #'+o.id+' ('+o.service+'). '+usd(o.price_usd)+' is back on your Al-Bayada balance.')+'">💬 Tell customer</a>' : '')+
         '<button class="btn sm" type="button" data-oact="pending" data-oid="'+esc(o.id)+'">↶ Undo</button></div></div>';
     }
     return '<article class="dep ord '+esc(o.status)+'"><div>'+info+'</div>'+act+'</article>';
   }
-  $('oTabs').addEventListener('click', function(e){ var b=e.target.closest('button'); if(!b) return; oFilter=b.dataset.f; this.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', x===b) }); ordList(true) });
+  function setOFilter(f){ oFilter=f; $('oTabs').querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', x.dataset.f===f) }); ordList(true) }
+  $('oTabs').addEventListener('click', function(e){ var b=e.target.closest('button'); if(!b) return; setOFilter(b.dataset.f) });
   $('oq').addEventListener('input', function(){ ordList(true) });
   $('oList').addEventListener('click', async function(e){
     var cp = e.target.closest('[data-ocopy]');
     if(cp){ navigator.clipboard.writeText(cp.dataset.ocopy).then(function(){ toast('📋 Copied') }, function(){ toast('Select it and copy') }); return; }
+    var rm = e.target.closest('[data-remind],[data-rdone]');
+    if(rm){ var rid = Number(rm.dataset.remind || rm.dataset.rdone); var rr = await sb.rpc('admin_mark_reminded', { p_id: rid }); if(rr.error) return say('err', esc(rr.error.message)); if(rm.dataset.rdone) toast('✓ Marked as reminded'); loadOrders(); return; }
+    var ex = e.target.closest('[data-exp]');
+    if(ex){ var eo = orders.find(function(x){ return String(x.id)===ex.dataset.exp }); if(!eo) return;
+      var cur = eo.expires_at ? new Date(eo.expires_at).toLocaleDateString('en-CA',{timeZone:'Asia/Beirut'}) : '';
+      var nv = prompt('New end date for order #'+eo.id+' ('+eo.service+'), as YYYY-MM-DD:', cur); if(!nv) return;
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(nv.trim())) return toast('Use the format YYYY-MM-DD');
+      var er = await sb.rpc('admin_set_expiry', { p_id: eo.id, p_expires: nv.trim()+'T12:00:00+02:00' });
+      if(er.error) return say('err', esc(er.error.message)); toast('📅 End date changed'); loadOrders(); return; }
     var b = e.target.closest('[data-oact]'); if(!b) return;
     var id = b.dataset.oid, st = b.dataset.oact, o = orders.find(function(x){ return String(x.id)===id }); if(!o) return;
     var noteEl = document.getElementById('on'+id), note = noteEl ? noteEl.value.trim() : '';
@@ -724,6 +806,115 @@ var BUCKET = "deposit-proofs";
     toast(st==='completed' ? '✅ #'+id+' delivered' : st==='cancelled' ? '↩ #'+id+' cancelled and refunded' : st==='processing' ? '▶ Working on #'+id : 'Back to "To deliver"');
     await loadOrders(); loadUsers(true);
   });
+
+
+  /* renewals: delivered subscriptions ending in the next 7 days (or ended in the last 7), not renewed yet */
+  function daysTo(t){ return Math.ceil((new Date(t)-Date.now())/864e5) }
+  function isDue(o){
+    if(o.status!=='completed' || !o.expires_at) return false;
+    var d = daysTo(o.expires_at); if(d>7 || d<-7) return false;
+    return !orders.some(function(x){ return x.id!==o.id && x.user_id===o.user_id && x.service===o.service && x.status!=='cancelled' && new Date(x.created_at)>new Date(o.created_at) });
+  }
+  function renewDue(){ return orders.filter(isDue).sort(function(a,b){ return new Date(a.expires_at)-new Date(b.expires_at) }) }
+  function expChip(o){
+    var d = daysTo(o.expires_at), cls = d<0 ? ' over' : d<=7 ? '' : ' okk';
+    var t = d<0 ? 'ended '+(-d)+'d ago' : d===0 ? 'ends today' : d===1 ? 'ends tomorrow' : 'ends in '+d+'d';
+    return '<span class="exp-chip'+cls+'">⏰ '+esc(fdate(o.expires_at))+' · '+t+'</span>';
+  }
+
+  /* sales & profit (from orders; cancelled orders don't count) */
+  function sales(){
+    if(!$('kSToday')) return;
+    var today = bDay(Date.now()), month = today.slice(0,7);
+    var live = orders.filter(function(o){ return o.status!=='cancelled' });
+    var tD = live.filter(function(o){ return bDay(o.created_at)===today });
+    var tM = live.filter(function(o){ return bDay(o.created_at).slice(0,7)===month });
+    function sum(a){ return a.reduce(function(s,o){ return s+(Number(o.price_usd)||0) },0) }
+    $('kSToday').textContent = usd(sum(tD)); $('kSTodayN').textContent = tD.length ? tD.length+' order'+(tD.length>1?'s':'') : 'no orders yet';
+    $('kSMonth').textContent = usd(sum(tM)); $('kSMonthN').textContent = tM.length+' order'+(tM.length===1?'':'s')+' in '+new Date().toLocaleDateString('en-GB',{month:'long',timeZone:'Asia/Beirut'});
+    var withCost = tM.filter(function(o){ return costs[o.id]!=null }), profit = withCost.reduce(function(s,o){ return s+(Number(o.price_usd)||0)-costs[o.id] },0);
+    if(catalogErr){ $('kProfit').textContent = '–'; $('kProfitN').textContent = 'run the upgrade SQL'; }
+    else if(!withCost.length){ $('kProfit').textContent = '–'; $('kProfitN').textContent = tM.length ? 'add your costs in Prices' : 'no sales yet'; }
+    else { $('kProfit').textContent = usd(profit); $('kProfitN').textContent = withCost.length===tM.length ? 'on all '+tM.length+' orders' : 'on '+withCost.length+' of '+tM.length+' orders (rest have no cost)'; }
+    var open = orders.filter(function(o){ return o.status==='pending'||o.status==='processing' }).length, due = renewDue();
+    $('kDeliver').textContent = open; $('kRenewN').textContent = due.length ? '⏰ '+due.length+' to renew soon' : '';
+    // top sellers this month
+    var by = {}; tM.forEach(function(o){ var k=o.service; by[k]=by[k]||{n:k,v:0,c:0}; by[k].v+=Number(o.price_usd)||0; by[k].c++ });
+    var top = Object.keys(by).map(function(k){ return by[k] }).sort(function(a,b){ return b.v-a.v }).slice(0,5), mx = top.length ? top[0].v : 1;
+    $('top5').innerHTML = top.length ? top.map(function(t){ return '<div class="t"><b>'+esc(t.n)+'</b><span>'+usd(t.v)+' · '+t.c+' order'+(t.c>1?'s':'')+'</span><i style="--w:'+Math.max(4,t.v/mx*100)+'%"></i></div>' }).join('')
+      : '<p class="empty"><span class="e">🛒</span>No sales this month yet.</p>';
+    $('renewFeed').innerHTML = due.length ? due.slice(0,5).map(function(o){
+      var u = whoOf(o.user_id);
+      return '<button class="fi" type="button" data-go="orders" data-of="renew"><span class="dot" style="background:#ffc24b1f">⏰</span><div><b>'+esc(nameOf(u)||'Customer')+' · '+esc(o.service)+'</b><span>'+expChip(o)+'</span></div><span class="amt">'+usd(o.price_usd)+'</span></button>';
+    }).join('') : '<p class="empty"><span class="e">✨</span>No subscriptions ending this week.'+(orders.length && !('expires_at' in orders[0]) ? '<br>Run <b>sql/upgrade-renewals-prices.sql</b> in Supabase to switch renewals on.' : '')+'</p>';
+  }
+  $('chartSeg').addEventListener('click', function(e){ var b = e.target.closest('button'); if(!b) return; chartMode = b.dataset.c; this.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', x===b) }); overview() });
+
+  /* prices: the database price list (catalog) with your private cost */
+  async function loadCatalog(){
+    var r = await sb.rpc('admin_catalog'), c = await sb.rpc('admin_order_costs');
+    if(r.error){ catalogErr = r.error; catalog = []; }
+    else { catalogErr = null; catalog = r.data || []; }
+    costs = {}; (c.data||[]).forEach(function(x){ costs[x.order_id] = Number(x.cost_usd) });
+    prices(); sales();
+  }
+  function num(v){ v = String(v==null?'':v).trim().replace(',','.').replace('$',''); if(v==='') return null; var n = Number(v); return isFinite(n) ? Math.round(n*100)/100 : NaN }
+  function cur(p){ var e = pEdits[p.item_key] || {}; return { price: 'price' in e ? e.price : Number(p.price_usd), cost: 'cost' in e ? e.cost : (p.cost_usd==null ? null : Number(p.cost_usd)), active: 'active' in e ? e.active : p.active } }
+  function prices(){
+    if(!$('pBody')) return;
+    if(catalogErr){
+      $('pSetup').innerHTML = '<div class="card setup" style="margin-bottom:14px"><h2>🧩 One setup step</h2><p class="muted">To edit prices from here, run <b>sql/upgrade-renewals-prices.sql</b> in Supabase → SQL Editor once, then refresh this page.</p></div>';
+      $('pBody').innerHTML = ''; return;
+    }
+    $('pSetup').innerHTML = '';
+    if(!catalog){ return; }
+    var cats = ['All'].concat(catalog.map(function(p){ return p.category||'Other' }).filter(function(v,i,a){ return a.indexOf(v)===i }));
+    $('pTabs').innerHTML = cats.map(function(c){ return '<button type="button" data-pc="'+esc(c)+'" aria-pressed="'+(c===pCat)+'">'+esc(c)+'</button>' }).join('');
+    var q = $('pq').value.trim().toLowerCase(), last = null, h = '';
+    catalog.forEach(function(p){
+      if(pCat!=='All' && (p.category||'Other')!==pCat) return;
+      if(q && (p.service+' '+p.label).toLowerCase().indexOf(q)<0) return;
+      if(p.service!==last){ h += '<tr class="svc"><td colspan="5">'+esc(p.service)+'<small>'+esc(p.category||'')+'</small></td></tr>'; last = p.service; }
+      var c = cur(p), pf = (c.cost!=null && !isNaN(c.cost) && !isNaN(c.price)) ? c.price - c.cost : null;
+      h += '<tr data-k="'+esc(p.item_key)+'" class="'+(pEdits[p.item_key]?'chg ':'')+(c.active?'':'off')+'"><td>'+esc(p.label)+'</td>'+
+        '<td><input class="num" data-f="price" inputmode="decimal" value="'+esc(isNaN(c.price)?'':c.price.toFixed(2))+'" aria-label="Price of '+esc(p.service+', '+p.label)+'"></td>'+
+        '<td><input class="num" data-f="cost" inputmode="decimal" placeholder="—" value="'+esc(c.cost==null||isNaN(c.cost)?'':c.cost.toFixed(2))+'" aria-label="Your cost of '+esc(p.service+', '+p.label)+'"></td>'+
+        '<td class="pf'+(pf==null?'':pf<0?' neg':' pos')+'">'+(pf==null?'<span class="muted">—</span>':usd(pf)+(c.price>0?' <span class="muted" style="font-weight:600">'+Math.round(pf/c.price*100)+'%</span>':''))+'</td>'+
+        '<td><label class="sw"><input type="checkbox" data-f="active"'+(c.active?' checked':'')+' aria-label="'+esc(p.service+', '+p.label)+' on sale"><i></i></label></td></tr>';
+    });
+    $('pBody').innerHTML = h || '<tr><td colspan="5" class="empty">'+(catalog.length ? 'No plans match.' : 'The price list is empty. Run sql/catalog.sql in Supabase.')+'</td></tr>';
+    var n = Object.keys(pEdits).length; $('pSave').hidden = !n; $('pSaveT').textContent = n+' change'+(n>1?'s':'')+' not saved yet';
+  }
+  function pEdit(tr, field, val){
+    var k = tr.dataset.k, p = catalog.find(function(x){ return x.item_key===k }); if(!p) return;
+    var e = pEdits[k] || {}; e[field] = val;
+    var orig = { price:Number(p.price_usd), cost:p.cost_usd==null?null:Number(p.cost_usd), active:p.active };
+    Object.keys(e).forEach(function(f){ if(e[f]===orig[f]) delete e[f] });
+    if(Object.keys(e).length) pEdits[k] = e; else delete pEdits[k];
+  }
+  $('pBody').addEventListener('change', function(e){
+    var i = e.target, tr = i.closest('tr[data-k]'); if(!tr) return;
+    if(i.dataset.f==='active') pEdit(tr, 'active', i.checked);
+    else { var v = num(i.value); if(isNaN(v) || (i.dataset.f==='price' && !(v>0))){ toast(i.dataset.f==='price' ? 'Price must be a number above 0' : 'Cost must be a number'); prices(); return; } pEdit(tr, i.dataset.f, v); }
+    prices();
+  });
+  $('pTabs').addEventListener('click', function(e){ var b = e.target.closest('[data-pc]'); if(!b) return; pCat = b.dataset.pc; prices() });
+  $('pq').addEventListener('input', prices);
+  $('pUndo').onclick = function(){ pEdits = {}; prices() };
+  $('pGo').onclick = async function(){
+    var keys = Object.keys(pEdits); if(!keys.length) return;
+    var b = this; b.disabled = true; b.textContent = 'Saving…';
+    var bad = 0;
+    for(var i=0;i<keys.length;i++){
+      var p = catalog.find(function(x){ return x.item_key===keys[i] }), c = cur(p);
+      var r = await sb.rpc('admin_set_catalog', { p_key:p.item_key, p_price:c.price, p_cost:c.cost, p_active:c.active });
+      if(r.error){ bad++; say('err','Could not save '+esc(p.service+', '+p.label)+': '+esc(r.error.message)); } else delete pEdits[keys[i]];
+    }
+    b.disabled = false; b.textContent = 'Save changes';
+    if(!bad){ say('',''); toast('✅ Prices saved. The website shows them now.'); }
+    await loadCatalog();
+  };
+  window.addEventListener('beforeunload', function(e){ if(Object.keys(pEdits).length){ e.preventDefault(); e.returnValue = '' } });
 
   /* customers */
   var SETUP_SQL = "create or replace function public.admin_users()\nreturns table (id uuid, email text, full_name text, phone text, provider text, avatar_url text, created_at timestamptz, last_sign_in_at timestamptz, email_confirmed boolean, balance numeric, deposits_count int, pending_count int, orders_count int)\nlanguage plpgsql stable security definer set search_path = public, auth as $$\n#variable_conflict use_column\nbegin\n  if not public.is_admin() then raise exception 'Not allowed.'; end if;\n  return query\n  select u.id, u.email::text,\n    coalesce(nullif(u.raw_user_meta_data->>'full_name',''), nullif(u.raw_user_meta_data->>'name','')),\n    nullif(u.raw_user_meta_data->>'phone',''),\n    coalesce(u.raw_app_meta_data->>'provider', 'email'),\n    coalesce(u.raw_user_meta_data->>'avatar_url', u.raw_user_meta_data->>'picture'),\n    u.created_at, u.last_sign_in_at, u.email_confirmed_at is not null,\n    coalesce((select sum(d.credited_usd) from public.deposits d where d.user_id = u.id and d.status = 'approved'), 0)\n      - coalesce((select sum(o.price_usd) from public.orders o where o.user_id = u.id and o.paid_from_balance and o.status <> 'cancelled'), 0),\n    (select count(*)::int from public.deposits d where d.user_id = u.id),\n    (select count(*)::int from public.deposits d where d.user_id = u.id and d.status = 'pending'),\n    (select count(*)::int from public.orders o where o.user_id = u.id)\n  from auth.users u\n  order by u.created_at desc;\nend $$;\nrevoke execute on function public.admin_users() from public, anon;\ngrant execute on function public.admin_users() to authenticated;\n\nselect count(*) as customers_found from auth.users;";

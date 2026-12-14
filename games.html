@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><script src="i18n.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Al-Bayada Games</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -444,6 +444,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
   document.getElementById('ticker').innerHTML=tk+tk;
 
   render();
+  if(window.ABOrder&&ABOrder.live)ABOrder.live('games',function(){return GAMES},render);
 })();
 </script>
 <script src="account-menu.js" defer></script>

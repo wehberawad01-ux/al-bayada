@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><script src="i18n.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>My orders · Al-Bayada</title>
 <meta name="description" content="Your Al-Bayada orders and their status.">
@@ -49,6 +49,20 @@ dialog::backdrop{background:#000c}
 dialog img{display:block;max-width:100%;max-height:80vh;margin:auto}
 dialog .bar{display:flex;justify-content:flex-end;padding:8px}
 [hidden]{display:none!important}
+.exp{grid-column:2/-1;display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:-4px;padding:10px 12px;border-radius:12px;background:#0f1424;border:1px solid var(--line);font-size:.9rem;color:var(--muted)}
+.exp b{color:var(--fg)}
+.exp.soon{border-color:#ffc24b66;background:#1f1a0c;color:#e9dcc0}.exp.soon b{color:#ffcf4d}
+.exp.over{border-color:#ff5a6e55;background:#1f0d12;color:#ffc0c8}.exp.over b{color:var(--red)}
+.exp .btn{margin-inline-start:auto;padding:8px 14px;font-size:.9rem}
+.btn.renew{background:#ffcf4d;border-color:#ffcf4d;color:#2a1d00}
+.btn.renew:hover{background:#ffdb7a}
+.row.hl{outline:2px solid #ffcf4d;outline-offset:2px}
+.rnw{border:1px solid var(--line);border-radius:18px;background:#0e1222;color:var(--fg);padding:22px;max-width:min(94vw,420px)}
+.rnw h2{font-size:1.2rem}.rnw p{color:var(--muted);margin-top:8px}
+.rnw .sum{display:flex;justify-content:space-between;margin-top:14px;padding:12px 14px;border-radius:12px;background:#151a2e;font-weight:700}
+.rnw .acts{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}.rnw .acts .btn{flex:1}
+.rnw .msg{margin-top:12px;padding:10px 12px;border-radius:10px;background:#ff5a6e1f;color:#ffc0c8;font-size:.92rem}
+.rnw .msg.ok{background:#25d3a01f;color:#a6f3d9}
 @media (max-width:560px){.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:1/-1}.row{grid-template-columns:auto 1fr;}.row .amt{grid-column:2;text-align:left}.ic{width:40px;height:40px}}
 
 </style>
@@ -81,7 +95,23 @@ var LOGIN_BOX = function(next, what){ return emptyBox('🔒','Log in to see your
   var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY), rows = [], f = 'all';
   var out = document.getElementById('out');
   var LABEL = {pending:'Received', processing:'In progress', completed:'Delivered', cancelled:'Cancelled'};
+  var PAGE = {streaming:'streaming.html', music:'music.html', ai:'ai-education.html', games:'games.html'};
   var NONE = emptyBox('🛍️','No orders yet','When you order a service, it shows up here with its status: received, in progress, delivered.','<a class="btn main" href="index.html">Browse services</a><a class="btn" href="deposit.html">Add balance</a>');
+  function usd(v){ return '$'+(Number(v)||0).toFixed(2) }
+  function day(t){ return new Date(t).toLocaleDateString('en-GB',{timeZone:'Asia/Beirut',day:'numeric',month:'short',year:'numeric'}) }
+  function daysLeft(t){ return Math.ceil((new Date(t) - Date.now()) / 864e5) }
+  function renewedLater(r){ return rows.some(function(x){ return x.id!==r.id && x.status!=='cancelled' && x.service===r.service && new Date(x.created_at) > new Date(r.created_at) }) }
+  function expiry(r){
+    if(r.status!=='completed' || !r.expires_at) return '';
+    var d = daysLeft(r.expires_at), done = renewedLater(r);
+    var cls = done ? '' : d < 0 ? ' over' : d <= 5 ? ' soon' : '';
+    var txt = d < 0 ? 'Ended on <b>'+esc(day(r.expires_at))+'</b>'
+      : d === 0 ? '<b>Ends today</b>'
+      : 'Active until <b>'+esc(day(r.expires_at))+'</b> · '+d+' day'+(d===1?'':'s')+' left';
+    if(done) txt += ' · renewed ✓';
+    var btn = (!done && r.item_key && d <= 10) ? '<button type="button" class="btn renew" data-renew="'+r.id+'">⟳ Renew</button>' : '';
+    return '<div class="exp'+cls+'">⏰ <span>'+txt+'</span>'+btn+'</div>';
+  }
   function render(){
     var done = rows.filter(function(r){ return r.status==='completed' }).length;
     var open = rows.filter(function(r){ return r.status==='pending'||r.status==='processing' }).length;
@@ -94,21 +124,79 @@ var LOGIN_BOX = function(next, what){ return emptyBox('🔒','Log in to see your
       '<div class="chips" role="group" aria-label="Filter">'+[['all','All'],['open','In progress'],['completed','Delivered'],['cancelled','Cancelled']].map(function(x){
         return '<button type="button" data-f="'+x[0]+'" aria-pressed="'+(f===x[0])+'">'+x[1]+'</button>' }).join('')+'</div>'+
       '<div class="list">'+(list.length ? list.map(function(r){
-        return '<div class="card row"><div class="ic" aria-hidden="true">🛍️</div>'+
+        return '<div class="card row" id="o'+r.id+'"><div class="ic" aria-hidden="true">🛍️</div>'+
           '<div><div class="t">'+esc(r.service)+'</div><div class="m">Order #'+r.id+(r.details?' · '+esc(r.details):'')+' · '+esc(fmtDate(r.created_at))+'</div></div>'+
           '<div class="amt">$'+(Number(r.price_usd)||0).toFixed(2)+'<br><span class="st '+r.status+'">'+(LABEL[r.status]||esc(r.status))+'</span></div>'+
           (r.note ? '<div class="note" style="color:var(--muted)">'+esc(r.note)+'</div>' : '')+
+          expiry(r)+
           '</div>' }).join('') : '<div class="card empty"><p>Nothing here.</p></div>')+'</div>';
   }
-  out.addEventListener('click', function(e){ var c = e.target.closest('[data-f]'); if(c){ f = c.dataset.f; render(); } });
-  (async function(){
-    var s = await sb.auth.getSession(); var u = s.data.session && s.data.session.user;
-    if(!u){ out.innerHTML = LOGIN_BOX('my-orders.html','orders'); return; }
-    var r = await sb.from('orders').select('id,service,details,price_usd,status,note,created_at').order('created_at',{ascending:false}).limit(200);
+  out.addEventListener('click', function(e){
+    var c = e.target.closest('[data-f]'); if(c){ f = c.dataset.f; render(); return }
+    var b = e.target.closest('[data-renew]'); if(b) renew(Number(b.dataset.renew));
+  });
+
+  /* renew: order the same plan again, paid from the balance */
+  var dlg = document.createElement('dialog'); dlg.className = 'rnw'; document.body.appendChild(dlg);
+  dlg.addEventListener('click', function(e){ if(e.target===dlg) dlg.close() });
+  async function renew(id){
+    var r = rows.filter(function(x){ return x.id===id })[0]; if(!r) return;
+    var plan = String(r.details||''); if(r.customer_input) plan = plan.replace(' · '+r.customer_input,'');
+    var back = PAGE[String(r.item_key||'').split('|')[0]] || 'index.html';
+    dlg.innerHTML = '<h2>Renew '+esc(r.service)+'</h2><p>Checking the price…</p>';
+    dlg.showModal();
+    var c = await fetch(SUPABASE_URL+'/rest/v1/catalog?select=price_usd,active&item_key=eq.'+encodeURIComponent(r.item_key),{headers:{apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+SUPABASE_ANON_KEY}}).then(function(x){ return x.ok ? x.json() : null }).catch(function(){ return null });
+    if(!c){
+      dlg.innerHTML = '<h2>Renew '+esc(r.service)+'</h2><p>We couldn\'t check the price right now. Check your internet and try again.</p><div class="acts"><button type="button" class="btn" data-x>Close</button></div>';
+      dlg.querySelector('[data-x]').onclick = function(){ dlg.close() }; return;
+    }
+    var item = c[0];
+    if(!item || !item.active){
+      dlg.innerHTML = '<h2>Renew '+esc(r.service)+'</h2><p>This exact plan isn\'t on sale anymore. Pick a new plan for '+esc(r.service)+'.</p>'+
+        '<div class="acts"><a class="btn main" href="'+back+'">See '+esc(r.service)+' plans</a><button type="button" class="btn" data-x>Close</button></div>';
+      dlg.querySelector('[data-x]').onclick = function(){ dlg.close() }; return;
+    }
+    var b = await sb.rpc('my_balance'), bal = b.error ? null : Number(b.data)||0, price = Number(item.price_usd);
+    var enough = bal === null || bal >= price;
+    dlg.innerHTML = '<h2>Renew '+esc(r.service)+'</h2><p>'+esc(plan)+(r.customer_input ? '<br>'+esc(r.customer_input) : '')+'</p>'+
+      '<div class="sum"><span>Price</span><span>'+usd(price)+'</span></div>'+
+      (bal !== null ? '<div class="sum" style="margin-top:6px;font-weight:600"><span>Your balance</span><span>'+usd(bal)+'</span></div>' : '')+
+      '<div class="msg" id="rMsg" hidden></div>'+
+      '<div class="acts">'+(enough ? '<button type="button" class="btn main" id="rPay">Pay '+usd(price)+' from balance</button>' : '<a class="btn main" href="deposit.html">Add balance</a>')+
+      '<button type="button" class="btn" data-x>Cancel</button></div>';
+    dlg.querySelector('[data-x]').onclick = function(){ dlg.close() };
+    var pay = document.getElementById('rPay');
+    if(pay) pay.onclick = async function(){
+      pay.disabled = true; pay.textContent = 'Placing order…';
+      var res = await sb.rpc('place_order', { p_item: r.item_key, p_input: r.customer_input || null });
+      var m = document.getElementById('rMsg');
+      if(res.error){
+        var t = res.error.message||'';
+        m.textContent = /insufficient_balance/.test(t) ? 'Your balance is too low for this plan. Add balance, then renew.' : /item_unavailable/.test(t) ? 'This plan just changed. Open the '+r.service+' page and pick it again.' : 'The order didn\'t go through. Nothing was taken from your balance. Try again.';
+        m.className = 'msg'; m.hidden = false; pay.disabled = false; pay.textContent = 'Pay '+usd(price)+' from balance'; return;
+      }
+      if(window.ABMenu && ABMenu.refresh) ABMenu.refresh();
+      dlg.innerHTML = '<h2>Renewed ✓</h2><p>Order #'+esc(res.data && res.data.id)+' placed. '+usd(price)+' was taken from your balance. We\'ll get it ready and you\'ll see it here.</p><div class="acts"><button type="button" class="btn main" data-x>OK</button></div>';
+      dlg.querySelector('[data-x]').onclick = function(){ dlg.close() };
+      load();
+    };
+  }
+
+  async function load(){
+    var cols = 'id,service,details,price_usd,status,note,created_at';
+    var r = await sb.from('orders').select(cols+',item_key,customer_input,expires_at').order('created_at',{ascending:false}).limit(200);
+    if(r.error) r = await sb.from('orders').select(cols).order('created_at',{ascending:false}).limit(200); // before the renewals upgrade
     if(r.error && !missing(r.error)){ out.innerHTML = emptyBox('⚠️','Could not load your orders','Check your internet and refresh the page.',''); return; }
     rows = r.data || [];
     if(!rows.length){ out.innerHTML = NONE; return; }
     render();
+    var m = /^#renew-(\d+)$/.exec(location.hash);
+    if(m){ var el = document.getElementById('o'+m[1]); if(el){ el.classList.add('hl'); el.scrollIntoView({block:'center'}); history.replaceState(null,'',location.pathname); renew(Number(m[1])) } }
+  }
+  (async function(){
+    var s = await sb.auth.getSession(); var u = s.data.session && s.data.session.user;
+    if(!u){ out.innerHTML = LOGIN_BOX('my-orders.html','orders'); return; }
+    load();
   })();
 })();
 </script>
