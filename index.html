@@ -117,9 +117,79 @@ nav a{color:inherit;text-decoration:none}
 @media (prefers-reduced-motion:reduce){.cat{transition:none}.cat:hover{transform:none}}
 @media (prefers-reduced-motion:reduce){.deco{animation:none}.slide{transition:opacity .3s}}
 </style><style>header{flex-wrap:wrap}header .sitenav{display:flex;flex-wrap:nowrap!important;gap:18px;overflow-x:auto;min-width:0;max-width:100%;white-space:nowrap;scrollbar-width:none;font-size:.9rem;color:#b9b9c6}header .sitenav::-webkit-scrollbar{display:none}header .sitenav a{flex:none;color:inherit;text-decoration:none;padding-block:4px}header .sitenav a:hover,header .sitenav a:focus-visible{color:#fff}header .sitenav a[aria-current]{color:#fff;font-weight:700;box-shadow:inset 0 -2px #25d3a0}@media (max-width:1000px){header .sitenav{width:100%}}</style><style>.s-netflix .brand{color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.85),0 0 34px #e50914cc}.s-netflix .quote,.s-netflix .sub{text-shadow:0 1px 10px rgba(0,0,0,.8)}@media (max-width:700px){.s-netflix .scene{opacity:.38}}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style id="retro">
+/* Retro neon look, same system as the Login and Add balance pages: synthwave sun + moving grid floor, CRT scanlines,
+   pixel font for headlines and short labels, Rajdhani for reading text. Slide photos and colours stay as they were. */
+:root{--bg:#07050f;--panel:rgba(14,10,30,.78);--line:#2a2350;--fg:#f4f1ff;--muted:#a9a3c9;
+  --cyan:#22f0ff;--pink:#ff2bd6;--lime:#3dff7a;--yellow:#ffe14d;
+  --pixel:'Press Start 2P','Courier New',monospace;--body:'Rajdhani','Segoe UI',system-ui,sans-serif}
+body{background:var(--bg);color:var(--fg);font:500 1.05rem/1.45 var(--body);overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(ellipse 80% 55% at 50% 38%,#3a0d5c 0,#170a33 45%,var(--bg) 75%)}
+.stars{position:absolute;inset:0 0 45% 0;background-image:
+  radial-gradient(1px 1px at 12% 20%,#fff9 50%,transparent 51%),radial-gradient(1px 1px at 33% 8%,#fff7 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 58% 26%,#fffa 50%,transparent 51%),radial-gradient(1px 1px at 77% 12%,#fff8 50%,transparent 51%),
+  radial-gradient(1px 1px at 90% 30%,#fff6 50%,transparent 51%),radial-gradient(1.5px 1.5px at 22% 38%,#fff6 50%,transparent 51%),
+  radial-gradient(1px 1px at 46% 44%,#fff5 50%,transparent 51%),radial-gradient(1px 1px at 68% 40%,#fff7 50%,transparent 51%);
+  animation:twinkle 4s ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:.45}}
+.sun{position:absolute;left:50%;top:62%;width:min(46vw,440px);aspect-ratio:1;transform:translate(-50%,-100%);border-radius:50%;
+  background:linear-gradient(#ffe14d 0,#ff8a3d 40%,#ff2bd6 85%);filter:drop-shadow(0 0 60px #ff2bd699);
+  -webkit-mask:repeating-linear-gradient(#000 0 14px,transparent 14px 20px) bottom/100% 55% no-repeat,linear-gradient(#000,#000) top/100% 45% no-repeat;
+          mask:repeating-linear-gradient(#000 0 14px,transparent 14px 20px) bottom/100% 55% no-repeat,linear-gradient(#000,#000) top/100% 45% no-repeat;
+  opacity:.5}
+.floor{position:absolute;left:-50%;width:200%;top:62%;height:70%;transform:perspective(220px) rotateX(64deg);transform-origin:top center;
+  background:linear-gradient(transparent 0 calc(100% - 2px),#ff2bd6cc 0) 0 0/100% 44px,
+             linear-gradient(90deg,transparent 0 calc(100% - 2px),#ff2bd6cc 0) 50% 0/64px 100%;
+  -webkit-mask:linear-gradient(transparent,#000 25%);mask:linear-gradient(transparent,#000 25%);animation:grid 1.2s linear infinite}
+@keyframes grid{to{background-position:0 44px,50% 0}}
+.scan{position:fixed;inset:0;pointer-events:none;z-index:50;background:repeating-linear-gradient(transparent 0 2px,rgba(0,0,0,.22) 2px 3px);mix-blend-mode:multiply}
+
+header{max-width:1320px;margin:0 auto}
+.logo{font:800 1.45rem var(--body);letter-spacing:.5px}
+.logo span{color:var(--lime);text-shadow:0 0 12px #3dff7a99}
+
+/* hero: neon frame around the slides */
+.hero{border-radius:20px;box-shadow:0 0 0 2px #ff2bd6,0 0 26px #ff2bd677,0 0 80px #22f0ff2a}
+.tag{font:.58rem/1.4 var(--pixel);letter-spacing:1px;padding:9px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.25)}
+.slide .brand{font-family:var(--pixel);font-weight:400;font-size:clamp(1.45rem,5.2vw,3.5rem);line-height:1.25;letter-spacing:2px;color:#fff;margin-bottom:20px}
+.s-netflix .brand{color:#fff;text-shadow:0 0 6px #fff,0 0 18px #e50914,0 0 42px #e50914,4px 4px 0 #5a0006}
+.s-music .brand{text-shadow:0 0 6px #fff,0 0 18px #ffd600,0 0 42px #ffd600,4px 4px 0 #5a4400}
+.s-ai .brand{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#fff;text-shadow:0 0 6px #fff,0 0 18px #5fd6ff,0 0 42px #5fd6ff,4px 4px 0 #063a52}
+.s-games .brand{text-shadow:0 0 6px #fff,0 0 18px #3dff7a,0 0 42px #3dff7a,4px 4px 0 #04210f}
+.s-gift .brand{text-shadow:0 0 6px #fff,0 0 18px #c084fc,0 0 42px #c084fc,4px 4px 0 #2a0b52}
+.quote{font-weight:600;font-size:clamp(1.15rem,2.6vw,1.75rem)}
+.sub{font-weight:600;font-size:1.05rem}
+.cta{font:.66rem/1.4 var(--pixel);letter-spacing:1px;padding:15px 20px;border-radius:10px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.3),0 0 20px rgba(255,255,255,.18)}
+.s-netflix .cta{box-shadow:inset 0 -4px 0 #7a0008,0 0 22px #e50914aa}
+.arrow{border-radius:10px;background:rgba(7,5,15,.65);border:1px solid var(--line)}
+.arrow:hover{border-color:var(--cyan);box-shadow:0 0 12px #22f0ff55}
+.bar{background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+.dots button{border-radius:2px;background:#3a3360}
+.dots button.on{background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+
+/* services */
+.services h2{font:clamp(1.15rem,3.4vw,2.1rem)/1.4 var(--pixel);letter-spacing:2px;color:#fff;
+  text-shadow:0 0 6px #fff,0 0 18px var(--cyan),0 0 42px var(--cyan),4px 4px 0 var(--pink)}
+.services h2 span{color:#fff;text-shadow:0 0 6px #fff,0 0 18px var(--pink),0 0 42px var(--pink),4px 4px 0 #3b0a5c}
+.services .lead{color:var(--cyan);font-weight:600;font-size:1.15rem;margin:14px 0 30px}
+.cat{background:var(--panel);border:1px solid var(--line);border-radius:16px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.cat:hover,.cat:focus-visible{box-shadow:0 0 0 1px var(--c),0 0 26px -4px var(--c)}
+.cat h3{font:700 1.3rem/1.2 var(--body)}
+.cat p{font-size:1rem;color:var(--muted)}
+.cat .go{font:.55rem/1.4 var(--pixel);letter-spacing:1px}
+.ico{border-radius:12px}
+.wacomm{background:var(--panel);border:1px solid #25d36677;border-radius:16px;backdrop-filter:blur(6px)}
+.wacomm-txt b{font:700 1.25rem var(--body)}
+.wacomm-txt small{color:var(--muted);font-size:1rem}
+.wacomm-go{font:.6rem/1.4 var(--pixel);letter-spacing:1px;border-radius:10px;box-shadow:inset 0 -4px 0 #0b7a3a,0 0 18px #25d36688}
+@media (prefers-reduced-motion:reduce){.stars,.floor{animation:none}}
+</style>
 <style id="abm-btn">/* menu button: same rules as account-menu.js, here so it looks right before the script loads */.abm-burger{position:relative;display:inline-block;width:44px;height:44px;flex:none;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);cursor:pointer;padding:0;vertical-align:middle;-webkit-tap-highlight-color:transparent}.abm-burger:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.26)}.abm-burger span,.abm-burger span::before,.abm-burger span::after{position:absolute;left:12px;height:2px;border-radius:2px;background:#fff;transition:width .25s ease}.abm-burger span{top:21px;width:20px}.abm-burger span::before,.abm-burger span::after{content:"";left:0}.abm-burger span::before{top:-6px;width:20px}.abm-burger span::after{top:6px;width:11px;background:#25d3a0}.abm-burger:hover span::after,.abm-burger[aria-expanded="true"] span::after{width:20px}.abm-burger:focus-visible{outline:2px solid #25d3a0;outline-offset:2px}@media (prefers-reduced-motion:reduce){.abm-burger span::after{transition:none}}</style>
 </head>
 <body>
+<div class="bg" aria-hidden="true"><div class="stars"></div><div class="sun"></div><div class="floor"></div></div>
+<div class="scan" aria-hidden="true"></div>
 <header>
   <div style="display:flex;align-items:center;gap:12px"><button type="button" class="abm-burger" data-ab-menu aria-label="Open account menu"><span></span></button>
   <a class="logo" href="index.html" style="color:inherit;text-decoration:none">Al-<span>Bayada</span></a></div>

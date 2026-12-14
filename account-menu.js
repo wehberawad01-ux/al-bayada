@@ -6,6 +6,7 @@
   var SUPABASE_URL = "https://omurffwapvyetkecisgt.supabase.co";
   var SUPABASE_ANON_KEY = "sb_publishable_uWOJv4_lNj_grVI01JI3cA_axTTI90o";
   var WA = "96171799990";
+  var GROUP = "https://chat.whatsapp.com/ChLJhR46OD8Hm18FhZlVvU"; // WhatsApp community invite link
 
   /* palette: page #0b0b10 · raised #14141d · line #23232f · mint card #25d3a0 · card ink #04261c · muted #b9b9c6 */
   var css = [
@@ -108,6 +109,27 @@
 '.abm-adm{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:999;display:flex;align-items:center;gap:8px;padding:11px 16px;border-radius:99px;background:linear-gradient(135deg,#ff8a3d,#ff2bd6);color:#fff;font:800 .92rem "Segoe UI",system-ui,Arial,sans-serif;text-decoration:none;box-shadow:0 8px 26px rgba(255,43,214,.4);border:2px solid rgba(255,255,255,.25);transition:transform .2s}',
 '.abm-adm:hover{transform:translateY(-3px)}',
 '.abm-adm:focus-visible{outline:2px solid #fff;outline-offset:3px}',
+/* WhatsApp group invite, shown like a phone notification when someone enters the site */
+'.abn{position:fixed;z-index:990;top:max(76px,calc(env(safe-area-inset-top,0px) + 70px));right:max(16px,env(safe-area-inset-right,0px));width:min(360px,calc(100vw - 24px));',
+' display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;align-items:start;padding:14px 12px 14px 14px;border-radius:18px;',
+' background:rgba(20,20,29,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid #2c2c3a;box-shadow:0 18px 40px -10px rgba(0,0,0,.7);',
+' color:#fff;font:400 15px/1.35 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;transform:translateY(-14px) scale(.98);opacity:0;visibility:hidden;transition:transform .45s cubic-bezier(.2,.9,.25,1.2),opacity .3s,visibility .3s}',
+'.abn.on{transform:none;opacity:1;visibility:visible}',
+'.abn *{box-sizing:border-box;margin:0}',
+'.abn-ic{grid-row:span 2;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#25d366;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}',
+'.abn-ic svg{width:24px;height:24px;fill:#fff}',
+'.abn-top{display:flex;align-items:baseline;gap:8px;min-width:0}',
+'.abn-top b{font-size:.95rem;font-weight:700}',
+'.abn-top small{color:#8d8d9c;font-size:.78rem}',
+'.abn-x{grid-row:span 2;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:0;background:#262634;color:#b9b9c6;cursor:pointer;padding:0}',
+'.abn-x:hover{background:#34344a;color:#fff}',
+'.abn-x svg{width:14px;height:14px;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;fill:none}',
+'.abn-msg{grid-column:2;color:#c9c9d6;font-size:.9rem}',
+'.abn-go{grid-column:2;justify-self:start;margin-top:8px;padding:8px 14px;border-radius:99px;background:#25d366;color:#04210f;font-weight:800;font-size:.88rem;text-decoration:none}',
+'.abn-go:hover{background:#3be37a}',
+'.abn a:focus-visible,.abn button:focus-visible{outline:2px solid #25d366;outline-offset:2px}',
+'@media (max-width:520px){.abn{left:12px;right:12px;width:auto;top:max(70px,calc(env(safe-area-inset-top,0px) + 64px))}}',
+'@media (prefers-reduced-motion:reduce){.abn{transition:opacity .2s,visibility .2s;transform:none}}',
 '@media (prefers-reduced-motion:reduce){.abm,.abm-ov,.abm-burger span::after{transition:none}.abm.on .abm-card,.abm .abm-card.again{animation:none}}'
   ].join('\n');
 
@@ -351,8 +373,39 @@
     var el = document.getElementById('abBalV'); if(el) el.textContent = money(shownBal);
   }
 
+  // WhatsApp group invite: once per visit, a few seconds after the page opens. X hides it for 7 days, joining for 60.
+  var WAK = 'ab_wa_invite_until';
+  function invite(){
+    if(page()==='community.html' || page()==='admin-deposits.html') return;
+    try{
+      if(sessionStorage.getItem('ab_wa_invite_seen')) return;
+      if(Number(localStorage.getItem(WAK)||0) > Date.now()) return;
+    }catch(e){}
+    setTimeout(function(){
+      if(document.getElementById('abInvite')) return;
+      var n = document.createElement('div');
+      n.className = 'abn'; n.id = 'abInvite'; n.setAttribute('role','status'); n.setAttribute('aria-label','WhatsApp group invite');
+      n.innerHTML =
+        '<span class="abn-ic">'+ICON.wa+'</span>'+
+        '<p class="abn-top"><b>Join the Bayada Gang</b><small>now</small></p>'+
+        '<button type="button" class="abn-x" aria-label="Close">'+ICON.x+'</button>'+
+        '<p class="abn-msg">Offers, discounts and weekly challenge winners, straight to your WhatsApp. Your number stays private.</p>'+
+        '<a class="abn-go" href="'+GROUP+'" target="_blank" rel="noopener">Join the group</a>';
+      document.body.appendChild(n);
+      try{ sessionStorage.setItem('ab_wa_invite_seen','1') }catch(e){}
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){ n.classList.add('on') }) });
+      function hide(days){
+        try{ localStorage.setItem(WAK, String(Date.now() + days*864e5)) }catch(e){}
+        n.classList.remove('on'); setTimeout(function(){ n.remove() }, 450);
+      }
+      n.querySelector('.abn-x').onclick = function(){ hide(7) };
+      n.querySelector('.abn-go').addEventListener('click', function(){ hide(60) });
+    }, 2500);
+  }
+
   function init(){
     build();
+    invite();
     var u = cached(); if(u) showUser(u);
     try{ if(u && localStorage.getItem(ADM_KEY)) setAdmin(true) }catch(e){}
     refresh();
