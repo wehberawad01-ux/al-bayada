@@ -106,9 +106,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .price{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;border:1px dashed var(--line);border-radius:12px;font-size:.88rem;color:var(--muted)}
 .price b{color:color-mix(in srgb,var(--c) 55%,#fff)}
 .price.hot{position:relative;margin-top:8px;border:1px solid #ffcf6b;background:linear-gradient(90deg,#ffcf6b1c,#ffcf6b05);padding-top:13px}
-.price .best{position:absolute;top:-10px;inset-inline-start:12px;white-space:nowrap;font-style:normal;font-size:.62rem;font-weight:800;letter-spacing:.5px;text-transform:uppercase;padding:2px 8px;border-radius:99px;background:#ffcf6b;color:#2a1a00;box-shadow:0 0 12px #ffcf6b88;animation:bestglow 1.8s ease-in-out infinite}
+.price .best{position:absolute;top:-10px;inset-inline-start:12px}
+.plist .best{display:inline-block;margin-inline-start:8px;vertical-align:2px}
+.plist li.hot{background:linear-gradient(90deg,#ffcf6b26,#ffcf6b08)}
+.best{white-space:nowrap;font-style:normal;font-size:.62rem;font-weight:800;letter-spacing:.5px;text-transform:uppercase;padding:2px 8px;border-radius:99px;background:#ffcf6b;color:#2a1a00;box-shadow:0 0 12px #ffcf6b88;animation:bestglow 1.8s ease-in-out infinite}
 @keyframes bestglow{50%{box-shadow:0 0 20px #ffcf6bcc}}
-@media (prefers-reduced-motion:reduce){.price .best{animation:none}}
+@media (prefers-reduced-motion:reduce){.best{animation:none}}
 .plist{list-style:none;padding:0;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .plist li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:9px 12px;font-size:.9rem;border-top:1px solid var(--line)}
 .plist li:first-child{border-top:0}
@@ -208,7 +211,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
     {n:"Canva Pro",s:"Canva",k:"Design",c:"#7d2ae8",e:"🎨",w:"Premium templates, brand kits and Magic tools",q:"Posters so good your group project gets an A for the cover alone.",t:["Design","Images","Slides"],p:[["1 year","$5"],["Lifetime","$10"]]},
     {n:"Adobe Creative Cloud",s:"Adobe CC",k:"Design",c:"#fa0f00",e:"🖌️",w:"Photoshop, Illustrator, Premiere and the rest",q:"For when Canva isn't dramatic enough.",t:["Design","Video","Images"]},
     {n:"CapCut Pro",s:"CapCut",k:"Design",c:"#e8e8ee",ink:"#111",e:"✂️",w:"Pro video editing, effects and no watermark",q:"Your TikToks deserve better than that watermark.",t:["Video","Design"],pn:"Private account · USD",p:[["1 month","$7"],["3 months","$17"]]},
-    {n:"Autodesk",s:"Autodesk",k:"Design",c:"#0696d7",e:"📐",w:"AutoCAD, 3ds Max, Revit and more",q:"Engineering students, your laptop fan is about to get loud.",t:["Design","3D"]},
+    {n:"Autodesk",s:"Autodesk",k:"Design",c:"#0696d7",e:"📐",w:"AutoCAD, 3ds Max, Revit and more",q:"Engineering students, your laptop fan is about to get loud.",t:["Design","3D"],p:[["1 year","$15"],["2 years","$21"],["3 years","$31",{best:1}]]},
     {n:"Microsoft Office 365",s:"Office 365",k:"Learning",c:"#d83b01",e:"🗂️",w:"Word, Excel, PowerPoint, OneDrive and Copilot",q:"The real one. No more 'activate Windows' energy.",t:["Writing","Slides"]},
     {n:"Coursera Plus",s:"Coursera",k:"Learning",c:"#0056d2",e:"🎓",w:"Courses and certificates from top universities and companies",q:"A Stanford certificate without the Stanford tuition.",t:["Courses","Coding"],p:[["1 year","$40"]]},
     {n:"Duolingo Super",s:"Duolingo",k:"Learning",c:"#58cc02",ink:"#0c2600",e:"🦉",w:"No ads, unlimited hearts. Max adds AI video calls and explanations",q:"The owl still knows where you live. Now it's ad-free.",t:["Languages"],p:[["Super · 1 year","$25"],["Max · 1 year","$40"]]}
@@ -247,7 +250,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
       return '<article class="card" id="'+id(a)+'" style="--c:'+a.c+';--ink:'+(a.ink||'#fff')+'">'+
         '<div class="cover"><span class="kind">'+a.k+'</span>'+(LOGOS[a.n]?'<span class="glyph logo"><img src="'+LOGOS[a.n]+'" alt="'+esc(a.s)+' logo"></span>':'<span class="glyph" aria-hidden="true">'+a.e+'</span>')+'<h3>'+esc(a.n)+'</h3></div>'+
         '<div class="body"><p class="what">'+esc(a.w)+'</p><p class="q">“'+esc(a.q)+'”</p>'+
-        (a.p?'<ul class="plist" aria-label="'+esc(a.s)+' prices">'+a.p.map(function(r){return '<li><span class="dur">'+r[0]+'</span><span class="pr">'+r[1]+'</span></li>'}).join('')+'</ul><p class="pnote">'+esc(a.pn||'Prices in USD')+'</p>'+(a.priv?'<div class="price'+(a.privBest?' hot':'')+'">'+(a.privBest?'<i class="best">🔥 Best seller</i>':'')+'<span>Private account</span><b>'+(a.priv===1?'Coming soon':esc(String(a.priv)))+'</b></div>'+(a.privMail&&typeof a.priv==='string'?'<p class="pmail">✉️ On your own email or one from us</p>':''):''):'<div class="price"><span>Price</span><b>Coming soon</b></div>')+
+        (a.p?'<ul class="plist" aria-label="'+esc(a.s)+' prices">'+a.p.map(function(r){var h=r[2]&&r[2].best;return '<li'+(h?' class="hot"':'')+'><span class="dur">'+r[0]+(h?'<i class="best">🔥 Best seller</i>':'')+'</span><span class="pr">'+r[1]+'</span></li>'}).join('')+'</ul><p class="pnote">'+esc(a.pn||'Prices in USD')+'</p>'+(a.priv?'<div class="price'+(a.privBest?' hot':'')+'">'+(a.privBest?'<i class="best">🔥 Best seller</i>':'')+'<span>Private account</span><b>'+(a.priv===1?'Coming soon':esc(String(a.priv)))+'</b></div>'+(a.privMail&&typeof a.priv==='string'?'<p class="pmail">✉️ On your own email or one from us</p>':''):''):'<div class="price"><span>Price</span><b>Coming soon</b></div>')+
         '<div class="tags">'+a.t.map(function(t){return '<span>'+t+'</span>'}).join('')+'</div>'+
         '<button class="order" type="button" data-app="'+esc(a.n)+'">'+(ABOrder.plansFor('ai',a).length?'Order '+esc(a.s):'Price coming soon')+'</button></div></article>';
     }).join(''):'<p class="empty">No app matches “'+esc(qi.value)+'”.<br>Message us, we probably have it anyway.</p>';
