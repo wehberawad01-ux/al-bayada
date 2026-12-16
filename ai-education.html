@@ -111,6 +111,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .plist li:nth-child(even){background:#101018}
 .plist .dur{font-weight:600}
 .plist .pr{font-weight:800;color:color-mix(in srgb,var(--c) 60%,#fff);font-variant-numeric:tabular-nums}
+.pmail{font-size:.8rem;color:var(--muted);margin-top:-4px;text-align:right}
 .pnote{font-size:.72rem;letter-spacing:1px;text-transform:uppercase;color:var(--muted);text-align:right;margin-top:-6px}
 .order{margin-top:auto;display:block;width:100%;border:0;cursor:pointer;text-align:center;padding:12px;border-radius:14px;font:700 .95rem var(--body);text-decoration:none;background:var(--c);color:var(--ink,#fff)}
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 0;line-height:1.6}
@@ -193,7 +194,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 (function(){
   var WA="96171799990";
   var APPS=[
-    {n:"ChatGPT Plus",s:"ChatGPT",k:"AI",c:"#10a37f",e:"💬",w:"Chat, write, code and make images",q:"Finally someone who reads your whole essay and doesn't sigh.",t:["Writing","Coding","Images"],pn:"Shared account · USD",priv:"$15 · 1 month",p:[["1 month","$7"],["3 months","$17"],["6 months","$30"],["12 months","$60"]]},
+    {n:"ChatGPT Plus",s:"ChatGPT",k:"AI",c:"#10a37f",e:"💬",w:"Chat, write, code and make images",q:"Finally someone who reads your whole essay and doesn't sigh.",t:["Writing","Coding","Images"],pn:"Shared account · USD",priv:"$14 · 1 month",privMail:1,p:[["1 month","$7"],["3 months","$17"],["6 months","$30"],["12 months","$60"]]},
     {n:"Gemini Pro",s:"Gemini",k:"AI",c:"#4f8df9",e:"✨",w:"Google's AI inside Gmail, Docs and Drive",q:"Ask your inbox what you forgot to reply to. It knows.",t:["Research","Writing","Images"],p:[["1 month","$8"],["6 months","$19"],["1 year","$32"]]},
     {n:"Perplexity Pro",s:"Perplexity",k:"AI",c:"#20b8cd",ink:"#032a30",e:"🔎",w:"AI search that answers with sources",q:"Like Google, but it actually reads the links for you.",t:["Research","Writing"]},
     {n:"Gamma AI",s:"Gamma",k:"AI",c:"#a21caf",e:"📊",w:"Full presentations from one sentence",q:"Type the topic. Get the slides. Take the credit.",t:["Slides","Writing"]},
@@ -242,7 +243,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
       return '<article class="card" id="'+id(a)+'" style="--c:'+a.c+';--ink:'+(a.ink||'#fff')+'">'+
         '<div class="cover"><span class="kind">'+a.k+'</span>'+(LOGOS[a.n]?'<span class="glyph logo"><img src="'+LOGOS[a.n]+'" alt="'+esc(a.s)+' logo"></span>':'<span class="glyph" aria-hidden="true">'+a.e+'</span>')+'<h3>'+esc(a.n)+'</h3></div>'+
         '<div class="body"><p class="what">'+esc(a.w)+'</p><p class="q">“'+esc(a.q)+'”</p>'+
-        (a.p?'<ul class="plist" aria-label="'+esc(a.s)+' prices">'+a.p.map(function(r){return '<li><span class="dur">'+r[0]+'</span><span class="pr">'+r[1]+'</span></li>'}).join('')+'</ul><p class="pnote">'+esc(a.pn||'Prices in USD')+'</p>'+(a.priv?'<div class="price"><span>Private account</span><b>'+(a.priv===1?'Coming soon':esc(String(a.priv)))+'</b></div>':''):'<div class="price"><span>Price</span><b>Coming soon</b></div>')+
+        (a.p?'<ul class="plist" aria-label="'+esc(a.s)+' prices">'+a.p.map(function(r){return '<li><span class="dur">'+r[0]+'</span><span class="pr">'+r[1]+'</span></li>'}).join('')+'</ul><p class="pnote">'+esc(a.pn||'Prices in USD')+'</p>'+(a.priv?'<div class="price"><span>Private account</span><b>'+(a.priv===1?'Coming soon':esc(String(a.priv)))+'</b></div>'+(a.privMail&&typeof a.priv==='string'?'<p class="pmail">✉️ On your own email or one from us</p>':''):''):'<div class="price"><span>Price</span><b>Coming soon</b></div>')+
         '<div class="tags">'+a.t.map(function(t){return '<span>'+t+'</span>'}).join('')+'</div>'+
         '<button class="order" type="button" data-app="'+esc(a.n)+'">'+(ABOrder.plansFor('ai',a).length?'Order '+esc(a.s):'Price coming soon')+'</button></div></article>';
     }).join(''):'<p class="empty">No app matches “'+esc(qi.value)+'”.<br>Message us, we probably have it anyway.</p>';

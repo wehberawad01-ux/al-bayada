@@ -780,7 +780,7 @@ var BUCKET = "deposit-proofs";
     var plan = String(o.details||''); if(o.customer_input) plan = plan.replace(' · '+o.customer_input,'');
     var info = '<div class="dtop"><span class="damt">'+usd(o.price_usd)+'</span><span class="st '+esc(o.status)+'">'+esc(OLABEL[o.status]||o.status)+'</span><span class="idt">#'+esc(o.id)+'</span></div>'+
       '<p class="osvc">'+esc(o.service)+'</p><p class="oplan">'+esc(plan)+'</p>'+
-      (o.customer_input ? '<p class="oin">'+esc(o.customer_input)+' <button class="btn sm" type="button" data-ocopy="'+esc(o.customer_input.replace(/^Player ID:\s*/,''))+'">Copy</button></p>' : '')+
+      (o.customer_input ? '<p class="oin">'+esc(o.customer_input)+' <button class="btn sm" type="button" data-ocopy="'+esc(o.customer_input.replace(/^(Player ID|Activate on my email):\s*/,''))+'">Copy</button></p>' : '')+
       '<dl><dt>Customer</dt><dd><button class="cust" type="button" data-uid="'+esc(o.user_id)+'">'+esc(nameOf(u)||'—')+'</button> <span class="muted">· '+esc(u.email||'')+'</span></dd>'+
       (accNo(o.user_id) ? '<dt>Member</dt><dd>'+esc(accNo(o.user_id))+'</dd>' : '')+
       '<dt>Ordered</dt><dd>'+esc(fdt(o.created_at))+' <span class="muted">('+ago(o.created_at)+')</span></dd>'+

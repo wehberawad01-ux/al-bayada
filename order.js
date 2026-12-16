@@ -59,6 +59,8 @@
 '.abo-plan input{accent-color:var(--abo-c,#25d3a0);width:18px;height:18px;margin:0;flex:none}',
 '.abo-plan span{flex:1;font-weight:600}',
 '.abo-plan b{font-variant-numeric:tabular-nums}',
+'.abo-plan small{display:block;font-size:.8rem;font-weight:400;color:#8d8d9c;margin-top:2px}',
+'.abo-mail{margin-top:8px}',
 '.abo-plan:has(input:checked){border-color:var(--abo-c,#25d3a0);background:color-mix(in srgb,var(--abo-c,#25d3a0) 12%,#14141d)}',
 '.abo-plan:focus-within{outline:2px solid var(--abo-c,#25d3a0);outline-offset:2px}',
 '.abo-in{width:100%;padding:12px 14px;border-radius:12px;border:1px solid #2c2c3a;background:#14141d;color:#fff;font:inherit}',
@@ -173,17 +175,55 @@
       });
       return h;
     }
+    /* Private-account plans of an item with privMail (ChatGPT): the customer must choose
+       whether we activate it on their own email or give them an email from us. Same price either way. */
+    var mail = { pick:null, val:'', note:'' };
+    function mailMode(){ return !!(item.privMail && plans[pick] && plans[pick].group==='Private account') }
+    function askHtml(){
+      if(mailMode()){
+        var own = mail.pick==='own', ours = mail.pick==='ours';
+        return '<div role="radiogroup" aria-labelledby="aboMailL"><span class="abo-lab" id="aboMailL">Which email should it be on?</span>'+
+            '<label class="abo-plan"><input type="radio" name="aboMail" value="own"'+(own?' checked':'')+'><span>My own email<small>We activate it on your own ChatGPT account</small></span></label>'+
+            '<label class="abo-plan"><input type="radio" name="aboMail" value="ours"'+(ours?' checked':'')+'><span>An email from us<small>We give you a ready account with its email and password</small></span></label>'+
+          '</div>'+
+          '<div class="abo-mail" id="aboMailBox"'+(own?'':' hidden')+'><label class="abo-lab" for="aboIn">Your email</label>'+
+            '<input class="abo-in" id="aboIn" type="email" inputmode="email" maxlength="200" autocomplete="email" spellcheck="false" placeholder="name@gmail.com" value="'+esc(mail.val)+'">'+
+            '<p class="abo-hint">The email of the ChatGPT account you want it on.</p></div>'+
+          '<p class="abo-err" id="aboInErr" hidden></p>';
+      }
+      return '<label class="abo-lab" for="aboIn">'+esc(ask.label)+(ask.required?'':' (optional)')+'</label>'+
+        '<input class="abo-in" id="aboIn" maxlength="300" autocomplete="off" placeholder="'+esc(ask.placeholder||'')+'"'+(ask.required?' required':'')+' value="'+esc(mail.note)+'">'+
+        (ask.hint ? '<p class="abo-hint">'+esc(ask.hint)+'</p>' : '')+'<p class="abo-err" id="aboInErr" hidden></p>';
+    }
+    function drawAsk(){
+      var box = document.getElementById('aboAsk'); if(!box) return;
+      box.innerHTML = askHtml(); box.dataset.mode = mailMode() ? 'mail' : 'note';
+      var inp = document.getElementById('aboIn');
+      if(inp) inp.addEventListener('input', function(){
+        if(mailMode()) mail.val = inp.value; else mail.note = inp.value;
+        var e = document.getElementById('aboInErr'); if(e) e.hidden = true;
+      });
+      box.querySelectorAll('input[name="aboMail"]').forEach(function(r){ r.addEventListener('change', function(){
+        mail.pick = r.value;
+        var mb = document.getElementById('aboMailBox'), err = document.getElementById('aboInErr');
+        if(mb) mb.hidden = r.value!=='own';
+        if(err) err.hidden = true;
+      }) });
+    }
     function draw(){
       dlg.innerHTML = head +
         '<div class="abo-sec" role="radiogroup" aria-label="Plan"><span class="abo-lab">Choose a plan</span>'+planList()+'</div>'+
-        '<div class="abo-sec"><label class="abo-lab" for="aboIn">'+esc(ask.label)+(ask.required?'':' (optional)')+'</label>'+
-          '<input class="abo-in" id="aboIn" maxlength="300" autocomplete="off" placeholder="'+esc(ask.placeholder||'')+'"'+(ask.required?' required':'')+'>'+
-          (ask.hint ? '<p class="abo-hint">'+esc(ask.hint)+'</p>' : '')+'<p class="abo-err" id="aboInErr" hidden></p></div>'+
+        '<div class="abo-sec" id="aboAsk"></div>'+
         '<div class="abo-sum" id="aboSum"></div>'+
         '<p class="abo-msg" id="aboMsg" hidden></p>'+
         '<div class="abo-acts" id="aboActs"></div>';
-      dlg.querySelectorAll('input[name="aboPlan"]').forEach(function(r){ r.addEventListener('change', function(){ pick = Number(r.value); summary() }) });
-      summary(); wire();
+      dlg.querySelectorAll('input[name="aboPlan"]').forEach(function(r){ r.addEventListener('change', function(){
+        pick = Number(r.value);
+        var box = document.getElementById('aboAsk');
+        if(box && box.dataset.mode !== (mailMode() ? 'mail' : 'note')) drawAsk();
+        summary();
+      }) });
+      drawAsk(); summary(); wire();
       setTimeout(function(){ var c = dlg.querySelector('input[name="aboPlan"]:checked'); if(c) c.focus() }, 60);
     }
     function summary(){
@@ -212,13 +252,24 @@
     function showMsg(t){ var m = document.getElementById('aboMsg'); if(m){ m.textContent = t; m.hidden = !t } }
     async function submit(){
       if(state.busy) return;
-      var inp = document.getElementById('aboIn'), err = document.getElementById('aboInErr'), v = (inp.value||'').trim();
-      if(ask.required && !v){ err.textContent = 'Add your '+ask.label+' so we can deliver it.'; err.hidden = false; inp.focus(); return }
+      var inp = document.getElementById('aboIn'), err = document.getElementById('aboInErr'), v = (inp.value||'').trim(), sendIn;
+      function bad(t, el){ err.textContent = t; err.hidden = false; if(el) el.focus() }
+      if(mailMode()){
+        if(!mail.pick) return bad('Choose which email it should be on.', dlg.querySelector('input[name="aboMail"]'));
+        if(mail.pick==='own'){
+          if(!v) return bad('Write your email so we can activate it.', inp);
+          if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return bad('That email doesn\'t look right. Check it and try again.', inp);
+          sendIn = 'Activate on my email: '+v;
+        } else sendIn = 'Activate on an Al-Bayada email';
+      } else {
+        if(ask.required && !v) return bad('Add your '+ask.label+' so we can deliver it.', inp);
+        sendIn = v ? (ask.prefix ? ask.prefix+': ' : '')+v : null;
+      }
       err.hidden = true; showMsg('');
       var btn = document.getElementById('aboPay'), p = plans[pick];
       state.busy = true; btn.disabled = true; btn.textContent = 'Placing order…';
       var c = await client();
-      var r = c ? await c.rpc('place_order', { p_item: p.key, p_input: v ? (ask.prefix ? ask.prefix+': ' : '')+v : null }) : { error:{ message:'offline' } };
+      var r = c ? await c.rpc('place_order', { p_item: p.key, p_input: sendIn }) : { error:{ message:'offline' } };
       state.busy = false;
       if(r.error){
         showMsg(errText(r.error)); btn.disabled = false; btn.textContent = 'Pay '+usd(p.price)+' from balance';
@@ -229,7 +280,7 @@
       if(root.ABMenu && root.ABMenu.refresh) root.ABMenu.refresh();
       dlg.innerHTML = '<button type="button" class="abo-x" aria-label="Close">'+X+'</button>'+
         '<div class="abo-ok" role="status"><i>'+TICK+'</i><h2 id="aboT">Order'+(d.id ? ' #'+esc(d.id) : '')+' placed</h2>'+
-        '<p>'+esc(item.n)+', '+esc(p.label)+'.<br>'+usd(p.price)+' was taken from your balance'+(d.balance!=null ? ', you have '+usd(d.balance)+' left' : '')+'.</p>'+
+        '<p>'+esc(item.n)+', '+esc(p.label)+'.'+(mailMode() ? '<br>'+(mail.pick==='own' ? 'On your email: '+esc(mail.val.trim()) : 'On an email from us. You\'ll get it in My orders.') : '')+'<br>'+usd(p.price)+' was taken from your balance'+(d.balance!=null ? ', you have '+usd(d.balance)+' left' : '')+'.</p>'+
         '<p>We\'re getting it ready. You can follow it in My orders.</p></div>'+
         '<div class="abo-acts"><a class="abo-b pri" href="my-orders.html">See my orders</a><button type="button" class="abo-b" data-close>Keep browsing</button></div>';
       wire();

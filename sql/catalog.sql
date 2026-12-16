@@ -68,7 +68,7 @@ insert into public.catalog (item_key, service, label, price_usd, category) value
   ('ai|ChatGPT Plus|3 months', 'ChatGPT Plus', 'Shared account, 3 months', 17.00, 'Gets the Work Done'),
   ('ai|ChatGPT Plus|6 months', 'ChatGPT Plus', 'Shared account, 6 months', 30.00, 'Gets the Work Done'),
   ('ai|ChatGPT Plus|12 months', 'ChatGPT Plus', 'Shared account, 12 months', 60.00, 'Gets the Work Done'),
-  ('ai|ChatGPT Plus|Private account|1 month', 'ChatGPT Plus', 'Private account, 1 month', 15.00, 'Gets the Work Done'),
+  ('ai|ChatGPT Plus|Private account|1 month', 'ChatGPT Plus', 'Private account, 1 month', 14.00, 'Gets the Work Done'),
   ('ai|Gemini Pro|1 month', 'Gemini Pro', '1 month', 8.00, 'Gets the Work Done'),
   ('ai|Gemini Pro|6 months', 'Gemini Pro', '6 months', 19.00, 'Gets the Work Done'),
   ('ai|Gemini Pro|1 year', 'Gemini Pro', '1 year', 32.00, 'Gets the Work Done'),

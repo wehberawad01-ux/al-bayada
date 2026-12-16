@@ -170,6 +170,7 @@ var D = {
 "For the little cousin who keeps asking. Make them happy.":"لابن عمك الصغير يلي ما بيوقف يطلب. فرّحه.",
 "Streaming, music, AI tools, game top-ups and gift cards. Add balance with Whish and order any time.":"اشتراكات بث وموسيقى وأدوات ذكاء اصطناعي وشحن ألعاب وبطاقات هدايا. اشحن رصيدك بـ Whish واطلب بأي وقت.",
 /* ---------- order window ---------- */
+"Which email should it be on?":"على أي إيميل بدك ياه؟","My own email":"على إيميلي","We activate it on your own ChatGPT account":"منفعّله على حساب ChatGPT تبعك","An email from us":"على إيميل من عنّا","We give you a ready account with its email and password":"منعطيك حساب جاهز مع الإيميل وكلمة السر","Your email":"إيميلك","The email of the ChatGPT account you want it on.":"إيميل حساب ChatGPT يلي بدك نفعّله عليه.","Choose which email it should be on.":"اختار على أي إيميل بدك ياه.","Write your email so we can activate it.":"اكتب إيميلك لنقدر نفعّله.","That email doesn't look right. Check it and try again.":"هالإيميل مش مظبوط. تأكد منه وجرّب مرة تانية.","On an email from us. You'll get it in My orders.":"على إيميل من عنّا. بتلاقيه بطلباتي.","✉️ On your own email or one from us":"✉️ على إيميلك أو على إيميل من عنّا","Activate on an Al-Bayada email":"تفعيل على إيميل من البيضا",
 "Paid from your Al-Bayada balance":"بيندفع من رصيدك بالبيضا","Choose a plan":"اختار باقة","Plan":"الباقة","Note for us (optional)":"ملاحظة إلنا (اختياري)","For example the email for your account":"مثلًا الإيميل تبع حسابك",
 "Price":"السعر","Your balance":"رصيدك","Checking…":"عم نتأكد…","This order":"هالطلب","Left after":"بيبقى معك","You need":"بدك","Log in to order":"سجّل دخولك لتطلب","OK":"تمام",
 "We're getting it ready. You can follow it in My orders.":"عم نجهّزه. فيك تتابعه بصفحة طلباتي.","See my orders":"شوف طلباتي","Keep browsing":"كمّل تصفّح","Placing order…":"عم نبعت الطلب…",
@@ -292,6 +293,8 @@ var P = [
   [/^Find it in your (.+) profile\. We top up this ID, so check it carefully\.$/, function(m){ return 'بتلاقيه ببروفايلك بـ'+m[1]+'. منشحن على هالـID، فتأكد منه منيح.' }],
   [/^Your (.+) Player ID$/, function(m){ return 'الـPlayer ID تبعك بـ'+m[1] }],
   [/^Add your (.+) so we can deliver it\.$/, function(m){ return 'اكتب '+tr(m[1])+' لنقدر نسلّمك.' }],
+  [/^On your email: (.+)$/, function(m){ return 'على إيميلك: '+m[1] }],
+  [/^Activate on my email: (.+)$/, function(m){ return 'تفعيل على إيميلي: '+m[1] }],
   [/^Pay (\$[\d.,]+) from balance$/, function(m){ return 'ادفع '+m[1]+' من رصيدك' }],
   [/^(\$[\d.,]+) more$/, function(m){ return m[1]+' زيادة' }],
   [/^−(\$[\d.,]+)$/, function(m){ return '−'+m[1] }],
