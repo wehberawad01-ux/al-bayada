@@ -246,6 +246,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   function render(){
     var term=qi.value.trim().toLowerCase();
     var list=APPS.filter(function(a){return (active==="All"||a.k===active||a.t.indexOf(active)>-1)&&(!term||(a.n+' '+a.w+' '+a.t.join(' ')).toLowerCase().indexOf(term)>-1)});
+    list=list.map(function(a,i){return [a,i]}).sort(function(x,y){return (ABOrder.plansFor('ai',x[0]).length?0:1)-(ABOrder.plansFor('ai',y[0]).length?0:1)||x[1]-y[1]}).map(function(x){return x[0]});
     grid.innerHTML=list.length?list.map(function(a){
       return '<article class="card" id="'+id(a)+'" style="--c:'+a.c+';--ink:'+(a.ink||'#fff')+'">'+
         '<div class="cover"><span class="kind">'+a.k+'</span>'+(LOGOS[a.n]?'<span class="glyph logo"><img src="'+LOGOS[a.n]+'" alt="'+esc(a.s)+' logo"></span>':'<span class="glyph" aria-hidden="true">'+a.e+'</span>')+'<h3>'+esc(a.n)+'</h3></div>'+

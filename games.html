@@ -288,6 +288,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
   function render(){
     var term=qi.value.trim().toLowerCase();
     var list=GAMES.filter(function(g){return (active==="All"||g.t.indexOf(active)>-1)&&(!term||(g.n+' '+g.w+' '+g.cur).toLowerCase().indexOf(term)>-1)});
+    list=list.map(function(a,i){return [a,i]}).sort(function(x,y){return (ABOrder.plansFor('games',x[0]).length?0:1)-(ABOrder.plansFor('games',y[0]).length?0:1)||x[1]-y[1]}).map(function(x){return x[0]});
     grid.innerHTML=list.length?list.map(function(g){
       return '<article class="card" id="'+id(g)+'" style="--c:'+g.c+';--ink:'+(g.ink||'#fff')+'">'+
         '<div class="cover"><span class="lvl">'+g.lv+'</span>'+(g.from?'<span class="from"><small>'+esc(g.fl||'Starts at')+'</small>'+esc(g.from)+'</span>':'')+'<span class="emo" aria-hidden="true">'+g.e+'</span><h3>'+esc(g.n)+'</h3></div>'+

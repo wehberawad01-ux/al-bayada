@@ -291,6 +291,7 @@ nav a:hover,nav a:focus-visible{color:var(--fg)}
   function render(){
     var term=qi.value.trim().toLowerCase();
     var list=APPS.filter(function(a){return (active==="All"||a.t.indexOf(active)>-1)&&(!term||(a.n+' '+a.w).toLowerCase().indexOf(term)>-1)});
+    list=list.map(function(a,i){return [a,i]}).sort(function(x,y){return (PRICES[x[0].n]?0:1)-(PRICES[y[0].n]?0:1)||x[1]-y[1]}).map(function(x){return x[0]});
     grid.innerHTML=list.length?list.map(function(a){
       return '<article class="card" id="app-'+a.n.replace(/\W+/g,'')+'" style="--c:'+a.c+';--ink:'+(a.ink||'#fff')+'">'+
         (LOGOS[a.n]?'<div class="poster has-logo'+(WIDE.indexOf(a.n)>-1?' wide':'')+'"><span class="logo-float"><span class="logo-tile'+(WIDE.indexOf(a.n)>-1?' wide':'')+'"><img src="'+LOGOS[a.n]+'" alt="'+esc(a.n)+' logo"></span></span><h3>'+esc(a.n)+'</h3></div>':'<div class="poster"><span class="emo" aria-hidden="true">'+a.e+'</span><h3>'+esc(a.n)+'</h3></div>')+
