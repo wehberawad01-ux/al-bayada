@@ -74,7 +74,7 @@ insert into public.catalog (item_key, service, label, price_usd, category) value
   ('ai|Gemini Pro|1 year', 'Gemini Pro', '1 year', 32.00, 'Gets the Work Done'),
   ('ai|Canva Pro|1 year', 'Canva Pro', '1 year', 5.00, 'Gets the Work Done'),
   ('ai|Canva Pro|Lifetime', 'Canva Pro', 'Lifetime', 10.00, 'Gets the Work Done'),
-  ('ai|CapCut Pro|1 month', 'CapCut Pro', 'Private account, 1 month', 8.00, 'Gets the Work Done'),
+  ('ai|CapCut Pro|1 month', 'CapCut Pro', 'Private account, 1 month', 7.00, 'Gets the Work Done'),
   ('ai|CapCut Pro|3 months', 'CapCut Pro', 'Private account, 3 months', 17.00, 'Gets the Work Done'),
   ('ai|Coursera Plus|1 year', 'Coursera Plus', '1 year', 40.00, 'Gets the Work Done'),
   ('ai|Duolingo Super|Super · 1 year', 'Duolingo Super', 'Super · 1 year', 25.00, 'Gets the Work Done'),
