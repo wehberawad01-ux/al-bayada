@@ -103,6 +103,10 @@ nav a:hover,nav a:focus-visible{color:var(--fg)}
 .plist .who{color:var(--muted);min-width:0}
 .plist .dur{font-weight:600;text-align:right}
 .plist .pr{font-weight:800;color:#ff4d5a;min-width:3.6em;text-align:right;font-variant-numeric:tabular-nums}
+.plist li.deal{background:linear-gradient(90deg,#ffcf6b26,#ffcf6b08)}
+.plist .lt{display:block;width:max-content;margin-top:3px;font-style:normal;font-size:.62rem;font-weight:800;letter-spacing:.5px;text-transform:uppercase;padding:2px 7px;border-radius:99px;background:#ffcf6b;color:#2a1a00;box-shadow:0 0 12px #ffcf6b88;animation:bestglow 1.8s ease-in-out infinite}
+.plist .pr s{color:var(--muted);font-weight:600;margin-inline-end:3px}
+@media (prefers-reduced-motion:reduce){.plist .lt{animation:none}}
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 0;line-height:1.6}
 
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,40px);opacity:0;background:var(--fg);color:var(--bg);padding:12px 20px;border-radius:99px;font-weight:700;font-size:.92rem;transition:.3s;z-index:20;max-width:calc(100% - 32px);text-align:center}
@@ -269,7 +273,7 @@ nav a:hover,nav a:focus-visible{color:var(--fg)}
       "1 User":{rows:[[U,"1 month","$5"],[U,"3 months","$10"]]},
       "Full Account":{rows:[[F,"1 month","$9"],[F,"3 months","$13"]]}}},
     "YouTube Premium":{tab:"Premium",tabs:{
-      "Premium":{rows:[["Premium","1 month","$5"],["Premium","6 months","$25"],["Premium","1 year","$45"]]}}},
+      "Premium":{best:true,rows:[["Premium","1 month","$5"],["Premium","6 months","$25"],["Premium","1 year","$35",{was:"$45",tag:"⏳ Limited time offer"}]]}}},
     "Crunchyroll":{tab:"1 User",tabs:{
       "1 User":{rows:[[U,"1 month","$1"],[U,"1 year","$20"]]},
       "Full Account":{rows:[[F,"1 month","$10"],[F,"1 year","$50"]]}}}
@@ -280,7 +284,7 @@ nav a:hover,nav a:focus-visible{color:var(--fg)}
     return '<div class="prices" data-papp="'+app+'"><div class="ptabs" role="group" aria-label="'+app+' plan">'+
       Object.keys(P.tabs).map(function(k){return '<button type="button" id="p-'+key(app)+'-'+key(k)+'" data-ptab="'+k+'" aria-pressed="'+(k===P.tab)+'">'+k+(P.tabs[k].best?'<span class="best">🔥 Best seller</span>':'')+'</button>'}).join('')+'</div>'+
       (t.best?'<p class="pnote">🔥 Our best seller 🔥</p>':'')+(t.note?'<p class="pnote">★ '+t.note+' ★</p>':'')+
-      '<ul class="plist">'+t.rows.map(function(r){return '<li><span class="who">'+r[0]+'</span><span class="dur">'+r[1]+'</span><span class="pr">'+r[2]+'</span></li>'}).join('')+'</ul>'+
+      '<ul class="plist">'+t.rows.map(function(r){var d=r[3];return '<li'+(d?' class="deal"':'')+'><span class="who">'+r[0]+(d&&d.tag?'<em class="lt">'+d.tag+'</em>':'')+'</span><span class="dur">'+r[1]+'</span><span class="pr">'+(d&&d.was&&d.was!==r[2]?'<s>'+d.was+'</s> ':'')+r[2]+'</span></li>'}).join('')+'</ul>'+
       '<p class="pnote" style="color:var(--muted)">Prices in USD</p></div>';
   }
   function esc(s){return s.replace(/[&<>"]/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]})}

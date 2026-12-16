@@ -49,7 +49,7 @@ insert into public.catalog (item_key, service, label, price_usd, category) value
   ('streaming|Apple TV+|Full Account|Full account|3 months', 'Apple TV+', 'Full Account, Full account, 3 months', 13.00, 'Streaming'),
   ('streaming|YouTube Premium|Premium|Premium|1 month', 'YouTube Premium', 'Premium, Premium, 1 month', 5.00, 'Streaming'),
   ('streaming|YouTube Premium|Premium|Premium|6 months', 'YouTube Premium', 'Premium, Premium, 6 months', 25.00, 'Streaming'),
-  ('streaming|YouTube Premium|Premium|Premium|1 year', 'YouTube Premium', 'Premium, Premium, 1 year', 45.00, 'Streaming'),
+  ('streaming|YouTube Premium|Premium|Premium|1 year', 'YouTube Premium', 'Premium, Premium, 1 year', 35.00, 'Streaming'),
   ('streaming|Crunchyroll|1 User|One user|1 month', 'Crunchyroll', '1 User, One user, 1 month', 1.00, 'Streaming'),
   ('streaming|Crunchyroll|1 User|One user|1 year', 'Crunchyroll', '1 User, One user, 1 year', 20.00, 'Streaming'),
   ('streaming|Crunchyroll|Full Account|Full account|1 month', 'Crunchyroll', 'Full Account, Full account, 1 month', 10.00, 'Streaming'),
