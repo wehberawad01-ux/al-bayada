@@ -76,6 +76,8 @@ insert into public.catalog (item_key, service, label, price_usd, category) value
   ('ai|Canva Pro|Lifetime', 'Canva Pro', 'Lifetime', 10.00, 'Gets the Work Done'),
   ('ai|CapCut Pro|1 month', 'CapCut Pro', 'Private account, 1 month', 7.00, 'Gets the Work Done'),
   ('ai|CapCut Pro|3 months', 'CapCut Pro', 'Private account, 3 months', 17.00, 'Gets the Work Done'),
+  ('ai|CapCut Pro|6 months', 'CapCut Pro', 'Private account, 6 months', 35.00, 'Gets the Work Done'),
+  ('ai|CapCut Pro|1 year', 'CapCut Pro', 'Private account, 1 year', 55.00, 'Gets the Work Done'),
   ('ai|Autodesk|1 year', 'Autodesk', '1 year', 15.00, 'Gets the Work Done'),
   ('ai|Autodesk|2 years', 'Autodesk', '2 years', 21.00, 'Gets the Work Done'),
   ('ai|Autodesk|3 years', 'Autodesk', '3 years', 31.00, 'Gets the Work Done'),
