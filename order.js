@@ -14,7 +14,7 @@
     }
     if(page==='streaming'){
       var P = it.prices; if(!P) return out;
-      Object.keys(P.tabs).forEach(function(tab){ (P.tabs[tab].rows||[]).forEach(function(r){ add(tab, [tab, r[0], r[1]], r[0]+', '+r[1], r[2]) }) });
+      Object.keys(P.tabs).forEach(function(tab){ (P.tabs[tab].rows||[]).forEach(function(r){ if(r[3] && r[3].off) return; add(tab, [tab, r[0], r[1]], r[0]+', '+r[1], r[2]) }) });  // off = shown as Unavailable, can't be ordered
     } else if(page==='music' || page==='games' || page==='gifts'){
       (it.p||[]).forEach(function(r){ add('', [r[0]], r[0], r[1]) });
     } else if(page==='ai'){
@@ -327,7 +327,7 @@
     var changed = false;
     function fix(key, arr, idx, setStr){
       var c = rows[key]; if(!c) return 'keep';
-      if(!c[1]) { changed = true; return 'drop' }
+      if(!c[1] && !(arr && arr[3] && arr[3].off)) { changed = true; return 'drop' }  // hidden plans go, except ones the page shows as Unavailable
       var s = fmtPrice(c[0]);
       if(setStr){ if(setStr(s)) changed = true; return 'keep' }
       if(money(arr[idx]) !== Math.round(c[0]*100)/100){ arr[idx] = s; changed = true }

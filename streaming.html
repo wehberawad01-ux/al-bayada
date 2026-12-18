@@ -106,6 +106,9 @@ nav a:hover,nav a:focus-visible{color:var(--fg)}
 .plist li.deal{background:linear-gradient(90deg,#ffcf6b26,#ffcf6b08)}
 .plist .lt{display:block;width:max-content;margin-top:3px;font-style:normal;font-size:.62rem;font-weight:800;letter-spacing:.5px;text-transform:uppercase;padding:2px 7px;border-radius:99px;background:#ffcf6b;color:#2a1a00;box-shadow:0 0 12px #ffcf6b88;animation:bestglow 1.8s ease-in-out infinite}
 .plist .pr s{color:var(--muted);font-weight:600;margin-inline-end:3px}
+.plist li.off .dur,.plist li.off .pr{color:var(--muted);opacity:.6}
+.plist li.off .pr{text-decoration:line-through}
+.plist .na{display:block;width:max-content;margin-top:3px;font-style:normal;font-size:.68rem;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:#ff3b47;text-shadow:0 0 10px #ff3b4777}
 @media (prefers-reduced-motion:reduce){.plist .lt{animation:none}}
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 0;line-height:1.6}
 
@@ -256,7 +259,7 @@ nav a:hover,nav a:focus-visible{color:var(--fg)}
       "1 User":{rows:[[U,"1 month","$3"],[U,"3 months","$7"],[U,"1 year","$16"]]},
       "Full Account":{note:"Can be on your own email",rows:[[F,"1 month","$8"],[F,"3 months","$13"],[F,"1 year","$39"]]}}},
     "Prime Video":{tab:"1 User",tabs:{
-      "1 User":{rows:[[U,"1 month","$3",{tag:"🔥 Best seller"}],[U,"3 months","$10"],[U,"1 year","$21"]]},
+      "1 User":{rows:[[U,"1 month","$3",{tag:"🔥 Best seller"}],[U,"3 months","$10",{off:true}],[U,"6 months","$17"],[U,"1 year","$21"]]},
       "Full Account":{rows:[[F,"1 month","$8"],[F,"3 months","$17"],[F,"1 year","$31"]]}}},
     "OSN+":{tab:"1 User",tabs:{
       "1 User":{rows:[[U,"1 month","$5"],[U,"3 months","$15"],[U,"1 year","$27"]]},
@@ -284,7 +287,7 @@ nav a:hover,nav a:focus-visible{color:var(--fg)}
     return '<div class="prices" data-papp="'+app+'"><div class="ptabs" role="group" aria-label="'+app+' plan">'+
       Object.keys(P.tabs).map(function(k){return '<button type="button" id="p-'+key(app)+'-'+key(k)+'" data-ptab="'+k+'" aria-pressed="'+(k===P.tab)+'">'+k+(P.tabs[k].best?'<span class="best">🔥 Best seller</span>':'')+'</button>'}).join('')+'</div>'+
       (t.best?'<p class="pnote">🔥 Our best seller 🔥</p>':'')+(t.note?'<p class="pnote">★ '+t.note+' ★</p>':'')+
-      '<ul class="plist">'+t.rows.map(function(r){var d=r[3];return '<li'+(d?' class="deal"':'')+'><span class="who">'+r[0]+(d&&d.tag?'<em class="lt">'+d.tag+'</em>':'')+'</span><span class="dur">'+r[1]+'</span><span class="pr">'+(d&&d.was&&d.was!==r[2]?'<s>'+d.was+'</s> ':'')+r[2]+'</span></li>'}).join('')+'</ul>'+
+      '<ul class="plist">'+t.rows.map(function(r){var d=r[3],off=d&&d.off;return '<li'+(off?' class="off"':d&&(d.tag||d.was)?' class="deal"':'')+'><span class="who">'+r[0]+(d&&d.tag?'<em class="lt">'+d.tag+'</em>':'')+(off?'<em class="na">Unavailable</em>':'')+'</span><span class="dur">'+r[1]+'</span><span class="pr">'+(d&&d.was&&d.was!==r[2]?'<s>'+d.was+'</s> ':'')+r[2]+'</span></li>'}).join('')+'</ul>'+
       '<p class="pnote" style="color:var(--muted)">Prices in USD</p></div>';
   }
   function esc(s){return s.replace(/[&<>"]/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]})}

@@ -34,7 +34,7 @@ var D = {
 "Digital banks":"بنوك رقمية","Digital bank accounts":"حسابات بنوك رقمية","Activation numbers":"أرقام تفعيل","Numbers for your apps":"أرقام لتطبيقاتك",
 /* ---------- shared bits on category pages ---------- */
 "All":"الكل","Apps":"التطبيقات","Browse apps":"تصفّح التطبيقات","Search an app…":"دوّر على تطبيق…","Search apps":"البحث بالتطبيقات","Filter by type":"فلترة حسب النوع",
-"Prices in USD":"الأسعار بالدولار","Price coming soon":"السعر قريبًا","Contact us":"تواصل معنا","Copy number":"انسخ الرقم","Copy":"نسخ","Order on WhatsApp":"اطلب على واتساب",
+"Prices in USD":"الأسعار بالدولار","Price coming soon":"السعر قريبًا","Unavailable":"غير متوفر","Contact us":"تواصل معنا","Copy number":"انسخ الرقم","Copy":"نسخ","Order on WhatsApp":"اطلب على واتساب",
 "⚡ Delivered in minutes":"⚡ توصيل خلال دقائق","✅ Official, stable accounts":"✅ حسابات رسمية وثابتة","🔄 Free replacement if anything goes wrong":"🔄 استبدال مجاني إذا صار أي مشكلة","🕐 24/7 support":"🕐 دعم 24/7",
 "🔥 Best seller":"🔥 الأكثر مبيعًا","⏳ Limited time offer":"⏳ عرض لفترة محدودة","🔥 Our best seller 🔥":"🔥 الأكثر مبيعًا عنا 🔥","100% original account":"حساب أصلي 100%","Can be on your own email":"فيه يكون على إيميلك",
 "Message us, we probably have it anyway.":"راسلنا، على الأغلب موجود عنا.","Number copied: 71 799 990":"انتسخ الرقم: 71 799 990","Number copied.":"انتسخ الرقم.",
