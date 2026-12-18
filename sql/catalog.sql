@@ -25,7 +25,7 @@ insert into public.catalog (item_key, service, label, price_usd, category) value
   ('streaming|Shahid VIP|Full Account|Full account|3 months', 'Shahid VIP', 'Full Account, Full account, 3 months', 13.00, 'Streaming'),
   ('streaming|Shahid VIP|Full Account|Full account|1 year', 'Shahid VIP', 'Full Account, Full account, 1 year', 39.00, 'Streaming'),
   ('streaming|Prime Video|1 User|One user|1 month', 'Prime Video', '1 User, One user, 1 month', 3.00, 'Streaming'),
-  ('streaming|Prime Video|1 User|One user|6 months', 'Prime Video', '1 User, One user, 6 months', 17.00, 'Streaming'),
+  ('streaming|Prime Video|1 User|One user|6 months', 'Prime Video', '1 User, One user, 6 months', 15.00, 'Streaming'),
   ('streaming|Prime Video|1 User|One user|1 year', 'Prime Video', '1 User, One user, 1 year', 21.00, 'Streaming'),
   ('streaming|Prime Video|Full Account|Full account|1 month', 'Prime Video', 'Full Account, Full account, 1 month', 8.00, 'Streaming'),
   ('streaming|Prime Video|Full Account|Full account|3 months', 'Prime Video', 'Full Account, Full account, 3 months', 17.00, 'Streaming'),
