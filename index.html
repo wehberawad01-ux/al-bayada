@@ -266,6 +266,67 @@ header{max-width:1320px;margin:0 auto}
   </style>
 </section>
 
+<section class="hrv" id="reviews" aria-labelledby="hrvH">
+  <h2 id="hrvH">What customers <span>say</span></h2>
+  <p class="lead" id="hrvLead">Real reviews from real accounts.</p>
+  <div class="hrv-sum" id="hrvSum" hidden><b id="hrvAvg">–</b><span class="hrv-st" id="hrvSt" aria-hidden="true"></span><small id="hrvCnt"></small></div>
+  <div class="hrv-grid" id="hrvGrid"></div>
+  <div class="hrv-btns"><a class="hrv-b main" href="reviews.html#write">★ Write a review</a><a class="hrv-b" href="reviews.html">See all reviews →</a></div>
+  <style>
+  .hrv{padding:10px 5vw 70px;max-width:1240px;margin:0 auto;text-align:center}
+  .hrv h2{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:800}
+  .hrv h2 span{color:#ffd23d}
+  .hrv .lead{color:var(--muted);margin:8px 0 18px}
+  .hrv-sum{display:inline-flex;align-items:center;gap:12px;padding:10px 18px;border-radius:14px;background:rgba(20,20,29,.72);border:1px solid #3a3a4e;margin-bottom:20px}
+  .hrv-sum b{font:1.3rem var(--pixel,monospace);color:#ffd23d;text-shadow:0 0 14px #ffd23d88}
+  .hrv-sum small{color:var(--muted);font-size:.95rem}
+  .hrv-st{color:#ffd23d;font-size:1.15rem;letter-spacing:1px}.hrv-st i,.hrv-c .hrv-st i{font-style:normal}.hrv-st i.off{color:#3a3360}
+  .hrv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;text-align:left}
+  .hrv-c{display:flex;flex-direction:column;gap:10px;padding:20px;border-radius:20px;background:#14141d;border:1px solid #23232f;min-width:0}
+  .hrv-c .who{display:flex;align-items:center;gap:10px}
+  .hrv-c .av{flex:none;width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font:.7rem var(--pixel,monospace);color:#05040c;background:var(--c)}
+  .hrv-c .who b{display:block;font-size:1.02rem;line-height:1.2}
+  .hrv-c .who small{color:var(--muted);font-size:.85rem}
+  .hrv-c .ver{color:#3dff7a;font-weight:700}
+  .hrv-c p{color:#e6e2fb;font-size:1rem;line-height:1.45;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+  .hrv-c .tg{align-self:flex-start;font:.45rem/1.6 var(--pixel,monospace);letter-spacing:1px;padding:5px 8px;border-radius:6px;border:1px solid #ffffff33;color:#e9e4ff}
+  .hrv-empty{grid-column:1/-1;text-align:center;padding:26px;border-radius:20px;background:rgba(20,20,29,.72);border:1px dashed #3a3a4e;color:var(--muted)}
+  .hrv-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+  .hrv-b{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:12px;font-weight:700;text-decoration:none;color:#fff;border:1px solid #3a3a4e;background:#14141d;transition:border-color .2s,transform .2s}
+  .hrv-b:hover,.hrv-b:focus-visible{border-color:#ffd23d;transform:translateY(-2px)}
+  .hrv-b.main{background:#ffd23d;color:#1a1300;border-color:#ffd23d;box-shadow:0 0 22px #ffd23d55}
+  .hrv-b:focus-visible{outline:2px solid #ffd23d;outline-offset:3px}
+  @media (max-width:900px){.hrv-grid{grid-template-columns:1fr}.hrv-grid .hrv-c:nth-child(n+3){display:none}}
+  @media (prefers-reduced-motion:reduce){.hrv-b{transition:none}.hrv-b:hover{transform:none}}
+  </style>
+  <script>
+  (function(){
+    var U='https://omurffwapvyetkecisgt.supabase.co/rest/v1/reviews?select=author_name,member_no,service,rating,body,verified,created_at&hidden=eq.false&order=created_at.desc&limit=500',
+        K='sb_publishable_uWOJv4_lNj_grVI01JI3cA_axTTI90o',C=['#22f0ff','#ff2bd6','#3dff7a','#ffe14d','#a78bfa','#ff8a3d','#5fd6ff','#ff6b9a'];
+    function e(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+    function st(n){var s='';for(var i=1;i<=5;i++)s+='<i'+(i<=Math.round(n)?'':' class="off"')+'>★</i>';return s}
+    function col(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return C[Math.abs(h)%C.length]}
+    function ini(n){var p=String(n||'?').split(/\s+/).filter(function(w){return/^\p{L}/u.test(w)});return((p[0]||'?')[0]+((p[1]||'')[0]||'')).toUpperCase()}
+    var g=document.getElementById('hrvGrid');
+    fetch(U,{headers:{apikey:K,Authorization:'Bearer '+K}}).then(function(r){return r.ok?r.json():[]}).catch(function(){return[]}).then(function(rows){
+      rows=rows||[];
+      if(!rows.length){g.innerHTML='<div class="hrv-empty">No reviews yet. Bought something from us? Be the first to rate it ⭐</div>';return}
+      var sum=0;rows.forEach(function(r){sum+=r.rating});var avg=sum/rows.length;
+      document.getElementById('hrvAvg').textContent=avg.toFixed(1);
+      document.getElementById('hrvSt').innerHTML=st(avg);
+      document.getElementById('hrvCnt').textContent=rows.length===1?'from 1 review':'from '+rows.length+' reviews';
+      document.getElementById('hrvSum').hidden=false;
+      var top=rows.filter(function(r){return r.rating>=4&&r.body.length>=10});if(top.length<3)top=rows;
+      g.innerHTML=top.slice(0,3).map(function(r){
+        return '<article class="hrv-c"><div class="who"><div class="av" style="--c:'+col(r.author_name+r.member_no)+'" aria-hidden="true">'+e(ini(r.author_name))+'</div><div><b data-no-ar dir="auto">'+e(r.author_name)+'</b><small>'+
+          new Date(r.created_at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+(r.verified?' · <span class="ver">✓ Verified buyer</span>':'')+'</small></div></div>'+
+          '<span class="hrv-st" role="img" aria-label="'+r.rating+' out of 5 stars">'+st(r.rating)+'</span>'+
+          '<p data-no-ar dir="auto">'+e(r.body)+'</p><span class="tg">'+(r.service?'<span data-no-ar>'+e(r.service)+'</span>':'GENERAL')+'</span></article>'}).join('');
+    });
+  })();
+  </script>
+</section>
+
 <script>
 (function(){
   var slides=[].slice.call(document.querySelectorAll('.slide')),dots=document.getElementById('dots'),bar=document.getElementById('bar'),i=0,t,D=5000;

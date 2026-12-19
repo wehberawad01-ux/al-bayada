@@ -172,6 +172,7 @@
     pay:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg>',
     ord:'<svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>',
     admin:'<svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>',
+    star:'<svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>',
     about:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>',
     paint:'<svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18c1.1 0 1.6-.8 1.6-1.6 0-.5-.2-.9-.5-1.2-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16a5 5 0 005-5c0-4.1-4-7.5-9-7.5z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="14.5" cy="7" r="1.2"/></svg>',
     globe:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>',
@@ -218,7 +219,7 @@
       '<div class="abm-top"><p class="abm-title">Your account</p><button type="button" class="abm-x" aria-label="Close menu">'+ICON.x+'</button></div>'+
       '<div class="abm-hook" aria-hidden="true"></div>'+
       '<div id="abMe"></div>'+
-      '<div class="abm-nav" role="navigation" aria-label="Account pages">'+link('index.html','home','Home')+link('my-payments.html','pay','My payments')+link('my-orders.html','ord','My orders').replace('</span></a>','</span><i class="abm-badge" id="abRenewN" hidden></i></a>')+link('about.html','about','About us')+
+      '<div class="abm-nav" role="navigation" aria-label="Account pages">'+link('index.html','home','Home')+link('my-payments.html','pay','My payments')+link('my-orders.html','ord','My orders').replace('</span></a>','</span><i class="abm-badge" id="abRenewN" hidden></i></a>')+link('reviews.html','star','Reviews')+link('about.html','about','About us')+
         '<button type="button" class="abm-navb" data-ab-lang>'+ICON.globe+'<span lang="'+(isAr()?'en':'ar')+'">'+(isAr()?'English':'عربي')+'</span></button>'+
         '<button type="button" class="abm-navb" id="abColBtn" aria-expanded="false" aria-controls="abColors">'+ICON.paint+'<span>Card color</span><i class="abm-dot" id="abDot" aria-hidden="true"></i>'+ICON.chev+'</button>'+
         '<div class="abm-colors" id="abColors" hidden>'+swatches()+'</div>'+
@@ -377,7 +378,7 @@
           '<button type="button" class="abf-lang" data-ab-lang>🌐 <span lang="'+(isAr()?'en':'ar')+'">'+(isAr()?'English':'عربي')+'</span></button></div></div>'+
         '<div><h4>Services</h4><ul>'+li('streaming.html','Streaming')+li('music.html','Music')+li('ai-education.html','Gets the Work Done')+li('games.html','Games')+li('gift-cards.html','Gift Cards')+'</ul></div>'+
         '<div><h4>Your account</h4><ul>'+li('my-orders.html','My orders')+li('my-payments.html','My payments')+li('deposit.html','Add balance')+li('about.html','About us')+'</ul></div>'+
-        '<div><h4>Help</h4><ul>'+li('replacement.html','Replacement policy')+li('terms.html','Terms of service')+li('privacy.html','Privacy policy')+li('community.html','WhatsApp community')+'</ul></div>'+
+        '<div><h4>Help</h4><ul>'+li('reviews.html','Customer reviews')+li('replacement.html','Replacement policy')+li('terms.html','Terms of service')+li('privacy.html','Privacy policy')+li('community.html','WhatsApp community')+'</ul></div>'+
       '</div>'+
       '<div class="abf-bot"><span>© '+new Date().getFullYear()+' Al-Bayada · Lebanon</span><span>All prices in USD</span></div>';
     document.body.appendChild(f);

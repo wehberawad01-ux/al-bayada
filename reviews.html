@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><script src="i18n.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Customer reviews · Al-Bayada</title>
+<meta name="description" content="Real reviews from Al-Bayada customers in Lebanon: star ratings and notes on Netflix, Shahid, Spotify, ChatGPT, game top-ups, gift cards and more.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07050f; --panel:rgba(14,10,30,.82); --line:#2a2350; --fg:#f4f1ff; --muted:#a9a3c9;
+  --cyan:#22f0ff; --pink:#ff2bd6; --lime:#3dff7a; --yellow:#ffe14d; --err:#ff4d6d; --star:#ffd23d;
+  --pixel:'Press Start 2P','Courier New',monospace;
+  --body:'Rajdhani','Segoe UI',system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--fg);font:500 1.05rem/1.45 var(--body);min-height:100vh;overflow-x:hidden;
+  padding:env(safe-area-inset-top,0) max(16px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0) max(16px,env(safe-area-inset-left,0px))}
+.bg{position:fixed;inset:0;z-index:-1;background:
+  radial-gradient(ellipse 70% 45% at 15% 0,#3a0d5c88,transparent 70%),
+  radial-gradient(ellipse 60% 40% at 100% 100%,#0d3a5c77,transparent 70%),var(--bg)}
+.bg::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(#ffffff06 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,#ffffff06 1px,transparent 1px) 0 0/40px 40px;
+  -webkit-mask:linear-gradient(#000,transparent 80%);mask:linear-gradient(#000,transparent 80%)}
+.wrap{max-width:1120px;margin:0 auto;padding-bottom:50px}
+header{display:flex;align-items:center;padding-block:18px;gap:12px}
+.logo{font:800 1.45rem var(--body);color:var(--fg);text-decoration:none}
+.logo span{color:var(--lime);text-shadow:0 0 12px #3dff7a99}
+a:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+[hidden]{display:none!important}
+
+h1{font:clamp(1.3rem,3.6vw,2.3rem)/1.35 var(--pixel);letter-spacing:1px;margin:8px 0 6px;
+  text-shadow:0 0 8px #fff8,0 0 24px var(--cyan),3px 3px 0 var(--pink)}
+.sub{color:var(--muted);font-size:1.12rem;max-width:60ch}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,26px);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.label{font:.55rem/1.6 var(--pixel);letter-spacing:1.5px;color:var(--cyan);display:block;margin-bottom:10px}
+
+.top{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px;margin:26px 0 22px;align-items:start}
+.top>*{min-width:0}
+
+/* summary */
+.sum{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}
+.avg{text-align:center}
+.avg b{display:block;font:clamp(2.2rem,6vw,3rem) var(--pixel);color:var(--star);text-shadow:0 0 18px #ffd23d88}
+.avg small{display:block;color:var(--muted);font-size:.98rem;margin-top:8px}
+.stars{display:inline-flex;gap:2px;color:var(--star);letter-spacing:0;line-height:1}
+.stars i{font-style:normal}
+.stars i.off{color:#3a3360}
+.avg .stars{font-size:1.25rem;margin-top:10px}
+.bars{display:grid;gap:7px}
+.bar{display:grid;grid-template-columns:34px 1fr 30px;gap:10px;align-items:center;border:0;background:none;color:var(--fg);font:700 .98rem var(--body);cursor:pointer;padding:3px 6px;border-radius:8px;text-align:left}
+.bar:hover{background:#ffffff0a}
+.bar[aria-pressed=true]{background:#ffd23d1a;box-shadow:inset 0 0 0 1px #ffd23d66}
+.bar .tr{height:10px;border-radius:99px;background:#1b1638;overflow:hidden}
+.bar .fl{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ffb020,var(--star));box-shadow:0 0 10px #ffd23d66;width:0;transition:width .6s ease}
+.bar .n{color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+
+/* write box */
+.write{border-color:#ff2bd655;box-shadow:0 0 30px #ff2bd61a}
+.write h2{font:.8rem/1.5 var(--pixel);letter-spacing:1px;color:#fff;margin-bottom:6px}
+.write .lead{color:var(--muted);font-size:1rem;margin-bottom:14px}
+form{display:flex;flex-direction:column;gap:16px}
+.sel{width:100%;background:#05040c;border:2px solid var(--line);border-radius:10px;color:#fff;font:600 1.08rem var(--body);padding:11px 12px}
+.sel:focus{border-color:var(--cyan);outline:none;box-shadow:0 0 0 3px #22f0ff22}
+.pick{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.pick fieldset{border:0;padding:0;display:flex;flex-direction:row-reverse;gap:4px}
+.pick legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.pick input{position:absolute;opacity:0;width:1px;height:1px}
+.pick label{font-size:2.15rem;line-height:1;color:#3a3360;cursor:pointer;transition:transform .12s,color .12s,text-shadow .12s;padding:2px}
+.pick label:hover,.pick label:hover~label,.pick input:checked~label{color:var(--star);text-shadow:0 0 14px #ffd23d99}
+.pick label:hover{transform:scale(1.15)}
+.pick input:focus-visible+label{outline:2px solid var(--yellow);outline-offset:2px;border-radius:6px}
+.pick .say{font:.55rem/1.6 var(--pixel);letter-spacing:1px;color:var(--star);min-height:1em}
+textarea{width:100%;min-height:110px;resize:vertical;background:#05040c;border:2px solid var(--line);border-radius:10px;color:#fff;font:600 1.08rem/1.45 var(--body);padding:12px 14px}
+textarea:focus{border-color:var(--cyan);outline:none;box-shadow:0 0 0 3px #22f0ff22}
+textarea::placeholder{color:#5d5780}
+.cnt{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:.92rem;margin-top:6px}
+.hint{font-size:.92rem;font-weight:600;color:var(--err)}
+.hint:empty{display:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+.btn{border:0;border-radius:10px;padding:15px 20px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;transition:transform .1s,filter .2s}
+.btn[disabled]{opacity:.6;cursor:wait}
+.btn-main{font:.72rem var(--pixel);letter-spacing:2px;color:#041a0b;background:var(--lime);box-shadow:0 0 24px #3dff7a66,inset 0 -6px 0 #19a347}
+.btn-main:hover{filter:brightness(1.1)}
+.btn-main:active{transform:translateY(3px)}
+.btn-ghost{font:.52rem var(--pixel);letter-spacing:1px;background:#ffffff0d;color:#fff;border:2px solid var(--line)}
+.btn-ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+.btn-del{font:700 .98rem var(--body);background:none;color:#ff9aac;border:0;padding:8px 4px;cursor:pointer;text-decoration:underline}
+.msg{border-radius:12px;padding:14px 16px;font-weight:600;border:2px solid}
+.msg.ok{background:#3dff7a12;border-color:#3dff7a88;color:#c9ffd9}
+.msg.err{background:#ff4d6d12;border-color:#ff4d6d88;color:#ffc2cc}
+.msg.warn{background:#ffe14d10;border-color:#ffe14d88;color:#fff0a8}
+.guest{text-align:center;padding:10px 0 4px}
+.guest .big{font-size:2.4rem}
+.guest p{color:var(--muted);margin:8px auto 16px;max-width:40ch}
+
+/* list */
+.bar2{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:8px 0 14px}
+.bar2 h2{font:.8rem/1.5 var(--pixel);letter-spacing:1px}
+.ctrls{display:flex;gap:10px;flex-wrap:wrap}
+.ctrls .sel{width:auto;font-size:1rem;padding:9px 10px}
+.list{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.rv{display:flex;flex-direction:column;gap:10px;position:relative}
+.rv.mine{border-color:#22f0ff66}
+.rv.hid{opacity:.55;border-style:dashed}
+.who{display:flex;align-items:center;gap:12px}
+.av{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:.8rem var(--pixel);color:#05040c;background:var(--c,#22f0ff);box-shadow:0 0 14px color-mix(in srgb,var(--c,#22f0ff) 55%,transparent)}
+.who b{display:block;font-size:1.08rem;line-height:1.2}
+.who small{color:var(--muted);font-size:.9rem}
+.ver{display:inline-block;font-size:.8rem;font-weight:700;color:var(--lime);margin-left:6px;white-space:nowrap}
+.meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.meta .stars{font-size:1.15rem}
+.tag{font:.48rem/1.6 var(--pixel);letter-spacing:1px;padding:6px 9px;border-radius:7px;border:1px solid #ffffff33;color:#e9e4ff;background:#ffffff0a}
+.tag.gen{border-color:#3dff7a66;color:var(--lime)}
+.txt{color:#e6e2fb;font-size:1.06rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.reply{border-left:3px solid var(--lime);background:#3dff7a0d;padding:10px 12px;border-radius:0 10px 10px 0;font-size:1rem;color:#d9ffe4}
+.reply b{display:block;font:.48rem/1.6 var(--pixel);letter-spacing:1px;color:var(--lime);margin-bottom:4px}
+.adm{display:flex;gap:8px;flex-wrap:wrap;border-top:1px dashed var(--line);padding-top:10px}
+.adm button{font:700 .92rem var(--body);padding:7px 11px;border-radius:8px;border:1px solid var(--line);background:#ffffff08;color:#fff;cursor:pointer}
+.adm button:hover{border-color:var(--yellow);color:var(--yellow)}
+.mine-tag{position:absolute;top:14px;right:14px;font:.45rem var(--pixel);letter-spacing:1px;color:var(--cyan)}
+.empty{text-align:center;padding:40px 20px;grid-column:1/-1}
+.empty .big{font-size:2.6rem}
+.empty p{color:var(--muted);margin-top:8px}
+.more{display:flex;justify-content:center;margin-top:18px}
+
+@media (max-width:860px){.top{grid-template-columns:1fr}.list{grid-template-columns:1fr}}
+@media (max-width:480px){.sum{grid-template-columns:1fr}.pick label{font-size:1.9rem}}
+@media (prefers-reduced-motion:reduce){.bar .fl,.pick label{transition:none}}
+</style>
+<style id="abm-btn">/* menu button: same rules as account-menu.js, here so it looks right before the script loads */.abm-burger{position:relative;display:inline-block;width:44px;height:44px;flex:none;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);cursor:pointer;padding:0;vertical-align:middle;-webkit-tap-highlight-color:transparent}.abm-burger:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.26)}.abm-burger span,.abm-burger span::before,.abm-burger span::after{position:absolute;left:12px;height:2px;border-radius:2px;background:#fff;transition:width .25s ease}.abm-burger span{top:21px;width:20px}.abm-burger span::before,.abm-burger span::after{content:"";left:0}.abm-burger span::before{top:-6px;width:20px}.abm-burger span::after{top:6px;width:11px;background:#25d3a0}.abm-burger:hover span::after,.abm-burger[aria-expanded="true"] span::after{width:20px}.abm-burger:focus-visible{outline:2px solid #25d3a0;outline-offset:2px}@media (prefers-reduced-motion:reduce){.abm-burger span::after{transition:none}}</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<div class="wrap">
+<header>
+  <button type="button" class="abm-burger" data-ab-menu aria-label="Open account menu"><span></span></button>
+  <a class="logo" href="index.html">Al-<span>Bayada</span></a>
+</header>
+<main>
+  <h1>Reviews</h1>
+  <p class="sub">What our customers say about Al-Bayada and the services they bought. Real accounts, real stars.</p>
+
+  <div class="top">
+    <section class="panel" aria-labelledby="sumH">
+      <span class="label" id="sumH">Overall rating</span>
+      <div class="sum">
+        <div class="avg"><b id="avgN">–</b><span class="stars" id="avgS" aria-hidden="true"></span><small id="avgC">Loading…</small></div>
+        <div class="bars" id="bars" role="group" aria-label="Filter by stars"></div>
+      </div>
+    </section>
+
+    <section class="panel write" id="write" aria-labelledby="wH">
+      <h2 id="wH">Write a review</h2>
+      <p class="lead">Rate the whole shop, or one service you bought.</p>
+      <div id="wBox"><p class="lead">Loading…</p></div>
+    </section>
+  </div>
+
+  <section aria-labelledby="lH">
+    <div class="bar2">
+      <h2 id="lH">All reviews</h2>
+      <div class="ctrls">
+        <select class="sel" id="fItem" aria-label="Show reviews for"></select>
+        <select class="sel" id="fSort" aria-label="Sort reviews">
+          <option value="new">Newest first</option>
+          <option value="high">Highest rating</option>
+          <option value="low">Lowest rating</option>
+        </select>
+      </div>
+    </div>
+    <div class="list" id="list"></div>
+    <div class="more"><button type="button" class="btn btn-ghost" id="more" hidden>Show more</button></div>
+  </section>
+</main>
+</div>
+
+<script src="account-menu.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+var SUPABASE_URL = "https://omurffwapvyetkecisgt.supabase.co";
+var SUPABASE_ANON_KEY = "sb_publishable_uWOJv4_lNj_grVI01JI3cA_axTTI90o";
+(function(){
+  var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  var GEN = '__general';
+  var SAY = ['', 'Bad', 'Not great', 'OK', 'Good', 'Amazing!'];
+  var COLORS = ['#22f0ff','#ff2bd6','#3dff7a','#ffe14d','#a78bfa','#ff8a3d','#5fd6ff','#ff6b9a'];
+  var all = [], products = [], me = null, isAdmin = false, shown = 10;
+  var f = { item: 'all', stars: 0, sort: 'new' };
+  var $ = function(id){ return document.getElementById(id) };
+
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]}) }
+  function missing(e){ var m=(((e&&e.message)||'')+' '+((e&&e.code)||'')).toLowerCase(); return m.indexOf('42p01')>-1||m.indexOf('does not exist')>-1||m.indexOf('schema cache')>-1||m.indexOf('pgrst2')>-1 }
+  function starsHTML(n){ var s=''; for(var i=1;i<=5;i++) s += '<i'+(i<=Math.round(n)?'':' class="off"')+'>★</i>'; return s }
+  function fmtDate(d){ return new Date(d).toLocaleDateString('en-GB',{timeZone:'Asia/Beirut',day:'numeric',month:'short',year:'numeric'}) }
+  function initials(n){ var p = String(n||'?').split(/\s+/).filter(function(w){ return /^\p{L}/u.test(w) }); return ((p[0]||'?')[0] + ((p[1]||'')[0]||'')).toUpperCase() }
+  function colorFor(s){ var h=0; s=String(s||''); for(var i=0;i<s.length;i++) h=(h*31+s.charCodeAt(i))|0; return COLORS[Math.abs(h)%COLORS.length] }
+  function itemOf(r){ return r.service || GEN }
+  function itemName(k){ return k===GEN ? 'Al-Bayada (general)' : k }
+
+  // ---------- summary ----------
+  function summary(){
+    var pool = all.filter(function(r){ return !r.hidden && (f.item==='all' || itemOf(r)===f.item) });
+    var n = pool.length, sum = 0, cnt = [0,0,0,0,0,0];
+    pool.forEach(function(r){ sum += r.rating; cnt[r.rating]++ });
+    var avg = n ? sum/n : 0;
+    $('avgN').textContent = n ? avg.toFixed(1) : '–';
+    $('avgS').innerHTML = starsHTML(avg);
+    $('avgC').textContent = n ? (n===1 ? '1 review' : n+' reviews') : 'No reviews yet';
+    $('avgN').setAttribute('aria-label', n ? 'Average '+avg.toFixed(1)+' out of 5' : 'No reviews yet');
+    var h = '';
+    for(var s=5;s>=1;s--){
+      var p = n ? Math.round(cnt[s]/n*100) : 0;
+      h += '<button type="button" class="bar" data-s="'+s+'" aria-pressed="'+(f.stars===s)+'" aria-label="'+s+' stars: '+cnt[s]+' reviews">'+
+           '<span>'+s+' ★</span><span class="tr"><span class="fl" style="width:'+p+'%"></span></span><span class="n">'+cnt[s]+'</span></button>';
+    }
+    $('bars').innerHTML = h;
+  }
+
+  // ---------- filter menu ----------
+  function fillFilter(){
+    var keys = {}; all.forEach(function(r){ if(!r.hidden || isAdmin) keys[itemOf(r)] = 1 });
+    var list = Object.keys(keys).filter(function(k){ return k!==GEN }).sort();
+    var cur = f.item;
+    if(cur!=='all' && cur!==GEN && list.indexOf(cur)<0) list.push(cur);
+    $('fItem').innerHTML = '<option value="all">All products</option><option value="'+GEN+'">Al-Bayada (general)</option>'+
+      list.map(function(k){ return '<option value="'+esc(k)+'">'+esc(k)+'</option>' }).join('');
+    $('fItem').value = cur;
+  }
+
+  // ---------- list ----------
+  function render(){
+    summary();
+    var rows = all.filter(function(r){
+      if(r.hidden && !isAdmin && !(me && r.user_id===me.id)) return false;
+      if(f.item!=='all' && itemOf(r)!==f.item) return false;
+      if(f.stars && r.rating!==f.stars) return false;
+      return true;
+    });
+    rows.sort(function(a,b){
+      if(f.sort==='high' && a.rating!==b.rating) return b.rating-a.rating;
+      if(f.sort==='low' && a.rating!==b.rating) return a.rating-b.rating;
+      return new Date(b.created_at)-new Date(a.created_at);
+    });
+    $('lH').textContent = f.item==='all' ? 'All reviews' : 'Reviews: '+itemName(f.item);
+    if(!rows.length){
+      $('list').innerHTML = '<div class="panel empty"><div class="big" aria-hidden="true">⭐</div><p>'+
+        (all.length ? 'No reviews match this filter.' : 'No reviews yet. Be the first to write one!')+'</p></div>';
+      $('more').hidden = true; return;
+    }
+    $('list').innerHTML = rows.slice(0, shown).map(card).join('');
+    $('more').hidden = rows.length <= shown;
+  }
+  function card(r){
+    var mine = me && r.user_id===me.id;
+    var c = colorFor(r.author_name + r.member_no);
+    return '<article class="panel rv'+(mine?' mine':'')+(r.hidden?' hid':'')+'" data-id="'+r.id+'">'+
+      (mine ? '<span class="mine-tag">YOUR REVIEW</span>' : '')+
+      '<div class="who"><div class="av" style="--c:'+c+'" aria-hidden="true">'+esc(initials(r.author_name))+'</div>'+
+        '<div><b data-no-ar dir="auto">'+esc(r.author_name)+'</b>'+
+        '<small>'+fmtDate(r.created_at)+(r.updated_at?' <span>· edited</span>':'')+'</small>'+
+        (r.verified ? '<span class="ver" title="Has a completed order with us">✓ Verified buyer</span>' : '')+'</div></div>'+
+      '<div class="meta"><span class="stars" role="img" aria-label="'+r.rating+' out of 5 stars">'+starsHTML(r.rating)+'</span>'+
+        '<span class="tag'+(r.service?'':' gen')+'">'+(r.service ? '<span data-no-ar dir="auto">'+esc(r.service)+'</span>' : 'GENERAL')+'</span>'+
+        (r.hidden ? '<span class="tag">HIDDEN</span>' : '')+'</div>'+
+      '<p class="txt" data-no-ar dir="auto">'+esc(r.body)+'</p>'+
+      (r.admin_reply ? '<div class="reply"><b>REPLY FROM AL-BAYADA</b><span data-no-ar dir="auto">'+esc(r.admin_reply)+'</span></div>' : '')+
+      (mine ? '<div class="row"><button type="button" class="btn-del" data-edit="'+r.id+'" style="color:var(--cyan)">Edit</button><button type="button" class="btn-del" data-del="'+r.id+'">Delete</button></div>' : '')+
+      (isAdmin ? '<div class="adm"><button type="button" data-hide="'+r.id+'">'+(r.hidden?'👁 Show':'🙈 Hide')+'</button>'+
+        '<button type="button" data-reply="'+r.id+'">💬 '+(r.admin_reply?'Edit reply':'Reply')+'</button>'+
+        (mine ? '' : '<button type="button" data-del="'+r.id+'">🗑 Delete</button>')+'</div>' : '')+
+    '</article>';
+  }
+
+  // ---------- write box ----------
+  function productOptions(sel){
+    var by = {};
+    products.forEach(function(p){ (by[p.category||'Other'] = by[p.category||'Other'] || []).push(p.service) });
+    var h = '<option value="'+GEN+'">⭐ Al-Bayada in general</option>';
+    Object.keys(by).forEach(function(cat){
+      h += '<optgroup label="'+esc(cat)+'">'+by[cat].map(function(s){ return '<option value="'+esc(s)+'" data-no-ar dir="auto">'+esc(s)+'</option>' }).join('')+'</optgroup>';
+    });
+    return h;
+  }
+  function myReview(item){ return me && all.filter(function(r){ return r.user_id===me.id && itemOf(r)===item })[0] }
+  function writeBox(note){
+    if(!me){
+      $('wBox').innerHTML = '<div class="guest"><div class="big" aria-hidden="true">✍️</div><p>Log in to rate us. Reviews are tied to real accounts so everyone can trust them.</p>'+
+        '<div class="row" style="justify-content:center"><a class="btn btn-main" href="login.html?next=reviews.html">LOG IN</a><a class="btn btn-ghost" href="login.html?mode=signup&next=reviews.html">SIGN UP</a></div></div>';
+      return;
+    }
+    $('wBox').innerHTML = (note||'')+
+      '<form id="wf" novalidate>'+
+        '<div><label class="label" for="wItem">What are you reviewing?</label><select class="sel" id="wItem">'+productOptions()+'</select></div>'+
+        '<div><span class="label" id="starL">Your rating</span><div class="pick"><fieldset aria-labelledby="starL"><legend>Your rating</legend>'+
+          [5,4,3,2,1].map(function(s){ return '<input type="radio" name="st" id="st'+s+'" value="'+s+'"><label for="st'+s+'" title="'+SAY[s]+'" aria-label="'+s+' star'+(s>1?'s':'')+', '+SAY[s]+'">★</label>' }).join('')+
+          '</fieldset><span class="say" id="say" aria-live="polite"></span></div></div>'+
+        '<div><label class="label" for="wTxt">Your note</label><textarea id="wTxt" maxlength="600" placeholder="How was the service? Fast delivery, account working, good support…"></textarea>'+
+          '<div class="cnt"><span class="hint" id="wErr" role="alert"></span><span id="wCnt">0 / 600</span></div></div>'+
+        '<div class="row"><button class="btn btn-main" type="submit" id="wGo">POST REVIEW</button><button type="button" class="btn-del" id="wDel" hidden>Delete my review</button></div>'+
+      '</form>';
+    var start = (f.item!=='all') ? f.item : GEN;
+    var opt = [].filter.call($('wItem').options, function(o){ return o.value===start })[0];
+    if(!opt && start!==GEN){ var o = document.createElement('option'); o.value = start; o.textContent = start; $('wItem').appendChild(o) }
+    $('wItem').value = start;
+    loadMine();
+    $('wItem').addEventListener('change', loadMine);
+    $('wTxt').addEventListener('input', function(){ $('wCnt').textContent = this.value.length+' / 600'; $('wErr').textContent = '' });
+    $('wf').addEventListener('change', function(e){ if(e.target.name==='st'){ $('say').textContent = SAY[e.target.value]; $('wErr').textContent = '' } });
+    $('wf').addEventListener('submit', submit);
+    $('wDel').addEventListener('click', function(){ var r = myReview($('wItem').value); if(r) del(r.id) });
+  }
+  function loadMine(){
+    var r = myReview($('wItem').value);
+    [].forEach.call(document.querySelectorAll('input[name=st]'), function(i){ i.checked = r ? Number(i.value)===r.rating : false });
+    $('say').textContent = r ? SAY[r.rating] : '';
+    $('wTxt').value = r ? r.body : '';
+    $('wCnt').textContent = $('wTxt').value.length+' / 600';
+    $('wGo').textContent = r ? 'UPDATE REVIEW' : 'POST REVIEW';
+    $('wDel').hidden = !r;
+  }
+  async function submit(e){
+    e.preventDefault();
+    var st = document.querySelector('input[name=st]:checked');
+    var body = $('wTxt').value.trim();
+    var item = $('wItem').value;
+    if(!st){ $('wErr').textContent = 'Pick 1 to 5 stars.'; return }
+    if(body.length < 3){ $('wErr').textContent = 'Write a short note (at least a few words).'; $('wTxt').focus(); return }
+    var btn = $('wGo'); btn.disabled = true; btn.textContent = 'SAVING…';
+    var payload = { rating: Number(st.value), body: body, service: item===GEN ? null : item };
+    var old = myReview(item), r;
+    if(old) r = await sb.from('reviews').update(payload).eq('id', old.id).select().single();
+    else r = await sb.from('reviews').insert(payload).select().single();
+    btn.disabled = false;
+    if(r.error){
+      var dup = /duplicate|unique/i.test(r.error.message||'');
+      $('wErr').textContent = dup ? 'You already reviewed this. Refresh the page to edit it.' : missing(r.error) ? 'Reviews are not switched on yet. Try again later.' : 'Could not save. Check your internet and try again.';
+      btn.textContent = old ? 'UPDATE REVIEW' : 'POST REVIEW'; return;
+    }
+    all = all.filter(function(x){ return x.id!==r.data.id }); all.unshift(r.data);
+    f.item = itemOf(r.data); f.stars = 0; shown = 10;
+    fillFilter(); render();
+    writeBox('<div class="msg ok" role="status" style="margin-bottom:14px">Thanks! Your review is '+(old?'updated':'posted')+' ⭐</div>');
+  }
+  async function del(id){
+    if(!confirm('Delete this review? This cannot be undone.')) return;
+    var r = await sb.from('reviews').delete().eq('id', id);
+    if(r.error){ alert('Could not delete. Try again.'); return }
+    all = all.filter(function(x){ return x.id!==id });
+    fillFilter(); render(); writeBox();
+  }
+
+  // ---------- events ----------
+  $('bars').addEventListener('click', function(e){ var b = e.target.closest('[data-s]'); if(!b) return; var s = Number(b.dataset.s); f.stars = f.stars===s ? 0 : s; shown = 10; render() });
+  $('fItem').addEventListener('change', function(){ f.item = this.value; f.stars = 0; shown = 10; render();
+    if($('wItem') && f.item!=='all' && [].some.call($('wItem').options, function(o){ return o.value===f.item })){ $('wItem').value = f.item; loadMine() } });
+  $('fSort').addEventListener('change', function(){ f.sort = this.value; render() });
+  $('more').addEventListener('click', function(){ shown += 10; render() });
+  $('list').addEventListener('click', async function(e){
+    var b;
+    if((b = e.target.closest('[data-edit]'))){
+      var r = all.filter(function(x){ return x.id==b.dataset.edit })[0]; if(!r || !$('wItem')) return;
+      var k = itemOf(r);
+      if(![].some.call($('wItem').options, function(o){ return o.value===k })){ var o = document.createElement('option'); o.value = k; o.textContent = k; $('wItem').appendChild(o) }
+      $('wItem').value = k; loadMine(); $('write').scrollIntoView({behavior:'smooth', block:'start'}); setTimeout(function(){ $('wTxt').focus() }, 400); return;
+    }
+    if((b = e.target.closest('[data-del]'))){ del(Number(b.dataset.del)); return }
+    if((b = e.target.closest('[data-hide]'))){
+      var x = all.filter(function(r){ return r.id==b.dataset.hide })[0]; if(!x) return;
+      var u = await sb.from('reviews').update({ hidden: !x.hidden }).eq('id', x.id).select().single();
+      if(u.error){ alert('Could not change it. Try again.'); return } x.hidden = u.data.hidden; render(); return;
+    }
+    if((b = e.target.closest('[data-reply]'))){
+      var y = all.filter(function(r){ return r.id==b.dataset.reply })[0]; if(!y) return;
+      var t = prompt('Reply from Al-Bayada (leave empty to remove the reply):', y.admin_reply || '');
+      if(t === null) return;
+      var v = await sb.from('reviews').update({ admin_reply: t.trim() || null }).eq('id', y.id).select().single();
+      if(v.error){ alert('Could not save the reply. Try again.'); return } y.admin_reply = v.data.admin_reply; render();
+    }
+  });
+
+  // ---------- load ----------
+  (async function(){
+    var q = (location.search.match(/[?&]item=([^&]+)/) || [])[1];
+    if(q){ try{ f.item = decodeURIComponent(q.replace(/\+/g,' ')) }catch(e){} if(/^general$/i.test(f.item)) f.item = GEN }
+    var s = await sb.auth.getSession(); me = s.data.session && s.data.session.user || null;
+    var res = await Promise.all([
+      sb.from('reviews').select('id,user_id,author_name,member_no,service,rating,body,verified,hidden,admin_reply,created_at,updated_at').order('created_at',{ascending:false}).limit(1000),
+      sb.from('catalog').select('service,category').eq('active', true).limit(2000),
+      me ? sb.rpc('is_admin') : Promise.resolve({ data:false })
+    ]);
+    isAdmin = !res[2].error && res[2].data === true;
+    if(res[1].data){
+      var seen = {};
+      res[1].data.forEach(function(p){ if(!seen[p.service]){ seen[p.service] = 1; products.push(p) } });
+    }
+    if(res[0].error){
+      $('list').innerHTML = '<div class="panel empty"><div class="big" aria-hidden="true">'+(missing(res[0].error)?'🚧':'⚠️')+'</div><p>'+
+        (missing(res[0].error) ? 'Reviews are being set up. Come back soon!' : 'Could not load reviews. Check your internet and refresh the page.')+'</p></div>';
+      $('avgC').textContent = '';
+    } else {
+      all = res[0].data || [];
+    }
+    fillFilter(); render(); writeBox();
+    if(location.hash==='#write') setTimeout(function(){ $('write').scrollIntoView({block:'start'}) }, 50);
+  })();
+})();
+</script>
+</body>
+</html>
