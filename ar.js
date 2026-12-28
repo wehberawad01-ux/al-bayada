@@ -23,6 +23,7 @@ var D = {
 "STREAMING":"بث","MOVIE NIGHT":"سهرة أفلام","Your couch called. It says you're not leaving till the season finale.":"الكنبة اتصلت. بتقول إنك مش رح تقوم قبل آخر حلقة بالموسم.",
 "Netflix, Shahid, OSN+, Disney+, Prime Video and more.":"Netflix، Shahid، OSN+، Disney+، Prime Video وغيرها.","Get Streaming":"اشترك بالبث",
 "SOUND ON":"علّي الصوت","Life is better with the volume up and the ads off.":"الحياة أحلى والصوت عالي والإعلانات مسكّرة.","Spotify, Anghami and more.":"Spotify، Anghami وغيرها.","Get Music Plans":"اشتراكات الموسيقى",
+"Bundles":"الباقات المجمّعة","Student Bundle":"باقة الطلاب","Two study helpers and lots of storage, one price.":"مساعدَين للدراسة ومساحة تخزين كبيرة، بسعر واحد.","Private account, 1 month":"حساب خاص، شهر واحد","2 TB Google One storage":"مساحة 2 TB على Google One","for 1 month":"لشهر واحد","Get the bundle":"اطلب الباقة","ChatGPT Plus (private) + Gemini Pro + 2 TB Google One":"ChatGPT Plus (حساب خاص) + Gemini Pro + 2 TB Google One","Order Student Bundle":"اطلب باقة الطلاب",
 "BRAIN BOOST":"شحنة ذكاء","Homework, emails, ideas — your new brain has a monthly plan.":"واجبات، إيميلات، أفكار. عقلك الجديد صار إله اشتراك شهري.","ChatGPT, Canva, Gemini and more.":"ChatGPT، Canva، Gemini وغيرها.","AI, education, editing and more.":"ذكاء اصطناعي، تعليم، مونتاج وغيرها.","Get AI Plans":"اشتراكات الذكاء الاصطناعي",
 "GAME ZONE":"منطقة الألعاب","One top-up away from legendary.":"شحنة وحدة وبتصير أسطورة.","Minecraft · PUBG · Brawl Stars · Free Fire · Roblox and more.":"Minecraft · PUBG · Brawl Stars · Free Fire · Roblox وغيرها.","Top Up Now":"اشحن الآن",
 "GIFT CARDS":"بطاقات هدايا","Gift Cards":"بطاقات الهدايا","GIFT DROP":"هدية جاهزة","No wrapping paper, no shipping — just the perfect gift in one tap.":"بلا تغليف وبلا شحن. الهدية المثالية بكبسة وحدة.","PlayStation, Xbox, Steam, iTunes, Google Play and more.":"PlayStation، Xbox، Steam، iTunes، Google Play وغيرها.","Get Gift Cards":"اطلب بطاقة هدية",
@@ -310,6 +311,7 @@ function date(s){ return s.replace(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|N
 function days(n){ n = Number(n); return n===1 ? 'يوم واحد' : n===2 ? 'يومين' : n<=10 ? n+' أيام' : n+' يوم' }
 
 var P = [
+  [/^Save \$([\d.]+)$/, function(m){ return 'وفّر $'+m[1] }],
   [/^(\d+) reviews$/, function(m){ return m[1]+' رأي' }],
   [/^from (\d+) reviews$/, function(m){ return 'من '+m[1]+' رأي' }],
   [/^Reviews: (.+)$/, function(m){ return 'الآراء: '+tr(m[1]) }],

@@ -17,6 +17,8 @@
       Object.keys(P.tabs).forEach(function(tab){ (P.tabs[tab].rows||[]).forEach(function(r){ if(r[3] && r[3].off) return; add(tab, [tab, r[0], r[1]], r[0]+', '+r[1], r[2]) }) });  // off = shown as Unavailable, can't be ordered
     } else if(page==='music' || page==='games' || page==='gifts'){
       (it.p||[]).forEach(function(r){ add('', [r[0]], r[0], r[1]) });
+    } else if(page==='bundles'){  // it.inc = what's inside, so the order and the admin panel say it too
+      (it.p||[]).forEach(function(r){ add(it.inc, [r[0]], r[0], r[1]) });
     } else if(page==='ai'){
       var g = group(it.pn);
       (it.p||[]).forEach(function(r){ add(g, [r[0]], r[0], r[1]) });
@@ -304,6 +306,7 @@
     })();
   }
   API.open = open;
+  API.catalog = function(){ return freshCatalog() };  // {item_key:[price, on sale]} or null when offline
 
   /* ---------- live prices: the admin price editor changes the database price list (catalog),
      and every page shows those prices instead of the ones written in the page. Plans the admin
@@ -344,7 +347,7 @@
         var tabs = Object.keys(P.tabs);
         if(!P.tabs[P.tab]) P.tab = tabs[0];
         if(!tabs.length) it.prices = null;
-      } else if(page==='music' || page==='games' || page==='gifts' || page==='ai'){
+      } else if(page==='music' || page==='games' || page==='gifts' || page==='ai' || page==='bundles'){
         if(it.p){ it.p = it.p.filter(function(r){ return fix(page+'|'+it.n+'|'+r[0], r, 1) !== 'drop' }); if(!it.p.length) delete it.p }
         if(page==='ai' && typeof it.priv === 'string'){
           var dur = it.priv.split('·').slice(1).join('·').trim() || 'Private';

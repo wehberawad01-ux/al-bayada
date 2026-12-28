@@ -129,6 +129,7 @@ insert into public.catalog (item_key, service, label, price_usd, category) value
   ('gifts|Razer Gold|$20 card', 'Razer Gold', '$20 card', 20.00, 'Gift Cards'),
   ('gifts|Razer Gold|$100 card', 'Razer Gold', '$100 card', 100.00, 'Gift Cards'),
   ('gifts|Roblox|$10 card', 'Roblox', '$10 card', 10.00, 'Gift Cards'),
-  ('gifts|Roblox|$50 card', 'Roblox', '$50 card', 50.00, 'Gift Cards')
+  ('gifts|Roblox|$50 card', 'Roblox', '$50 card', 50.00, 'Gift Cards'),
+  ('bundles|Student Bundle|1 month', 'Student Bundle', 'ChatGPT Plus (private) + Gemini Pro + 2 TB Google One, 1 month', 20.00, 'Bundles')
 on conflict (item_key) do update set service = excluded.service, label = excluded.label, category = excluded.category;
 commit;
