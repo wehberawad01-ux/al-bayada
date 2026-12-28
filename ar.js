@@ -311,7 +311,6 @@ function date(s){ return s.replace(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|N
 function days(n){ n = Number(n); return n===1 ? 'يوم واحد' : n===2 ? 'يومين' : n<=10 ? n+' أيام' : n+' يوم' }
 
 var P = [
-  [/^Save \$([\d.]+)$/, function(m){ return 'وفّر $'+m[1] }],
   [/^(\d+) reviews$/, function(m){ return m[1]+' رأي' }],
   [/^from (\d+) reviews$/, function(m){ return 'من '+m[1]+' رأي' }],
   [/^Reviews: (.+)$/, function(m){ return 'الآراء: '+tr(m[1]) }],
