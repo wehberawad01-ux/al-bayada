@@ -41,8 +41,7 @@
 '.abm .abm-photo{width:74px;height:92px;border-radius:10px;display:grid;place-items:center;overflow:hidden;background:var(--ci);color:var(--cf);font:400 2.5rem/1 Impact,"Arial Black",sans-serif;box-shadow:0 0 0 3px rgba(255,255,255,.4),0 4px 10px -4px rgba(0,0,0,.45)}',
 '.abm .abm-photo img{width:100%;height:100%;object-fit:cover;display:block}',
 '.abm .abm-photo svg{width:46px;height:46px;fill:var(--cf);margin-top:14px}',
-'.abm .abm-c-logo{font-weight:600;font-size:1rem;letter-spacing:.3px;opacity:.85}',
-'.abm .abm-c-logo b{font-weight:800}',
+'.abm .abm-c-logo{display:block;width:109px;height:28px;background:currentColor;opacity:.9;-webkit-mask:url(logo-white.svg) left center/contain no-repeat;mask:url(logo-white.svg) left center/contain no-repeat}',
 '.abm .abm-c-name{font:400 1.5rem/1.05 Impact,"Arial Black","Haettenschweiler",sans-serif;letter-spacing:.4px;overflow-wrap:anywhere}',
 '.abm .abm-c-line{margin-top:4px;font-size:.84rem;opacity:.78;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
 '.abm .abm-c-line.wrap{white-space:normal}',
@@ -318,7 +317,7 @@
     me = null;
     document.getElementById('abMe').innerHTML =
       card(
-        '<div class="abm-c-top"><span class="abm-c-logo">Al-<b>Bayada</b></span></div>'+
+        '<div class="abm-c-top"><span class="abm-c-logo" role="img" aria-label="Al-Bayada"></span></div>'+
         '<div class="abm-c-id"><span class="abm-photo">'+ICON.guest+'</span><div>'+
           '<p class="abm-c-name">Guest</p>'+
           '<p class="abm-c-line wrap">Log in to see your balance, payments and orders.</p>'+
@@ -340,7 +339,7 @@
     if(!picked && COLORS[md.card_color]){ try{ localStorage.setItem(CK, md.card_color) }catch(e){} }
     document.getElementById('abMe').innerHTML =
       card(
-        '<div class="abm-c-top"><span class="abm-c-logo">Al-<b>Bayada</b></span><span class="abm-owner" id="abOwner"'+(no===1?'':' hidden')+'>Owner</span></div>'+
+        '<div class="abm-c-top"><span class="abm-c-logo" role="img" aria-label="Al-Bayada"></span><span class="abm-owner" id="abOwner"'+(no===1?'':' hidden')+'>Owner</span></div>'+
         '<div class="abm-c-id"><span class="abm-photo">'+(pic ? '<img src="'+esc(pic)+'" alt="Profile photo" referrerpolicy="no-referrer">' : '<span aria-hidden="true">'+esc((name[0]||'A').toUpperCase())+'</span>')+'</span><div>'+
           '<p class="abm-c-name">'+esc(name)+'</p>'+
           '<p class="abm-c-line" title="'+esc(u.email||'')+'">'+esc(u.email||'')+'</p>'+
@@ -372,7 +371,7 @@
     function li(h, t){ return '<li><a href="'+h+'">'+t+'</a></li>' }
     f.innerHTML =
       '<div class="abf-in">'+
-        '<div><a class="abf-logo" href="index.html">Al-<b>Bayada</b></a>'+
+        '<div><a class="abf-logo" href="index.html"><img src="logo.svg" alt="Al-Bayada" width="156" height="40" style="display:block;width:156px;height:auto"></a>'+
           '<p class="abf-about">Streaming, music, AI tools, game top-ups and gift cards. Add balance with Whish and order any time.</p>'+
           '<div class="abf-btns"><a class="abf-wa" href="https://wa.me/'+WA+'" target="_blank" rel="noopener">'+ICON.wa+'<span>WhatsApp 71 799 990</span></a>'+
           '<button type="button" class="abf-lang" data-ab-lang>🌐 <span lang="'+(isAr()?'en':'ar')+'">'+(isAr()?'English':'عربي')+'</span></button></div></div>'+

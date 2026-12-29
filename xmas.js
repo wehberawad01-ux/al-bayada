@@ -20,7 +20,7 @@
 '@keyframes xm-sway{50%{transform:rotate(-5deg)}}',
 /* hat on the logo */
 '.xm-hatted{position:relative;display:inline-block}',
-'.xm-hat{position:absolute;left:-13px;top:-19px;width:34px;height:30px;transform:rotate(-20deg);pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}',
+'.xm-hat{position:absolute;left:-9px;top:-14px;width:24px;height:21px;transform:rotate(-20deg);pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}',
 /* sleigh */
 '.xm-sleigh{position:fixed;left:0;top:0;z-index:44;width:min(440px,78vw);pointer-events:none;will-change:transform;filter:drop-shadow(0 0 10px #ff2bd6aa)}',
 '.xm-sleigh svg{display:block;width:100%;height:auto;overflow:visible}',
