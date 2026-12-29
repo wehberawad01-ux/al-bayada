@@ -153,14 +153,12 @@ dialog .bar{display:flex;justify-content:flex-end;padding:8px}
 
 <main>
   <h1>ADD BALANCE</h1>
-  <p class="sub">Send money with Whish, upload the receipt screenshot, and we add it to your balance once we confirm it arrived.</p>
 
   <div id="notice" style="margin-top:18px"></div>
 
   <section id="gate" class="panel gate" hidden>
     <div style="font-size:2.4rem" aria-hidden="true">🔒</div>
     <h2 class="label" style="font-size:.7rem;color:#fff">LOG IN TO ADD BALANCE</h2>
-    <p>Your balance is saved to your account, so log in or create one first (it takes 30 seconds).</p>
     <a class="btn btn-main" href="login.html?next=deposit.html">LOG IN ▶</a>
   </section>
 
@@ -179,16 +177,11 @@ dialog .bar{display:flex;justify-content:flex-end;padding:8px}
             <div><span class="label">STEP 1 · SEND WITH WHISH</span><div style="font-weight:700;font-size:1.1rem">Send the money to this Whish account</div></div></div>
           <div class="num"><b id="wNum">71 799 990</b><button type="button" class="copy" id="copyNum">COPY</button></div>
           <p class="to">Name on the account: <b id="wName" style="color:#fff">Al-Bayada</b></p>
-          <ol class="steps">
-            <li>Open the Whish app and send any amount to the number above.</li>
-            <li>Take a screenshot of the receipt. The amount, the date and the reference must be visible.</li>
-            <li>Fill the form and upload the screenshot. We check it and add the balance.</li>
-          </ol>
         </section>
       </div>
 
       <section class="panel" aria-label="Deposit form">
-        <span class="label">STEP 2 · TELL US WHAT YOU SENT</span>
+        <span class="label">STEP 2 · TRANSFER DETAILS</span>
         <form id="form" novalidate>
           <div class="field">
             <label for="amount">AMOUNT YOU SENT</label>
@@ -219,8 +212,7 @@ dialog .bar{display:flex;justify-content:flex-end;padding:8px}
 
           <div class="field">
             <label for="ref">TRANSACTION REFERENCE <span class="opt">(OPTIONAL)</span></label>
-            <div class="inp"><input id="ref" type="text" autocomplete="off" placeholder="The reference number on the Whish receipt"></div>
-            <div class="help">Adding it helps us find your transfer faster.</div>
+            <div class="inp"><input id="ref" type="text" autocomplete="off" placeholder="Reference number"></div>
             <div class="hint"></div>
           </div>
 
@@ -230,13 +222,13 @@ dialog .bar{display:flex;justify-content:flex-end;padding:8px}
               <input id="file" type="file" accept="image/png,image/jpeg,image/webp" aria-label="Upload the receipt screenshot">
               <span class="ic" id="dropIc" aria-hidden="true">📸</span>
               <img id="thumb" alt="" hidden>
-              <span><strong id="dropT">Tap to upload the screenshot</strong><span id="dropS">PNG or JPG, up to 15 MB</span></span>
+              <span><strong id="dropT">Tap to upload the screenshot</strong><span id="dropS">Amount and date must show</span></span>
             </label>
             <div class="hint"></div>
           </div>
 
           <div class="field">
-            <label class="check"><input type="checkbox" id="confirm"> I sent this money to the Whish number above, and the screenshot is my own transfer.</label>
+            <label class="check"><input type="checkbox" id="confirm"> This is my own transfer.</label>
             <div class="hint"></div>
           </div>
 
@@ -406,10 +398,10 @@ var WA = "96171799990";
 
       var dep = ins.data;
       var waText = 'Hi Al-Bayada, I just sent a Whish deposit of ' + money(a,cur) + ' (deposit #' + dep.id + '). Please confirm it.';
-      say('ok','<b>Deposit #'+dep.id+' received!</b> We\'ll check it and add '+esc(money(a,cur))+' to your balance. You\'ll see the status below.'+
-        '<br><a class="btn btn-wa" href="https://wa.me/'+WA+'?text='+encodeURIComponent(waText)+'" target="_blank" rel="noopener">💬 Tell us on WhatsApp (faster)</a>');
+      say('ok','<b>Deposit #'+dep.id+' received!</b> Waiting for review.'+
+        '<br><a class="btn btn-wa" href="https://wa.me/'+WA+'?text='+encodeURIComponent(waText)+'" target="_blank" rel="noopener">💬 Tell us on WhatsApp</a>');
       $('form').reset(); $('date').value = today; file = null;
-      $('thumb').hidden = true; $('dropIc').hidden = false; $('dropT').textContent='Tap to upload the screenshot'; $('dropS').textContent='PNG or JPG, up to 15 MB';
+      $('thumb').hidden = true; $('dropIc').hidden = false; $('dropT').textContent='Tap to upload the screenshot'; $('dropS').textContent='Amount and date must show';
       if(user.user_metadata && user.user_metadata.phone) $('sender').value = fmtPhone(user.user_metadata.phone);
       document.querySelector('.seg button[data-cur=USD]').click();
       window.scrollTo({top:0,behavior:'smooth'});
@@ -464,7 +456,7 @@ var WA = "96171799990";
     user = s.data.session && s.data.session.user;
     if(!user){ $('gate').hidden = false; return; }
     var md = user.user_metadata || {};
-    $('who').textContent = (md.full_name || md.name || user.email) + ' · available to spend on any service';
+    $('who').textContent = (md.full_name || md.name || user.email);
     if(md.phone) $('sender').value = fmtPhone(md.phone);
     $('app').hidden = false;
     load();
