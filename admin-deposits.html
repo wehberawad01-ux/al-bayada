@@ -159,6 +159,11 @@ dt{color:var(--muted)}dd{overflow-wrap:anywhere}
 .act select,.act textarea{border:1px solid var(--line);font-weight:600}
 .act textarea{resize:vertical;min-height:38px;font-size:.9rem}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vf{border:1px solid var(--line);border-radius:10px;padding:10px;margin:0;display:grid;gap:8px;min-width:0}
+.vf legend{font-size:.78rem;font-weight:700;color:var(--muted);padding:0 4px}
+.act .vf label{display:flex;gap:9px;align-items:flex-start;font-size:.88rem;color:inherit;cursor:pointer;font-weight:600}
+.vf input{width:18px;height:18px;margin:1px 0 0;flex:none;accent-color:var(--green)}
+.btn.ok.wait{opacity:.45}
 .done{background:var(--bg);border-radius:12px;padding:10px 12px;font-size:.88rem;color:var(--muted)}
 .done b{color:var(--fg)}
 .row{display:flex;gap:8px;flex-wrap:wrap}
@@ -640,11 +645,28 @@ var BUCKET = "deposit-proofs";
     return deps.reduce(function(s,d){ return s + (d.user_id===uid && d.status==='approved' ? Number(d.credited_usd)||0 : 0) },0)
          - orders.reduce(function(s,o){ return s + (o.user_id===uid && o.paid_from_balance && o.status!=='cancelled' ? Number(o.price_usd)||0 : 0) },0);
   }
+  // what you ticked for each waiting deposit (kept when the list refreshes)
+  var ticks = {};
+  function vfBox(d){
+    var t = ticks[d.id] || {};
+    function row(k,h){ return '<label><input type="checkbox" data-vf="'+k+'" data-id="'+d.id+'"'+(t[k]?' checked':'')+'><span>'+h+'</span></label>' }
+    return '<fieldset class="vf"><legend>I found it in my Whish app</legend>'+
+      row('date','Date matches: <b>'+esc(d.txn_date)+'</b>')+
+      row('amount','Amount matches: <b>'+esc(money(d.amount,d.currency))+'</b>')+
+      row('sender','Sender matches: <b>'+esc(d.sender_whish||'no number given')+'</b> <span class="muted">(if Whish shows it)</span>')+'</fieldset>';
+  }
+  function vfReady(id){ var t = ticks[id] || {}; return !!(t.date && t.amount) }
+  // same amount and date on ANY other account that isn't rejected: maybe one payment claimed twice
+  function twins(d){
+    return deps.filter(function(x){ return x.id!==d.id && x.user_id!==d.user_id && x.status!=='rejected' && x.txn_date===d.txn_date && Number(x.amount)===Number(d.amount) && x.currency===d.currency });
+  }
   function flags(d){
     var f = [], age = dayDiff(bDay(d.created_at), d.txn_date);
     if(age>=2) f.push(['Transfer was '+age+' days before submitting', age>=7]);
     var same = deps.filter(function(x){ return x.id!==d.id && x.user_id===d.user_id && x.txn_date===d.txn_date && Number(x.amount)===Number(d.amount) && x.currency===d.currency });
     if(same.length) f.push(['Same amount & date as #'+same.map(function(x){return x.id}).join(', #'), true]);
+    var tw = twins(d);
+    if(tw.length) f.push(['Same amount & date as #'+tw.map(function(x){return x.id}).join(', #')+' from another customer', true]);
     var rej = deps.filter(function(x){ return x.user_id===d.user_id && x.status==='rejected' }).length;
     if(rej) f.push([rej+' rejected before', rej>=2]);
     if(!d.txn_ref) f.push(['No reference given', false]);
@@ -674,12 +696,12 @@ var BUCKET = "deposit-proofs";
       '<dt>Balance now</dt><dd>'+usd(balanceOf(d.user_id))+'</dd></dl>'+(d.status==='pending'?flags(d):'');
     var act;
     if(d.status==='pending'){
-      act = '<div class="act"><label for="c'+d.id+'">Amount to add to balance</label>'+
+      act = '<div class="act">'+vfBox(d)+'<label for="c'+d.id+'">Amount to add to balance</label>'+
         '<div class="inrow"><span>$</span><input id="c'+d.id+'" inputmode="decimal" value="'+esc(suggest(d))+'"></div>'+
         (d.currency==='LBP'?'<small class="muted" style="font-size:.78rem">Sent in LBP; converted at '+esc(settings.lbp_rate||'?')+' LBP/$.</small>':'')+
         '<select id="r'+d.id+'" aria-label="Rejection reason"><option value="">Reason (for reject)…</option>'+REASONS.map(function(r){ return '<option>'+esc(r)+'</option>' }).join('')+'<option value="__other">Other…</option></select>'+
         '<textarea id="n'+d.id+'" rows="1" placeholder="Note to customer (optional)"></textarea>'+
-        '<div class="two"><button class="btn ok" type="button" data-act="approve" data-id="'+d.id+'">✓ Approve</button><button class="btn no" type="button" data-act="reject" data-id="'+d.id+'">✕ Reject</button></div>'+
+        '<div class="two"><button class="btn ok'+(vfReady(d.id)?'':' wait')+'" type="button" data-act="approve" data-id="'+d.id+'">✓ Approve</button><button class="btn no" type="button" data-act="reject" data-id="'+d.id+'">✕ Reject</button></div>'+
         (wa?'<a class="btn wa sm" target="_blank" rel="noopener" href="https://wa.me/'+wa+'">💬 WhatsApp customer</a>':'')+'</div>';
     } else {
       var first = (d.customer_name||'').split(' ')[0];
@@ -704,11 +726,13 @@ var BUCKET = "deposit-proofs";
     var id = Number(b.dataset.id), d = deps.find(function(x){ return x.id===id }); if(!d) return;
     var act = b.dataset.act, r;
     if(act==='approve'){
+      var tk = ticks[id] || {}, tw = twins(d);
+      if(!vfReady(id)) return toast('First tick the date and the amount you see in Whish');
       var cr = parseFloat(($('c'+id).value||'').replace(/[, $]/g,''));
       if(!(cr>0)){ $('c'+id).focus(); return toast('Enter the amount to add'); }
       if(d.currency==='USD' && Math.abs(cr-Number(d.amount))>0.009 && !confirm('You\'re adding '+usd(cr)+' but the customer said '+money(d.amount,d.currency)+'. Continue?')) return;
-      if(!confirm('Approve #'+id+' and add '+usd(cr)+' to '+(d.customer_name||'this customer')+'\'s balance?\n\nDid you check the money arrived in your Whish app?')) return;
-      b.disabled = true; r = await sb.rpc('review_deposit',{ p_id:id, p_approve:true, p_credit:cr, p_note:$('n'+id).value });
+      if(!confirm('Approve #'+id+' and add '+usd(cr)+' to '+(d.customer_name||'this customer')+'\'s balance?'+(tk.sender?'':'\n\n⚠ You did NOT confirm who sent it.')+(tw.length?'\n\n⚠ Same amount and date as #'+tw.map(function(x){return x.id}).join(', #')+' from another customer. Make sure these are two separate payments in Whish.':''))) return;
+      b.disabled = true; r = await sb.rpc('review_deposit',{ p_id:id, p_approve:true, p_credit:cr, p_note:$('n'+id).value, p_saw_date:!!tk.date, p_saw_amount:!!tk.amount, p_saw_sender:!!tk.sender });
     } else if(act==='reject'){
       var reason = $('r'+id).value, note = $('n'+id).value.trim(); if(reason==='__other') reason='';
       var text = [reason,note].filter(Boolean).join('. ');
@@ -720,10 +744,15 @@ var BUCKET = "deposit-proofs";
       b.disabled = true; r = await sb.rpc('reopen_deposit',{ p_id:id });
     }
     if(r.error){ b.disabled=false; return say('err', esc(r.error.message)); }
-    say('','');
+    say('',''); delete ticks[id];
     if(document.activeElement) document.activeElement.blur();
     toast(act==='approve' ? '✅ Approved #'+id+'. Nice one!' : act==='reject' ? 'Rejected #'+id : 'Back to pending');
     await loadDeps(); loadUsers(true);
+  });
+  $('dList').addEventListener('change', function(e){
+    var k = e.target.dataset && e.target.dataset.vf; if(!k) return;
+    var id = e.target.dataset.id; (ticks[id] = ticks[id] || {})[k] = e.target.checked;
+    var ok = this.querySelector('[data-act="approve"][data-id="'+id+'"]'); if(ok) ok.classList.toggle('wait', !vfReady(id));
   });
   $('lbImg').onclick = function(){ this.classList.toggle('big') };
 
